@@ -15,6 +15,7 @@ function ScrollToTop() {
 }
 const Admin = lazy(() => import("./pages/Admin"));
 const Destinations = lazy(() => import("./pages/Destinations"));
+const Manali = lazy(() => import("./pages/Manali"));
 const Shimla = lazy(() => import("./pages/Shimla"));
 import "./App.css";
 import { Navbar, Footer } from "./components/SiteChrome";
@@ -138,13 +139,13 @@ function App() {
   </div>
 </Link>
 
-          <article className="destination-card manali">
+          <Link to="/destinations/manali" className="destination-card manali">
             <div>
               <span>02</span>
               <h3>Manali</h3>
               <p>Mountains & Adventure</p>
             </div>
-          </article>
+          </Link>
 
           <article className="destination-card spiti">
             <div>
@@ -350,6 +351,7 @@ function AppRouter() {
         <Route path="/admin/*" element={<Admin />} />
         <Route path="/" element={<App />} />
         <Route path="/destinations" element={<Destinations />} />
+<Route path="/destinations/manali" element={<Manali />} />
 <Route path="/destinations/shimla" element={<Shimla />} />
       <Route path="/packages" element={<DedicatedPage Page={Packages}/>} />
         <Route path="/about" element={<DedicatedPage Page={About}/>} />
