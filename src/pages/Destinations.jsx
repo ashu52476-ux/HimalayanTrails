@@ -134,7 +134,7 @@ function Destinations() {
                 {destination.name === "Shimla" ? (
   <Link to="/destinations/shimla">Explore Shimla →</Link>
 ) : (
-  <a href="#contact">Plan This Trip →</a>
+  <Link to="/#contact">Plan This Trip →</Link>
 )}
               </div>
             </article>
@@ -149,7 +149,7 @@ function Destinations() {
           Share your dates, budget and preferences. We'll help you
           create a Himachal trip around you.
         </p>
-        <a href="#contact">Plan My Trip →</a>
+        <Link to="/#contact">Plan My Trip →</Link>
       </section>
     </div>
   );

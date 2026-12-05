@@ -1298,3 +1298,97 @@ footer p {
     height: 52px;
   }
 }
+
+/* =========================================
+   MOBILE AND READABILITY IMPROVEMENTS
+   ========================================= */
+
+section[id] {
+  scroll-margin-top: 82px;
+}
+
+.hero-overlay,
+.shimla-hero-overlay {
+  background: linear-gradient(90deg, rgba(5, 20, 13, 0.72), rgba(5, 20, 13, 0.3));
+}
+
+.shimla-experiences .section-label {
+  color: #a9c9b2;
+}
+
+@media (max-width: 850px) {
+  section[id] { scroll-margin-top: 112px; }
+
+  /* Header */
+  .navbar { padding: 8px 5% 4px; gap: 4px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06); }
+  .navbar .logo { gap: 8px; }
+  .navbar nav { justify-content: space-between; gap: 14px; }
+  .navbar nav a { font-size: 13px; padding: 10px 0; }
+
+  /* Home hero */
+  .hero { min-height: 560px; }
+  .hero-content { padding: 56px 0; }
+  .hero h1 { font-size: clamp(38px, 12vw, 56px); line-height: 1.05; }
+  .hero p { font-size: 16px; }
+  .hero-buttons { margin-top: 28px; gap: 12px; }
+  .hero-buttons a,
+  .contact-buttons a { text-align: center; padding: 15px 20px; }
+
+  /* Sections */
+  .intro, .destinations, .packages { padding: 56px 6%; }
+  .intro h2, .section-heading h2, .about h2, .contact h2 { font-size: clamp(32px, 9.5vw, 46px); }
+  .features { gap: 28px; margin-top: 44px; }
+  .features h3 { margin: 8px 0; font-size: 24px; }
+  .features p { margin: 0; }
+  .section-heading { margin-bottom: 30px; }
+  .destination-card { min-height: 240px; padding: 22px; }
+  .destination-card h3 { font-size: 30px; }
+  .package-image { height: 220px; }
+  .package-body { padding: 24px; }
+  .package-body a { display: inline-block; padding: 8px 0; }
+  .about-image { min-height: 280px; }
+  .about-content { padding: 56px 7%; }
+  .contact { padding: 64px 7%; }
+
+  /* Footer */
+  footer { padding: 44px 7%; }
+  .footer-links { flex-wrap: wrap; gap: 6px 22px; }
+  .footer-links a { padding: 8px 0; }
+
+  /* Destinations page */
+  .destinations-hero { min-height: 440px; }
+  .destinations-hero-content { width: auto; margin: 0 7%; padding: 56px 0; }
+  .destinations-hero-content h1 { font-size: clamp(38px, 12vw, 56px); line-height: 1.05; }
+  .destinations-hero-content p { font-size: 16px; }
+  .destinations-list { padding: 56px 6%; }
+  .destinations-list .section-heading h2 { font-size: clamp(34px, 10vw, 48px); }
+  .destinations-page-grid { grid-template-columns: 1fr; gap: 22px; }
+  .destination-large-image { height: 230px; }
+  .destination-large-content { padding: 22px; }
+  .destination-large-content a { display: inline-block; margin-top: 0; padding: 8px 0; }
+  .destination-cta { padding: 64px 7%; }
+  .destination-cta h2 { font-size: clamp(32px, 9.5vw, 46px); }
+
+  /* Shimla page */
+  .shimla-hero { min-height: 500px; }
+  .shimla-hero-content { margin: 0 7%; padding: 56px 0; }
+  .shimla-hero-content h1 { font-size: clamp(44px, 14vw, 64px); }
+  .shimla-hero-content p { font-size: 16px; }
+  .shimla-intro { grid-template-columns: 1fr; gap: 30px; padding: 56px 7%; }
+  .shimla-facts { padding: 12px 24px; }
+  .shimla-sightseeing, .shimla-experiences, .shimla-food,
+  .shimla-info, .shimla-itinerary, .shimla-cta { padding: 56px 7%; }
+  .shimla-intro h2, .shimla-experiences h2, .shimla-food h2, .shimla-info h2,
+  .shimla-itinerary h2, .shimla-sightseeing .section-heading h2,
+  .shimla-cta h2 { font-size: clamp(30px, 9vw, 44px); }
+  .shimla-sightseeing .section-heading { display: block; }
+  .shimla-sightseeing-grid, .shimla-info-grid, .itinerary-days { grid-template-columns: 1fr; gap: 20px; }
+  .shimla-place-image { height: 220px; }
+  .food-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .food-card { padding: 20px 16px; }
+  .food-card h3 { font-size: 21px; margin-top: 12px; overflow-wrap: anywhere; }
+  .info-card, .itinerary-days > div { padding: 24px; }
+  .experience-list > div { gap: 14px; padding: 18px 0; }
+  .experience-list strong { min-width: 28px; }
+  .experience-list span { font-size: 16px; line-height: 1.5; }
+}
