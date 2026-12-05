@@ -315,7 +315,11 @@ function App() {
       {/* FOOTER */}
       <footer>
         <div className="footer-logo">
-          <div className="logo-mark">🏔</div>
+          <img
+            src="/himalayan-trails-logo.png.png"
+            alt=""
+            className="footer-logo-image"
+          />
           <div>
             <div className="logo-name">Himalayan Trails</div>
             <div className="logo-sub">CO.</div>

@@ -1392,3 +1392,35 @@ section[id] {
   .experience-list strong { min-width: 28px; }
   .experience-list span { font-size: 16px; line-height: 1.5; }
 }
+
+/* Footer logo */
+.footer-logo-image {
+  width: 72px;
+  height: 58px;
+  object-fit: contain;
+  padding: 4px;
+  background: #f7f5ef;
+  border-radius: 6px;
+}
+
+/* Stop any element from widening the page */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Mobile polish: header, contact and footer */
+@media (max-width: 850px) {
+  .navbar nav { gap: 8px; }
+
+  .contact { padding: 52px 7% 56px; }
+  .contact h2 { margin: 14px 0 18px; }
+  .contact p { font-size: 15px; line-height: 1.65; }
+  .contact-buttons { margin-top: 26px; gap: 12px; }
+
+  footer { padding: 36px 7% 24px; text-align: center; }
+  .footer-logo { justify-content: center; text-align: left; }
+  footer p { max-width: 280px; margin: 14px auto 0; font-size: 14px; line-height: 1.6; }
+  .footer-links { justify-content: center; flex-wrap: wrap; gap: 2px 20px; margin: 18px 0; }
+  .copyright { padding-top: 18px; line-height: 1.6; }
+}
