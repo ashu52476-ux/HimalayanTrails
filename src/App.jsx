@@ -284,7 +284,7 @@ function App() {
             WhatsApp Us
           </a>
 
-          <a href="mailto:info@himalayantrailco.in" className="email">
+          <a href="mailto:himalayantrailco@gmail.com" className="email">
             Send an Email
           </a>
         </div>
