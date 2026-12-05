@@ -1,5 +1,5 @@
 import { Link, useSearchParams } from "react-router-dom";
-const email = "info@himalayantrailco.in";
+const email = "himalayantrailco@gmail.com";
 const tours = [
  ["4 DAYS / 3 NIGHTS","Shimla & Manali Escape","package-shimla","A short mountain escape with scenic drives and local sightseeing.","Discuss a practical route and travel time before booking."],
  ["5+ DAYS","Spiti Valley Adventure","package-spiti","High-altitude landscapes, monasteries and mountain villages.","Route and duration depend on road conditions and acclimatisation."],
