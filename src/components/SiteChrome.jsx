@@ -33,5 +33,6 @@ export function Footer() { return (<footer>
 
         <div className="copyright">
           © 2026 Himalayan Trails Co. All rights reserved.
+          <div style={{marginTop:"12px"}}><Link to="/admin/login" style={{color:"inherit",fontSize:"0.85rem",textDecoration:"underline"}}>Admin Login</Link></div>
         </div>
       </footer>); }
