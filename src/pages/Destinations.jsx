@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { Navbar, Footer } from "../components/SiteChrome";
 function Destinations() {
   const destinations = [
+{ name:"Jibhi & Tirthan Valley", subtitle:"Forest retreats", description:"Discover peaceful villages and nature trails.", slug:"jibhi-tirthan" },
+{ name:"Bir Billing", subtitle:"Adventure & culture", description:"Explore mountain villages and seasonal paragliding.", slug:"bir-billing" },
     {
       name: "Shimla",
       subtitle: "The Queen of Hills",
@@ -104,7 +106,7 @@ function Destinations() {
             >
               <div
                 className="destination-large-image">
-                <img className="lazy-card-image" src={destination.image} alt="" loading="lazy" decoding="async" />
+                {destination.image && <img className="lazy-card-image" src={destination.image} alt="" loading="lazy" decoding="async" />}
                 <span className="destination-number">
                   {String(index + 1).padStart(2, "0")}
                 </span>
@@ -114,8 +116,7 @@ function Destinations() {
                 <span>{destination.subtitle}</span>
                 <h3>{destination.name}</h3>
                 <p>{destination.description}</p>
-                {["Shimla","Manali"].includes(destination.name) ? (
-  <Link to={"/destinations/"+destination.name.toLowerCase()}>Explore {destination.name} →</Link>
+                <Link to={"/destinations/"+(destination.slug || (destination.name==="Spiti Valley"?"spiti":destination.name.toLowerCase()))}>Explore {destination.name} →</Link>>Explore {destination.name} →</Link>
 ) : (
   <Link to="/plan-your-trip">Plan This Trip →</Link>
 )}
