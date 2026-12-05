@@ -7,7 +7,7 @@ function ScrollToTop() {
     if (hash) {
       document.querySelector(hash)?.scrollIntoView();
     } else {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
   }, [pathname, hash, key]);
 
@@ -16,7 +16,7 @@ function ScrollToTop() {
 const Destinations = lazy(() => import("./pages/Destinations"));
 const Shimla = lazy(() => import("./pages/Shimla"));
 import "./App.css";
-import Logo from "./components/Logo";
+import { Navbar, Footer } from "./components/SiteChrome";
 import HeroVideo from "./components/HeroVideo";
 
 function App() {
@@ -24,21 +24,7 @@ function App() {
     <div className="site">
 
       {/* NAVBAR */}
-<header className="navbar">
-  <Logo />
-
-        <nav>
-         <Link to="/">Home</Link>
-<Link to="/destinations">Destinations</Link>
-          <a href="#packages">Packages</a>
-          <a href="#about">About Us</a>
-          <a href="#contact">Contact</a>
-        </nav>
-
-        <a className="nav-button" href="#contact">
-          Plan Your Trip
-        </a>
-      </header>
+<Navbar />
 
       {/* HERO */}
       <section className="hero" id="home">
@@ -62,9 +48,9 @@ function App() {
           </p>
 
           <div className="hero-buttons">
-            <a href="#packages" className="primary-button">
+            <Link to="/packages" className="primary-button">
               Explore Packages →
-            </a>
+            </Link>
 
             <a href="#destinations" className="secondary-button">
               Discover Himachal
@@ -214,7 +200,7 @@ function App() {
                 A perfect introduction to the mountains with scenic
                 views, local experiences and comfortable stays.
               </p>
-              <a href="#contact">Enquire Now →</a>
+              <Link to="/plan-your-trip">Enquire Now →</Link>
             </div>
           </article>
 
@@ -227,7 +213,7 @@ function App() {
                 Explore the raw beauty, monasteries and high-altitude
                 landscapes of the Spiti Valley.
               </p>
-              <a href="#contact">Enquire Now →</a>
+              <Link to="/plan-your-trip">Enquire Now →</Link>
             </div>
           </article>
 
@@ -240,7 +226,7 @@ function App() {
                 Tell us your dates, interests and budget. We'll help
                 create a journey around you.
               </p>
-              <a href="#contact">Plan My Trip →</a>
+              <Link to="/plan-your-trip">Plan My Trip →</Link>
             </div>
           </article>
 
@@ -272,9 +258,9 @@ function App() {
             Himalayas, we'll help you plan it.
           </p>
 
-          <a href="#contact" className="primary-button">
+          <Link to="/plan-your-trip" className="primary-button">
             Start Your Journey →
-          </a>
+          </Link>
         </div>
       </section>
 
@@ -305,37 +291,7 @@ function App() {
       </section>
 
       {/* FOOTER */}
-      <footer>
-        <div className="footer-logo">
-          <img
-            src="/himalayan-trails-logo.png.png"
-            alt=""
-            className="footer-logo-image"
-            loading="lazy"
-            decoding="async"
-          />
-          <div>
-            <div className="logo-name">Himalayan Trails</div>
-            <div className="logo-sub">CO.</div>
-          </div>
-        </div>
-
-        <p>
-          Curated journeys through Himachal Pradesh.
-        </p>
-
-        <div className="footer-links">
-          <a href="#home">Home</a>
-          <Link to="/destinations">Destinations</Link>
-          <a href="#packages">Packages</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-        </div>
-
-        <div className="copyright">
-          © 2026 Himalayan Trails Co. All rights reserved.
-        </div>
-      </footer>
+      <Footer />
 
     </div>
   );
@@ -377,6 +333,12 @@ function PageProgress() {
   );
 }
 
+const Packages = lazy(() => import("./pages/TravelPages").then(m => ({default:m.Packages})));
+const About = lazy(() => import("./pages/TravelPages").then(m => ({default:m.About})));
+const Contact = lazy(() => import("./pages/TravelPages").then(m => ({default:m.Contact})));
+const PlanTrip = lazy(() => import("./pages/TravelPages").then(m => ({default:m.PlanTrip})));
+function DedicatedPage({Page}) { return <div className="site"><Navbar/><Page/><Footer/></div>; }
+
 function AppRouter() {
   return (
     <BrowserRouter>
@@ -387,6 +349,10 @@ function AppRouter() {
         <Route path="/" element={<App />} />
         <Route path="/destinations" element={<Destinations />} />
 <Route path="/destinations/shimla" element={<Shimla />} />
+      <Route path="/packages" element={<DedicatedPage Page={Packages}/>} />
+        <Route path="/about" element={<DedicatedPage Page={About}/>} />
+        <Route path="/contact" element={<DedicatedPage Page={Contact}/>} />
+        <Route path="/plan-your-trip" element={<DedicatedPage Page={PlanTrip}/>} />
       </Routes>
       </Suspense>
     </BrowserRouter>
