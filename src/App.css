@@ -694,8 +694,8 @@ footer p {
   transition: transform 0.5s ease;
 }
 
-.destination-large-card:hover .destination-large-image {
-  background-size: 108% auto;
+.destination-large-card:hover .lazy-card-image {
+  transform: scale(1.08);
 }
 
 .destination-large-image::after {
@@ -1431,4 +1431,4 @@ body {
   object-position: center;
 }
 .destination-large-image { overflow: hidden; }
-.destination-large-image:hover .lazy-card-image { object-fit: cover; }
+.destination-large-image .lazy-card-image { transition: transform 0.5s ease; }
