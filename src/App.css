@@ -1434,34 +1434,43 @@ body {
 .destination-large-image .lazy-card-image { transition: transform 0.5s ease; }
 
 
-/* Cinematic Himalayan */
-:root { color-scheme: dark; --night:#101820; --panel:#1a2730; --slate:#25343b; --amber:#e8a65d; --snow:#f5f5f5; --muted:#b9c6cc; --line:#35454e; }
-body,.destinations-page,.shimla-page {background:var(--night);color:var(--snow)}
-.navbar {background:var(--night);border-bottom:1px solid var(--line)}
-.navbar .logo-name {color:var(--snow)}
-.navbar .logo-sub {color:var(--muted)}
-.navbar-logo {background:#f5f1e8;border-radius:6px;padding:3px}
-.navbar nav a {color:var(--muted);font-weight:600}
-.navbar nav a:hover {color:var(--amber)}
-.nav-button,.primary-button,.whatsapp,.destination-cta a,.shimla-cta a {background:var(--amber);color:var(--night);border-radius:5px;font-weight:700}
-.secondary-button,.email {border-radius:5px;color:var(--snow)}
-.hero-overlay,.shimla-hero-overlay {background:linear-gradient(90deg,rgba(10,19,27,.8),rgba(10,19,27,.15))}
-.hero h1,.shimla-hero-content h1,.destinations-hero-content h1 {font-family:"DM Sans",sans-serif;font-weight:700;letter-spacing:-.045em}
-.hero h1 span,.eyebrow,.section-label,.feature-number,.hero-bottom,.shimla-hero-content > span,.destinations-hero-content > span {color:var(--amber)}
-.intro h2 span,.about h2 span {color:var(--amber)}
+
+/* Modern Minimalist — light editorial travel theme */
+:root { color-scheme:light; --paper:#fff; --stone:#f3f4f1; --green:#294c40; --ink:#202522; --muted:#59635e; --line:#e1e5e1; }
+body,.destinations-page,.shimla-page {background:var(--paper);color:var(--ink)}
+.navbar {background:var(--paper);border-bottom:1px solid var(--line);padding-left:4%;padding-right:4%}
+.navbar .logo-name {color:var(--ink)}
+.navbar nav a {color:var(--muted);font-weight:500}
+.navbar nav a:hover {color:var(--green)}
+.nav-button,.primary-button,.whatsapp,.destination-cta a,.shimla-cta a {background:var(--green);color:white;border-radius:6px;font-weight:600}
+.secondary-button,.email {border-radius:6px}
+.hero-overlay,.shimla-hero-overlay {background:linear-gradient(90deg,rgba(10,23,19,.72),rgba(10,23,19,.15))}
+.hero h1,.destinations-hero-content h1,.shimla-hero-content h1 {font-family:"DM Sans",sans-serif;font-weight:600;letter-spacing:-.055em;line-height:1.04}
+.hero h1 span {color:#e2ece5}
+.intro h2,.section-heading h2,.about h2,.contact h2,.shimla-intro h2,.shimla-experiences h2,.shimla-food h2,.shimla-info h2,.shimla-itinerary h2,.shimla-cta h2,.destination-cta h2,.destinations-list .section-heading h2,.shimla-sightseeing .section-heading h2 {font-family:"DM Sans",sans-serif;font-weight:600;letter-spacing:-.045em;line-height:1.12}
+.features h3,.destination-card h3,.package-body h3,.destination-large-content h3,.shimla-place-content h3,.food-card h3,.info-card h3,.itinerary-days h3 {font-family:"DM Sans",sans-serif;font-weight:600;letter-spacing:-.025em}
+.section-label,.feature-number,.package-body > span,.destination-large-content > span,.food-card span,.info-card > span,.shimla-facts span,.itinerary-days span {color:var(--green);letter-spacing:2px}
+.intro h2 span,.about h2 span {color:var(--green)}
 .intro > p,.features p,.section-heading > p,.package-body p,.about-content p,.destinations-list .section-heading p,.destination-large-content p,.shimla-intro p,.shimla-sightseeing .section-heading p,.shimla-place-content p,.food-intro p,.info-card p,.itinerary-days p {color:var(--muted)}
 .features > div {border-top:1px solid var(--line);padding-top:20px}
-.destinations,.shimla-sightseeing,.shimla-info {background:#15212a}
-.about-content,.contact,.shimla-experiences,.shimla-cta {background:var(--slate)}
-.destination-card {border-radius:8px;background-color:var(--panel)}
-.package-card,.destination-large-card,.shimla-place-card,.shimla-facts,.food-card,.info-card,.itinerary-days > div {background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.destination-large-content h3 {color:var(--snow)}
-.package-body > span,.destination-large-content > span,.food-card span,.info-card > span,.shimla-facts span,.itinerary-days span,.package-body a,.destination-large-content a,.contact .section-label,.shimla-experiences .section-label,.experience-list strong,.shimla-cta > span,.destination-cta > span {color:var(--amber)}
-.shimla-facts > div {border-color:var(--line)}
-.itinerary-days > div {border-top:3px solid var(--amber)}
-footer {background:#0a1118}
+.destinations,.shimla-sightseeing,.shimla-info,.about-content {background:var(--stone)}
+.destination-card {border-radius:8px;background-color:var(--green)}
+.package-card,.destination-large-card,.shimla-place-card,.shimla-facts,.food-card,.info-card,.itinerary-days > div {background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.destination-large-content h3 {color:var(--ink)}
+.package-body a,.destination-large-content a {color:var(--green)}
+.itinerary-days > div {border-top:2px solid var(--green)}
+.contact,.shimla-experiences,.shimla-cta {background:var(--stone);color:var(--ink)}
+.contact .section-label,.shimla-experiences .section-label,.experience-list strong,.shimla-cta > span {color:var(--green)}
+.contact p,.shimla-cta p {color:var(--muted)}
+.email {color:var(--green);border:1px solid var(--green)}
+.experience-list > div {border-color:var(--line)}
+footer {background:var(--paper);color:var(--ink);border-top:1px solid var(--line)}
+footer .logo-name {color:var(--ink)}
 footer p,footer .logo-sub,.copyright {color:var(--muted)}
-a:focus-visible {outline:2px solid var(--amber);outline-offset:4px}
-@media (hover:hover) {.primary-button,.nav-button,.secondary-button,.whatsapp,.email {transition:opacity .2s ease}.primary-button:hover,.nav-button:hover,.secondary-button:hover,.whatsapp:hover,.email:hover {opacity:.85}}
-@media(max-width:850px){.hero h1,.destinations-hero-content h1 {font-size:clamp(36px,10vw,56px)}.shimla-hero-content h1 {font-size:clamp(42px,12vw,64px)}.features > div {padding-top:16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.destination-large-card,.shimla-place-card,.lazy-card-image,.primary-button,.nav-button,.secondary-button,.whatsapp,.email{transition:none}.destination-large-card:hover,.shimla-place-card:hover,.destination-large-card:hover .lazy-card-image,.destination-cta a:hover{transform:none}}
+.copyright {border-color:var(--line)}
+.footer-logo-image {background:var(--stone)}
+a:focus-visible {outline:2px solid var(--green);outline-offset:4px}
+.hero a:focus-visible,.destination-cta a:focus-visible {outline-color:white}
+@media(hover:hover){.destination-large-card:hover,.shimla-place-card:hover {transform:translateY(-3px);box-shadow:0 8px 24px rgba(20,40,30,.08)}}
+@media(max-width:850px){.navbar {padding:8px 5% 4px}.hero h1,.destinations-hero-content h1 {font-size:clamp(36px,10vw,56px)}.shimla-hero-content h1 {font-size:clamp(42px,12vw,64px)}.features > div {padding-top:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.destination-large-card,.shimla-place-card,.lazy-card-image{transition:none}.destination-large-card:hover,.shimla-place-card:hover,.destination-large-card:hover .lazy-card-image,.destination-cta a:hover{transform:none}}
