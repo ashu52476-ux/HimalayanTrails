@@ -341,9 +341,46 @@ function App() {
   );
 }
 
+function PageProgress() {
+  const { pathname } = useLocation();
+  const bar = React.useRef(null);
+  const previousPath = React.useRef(pathname);
+
+  React.useEffect(() => {
+    if (previousPath.current === pathname) return;
+    previousPath.current = pathname;
+    const node = bar.current;
+    if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const animation = node.animate(
+      [
+        { transform: "scaleX(0)", opacity: 1 },
+        { transform: "scaleX(0.85)", opacity: 1, offset: 0.65 },
+        { transform: "scaleX(1)", opacity: 1, offset: 0.85 },
+        { transform: "scaleX(1)", opacity: 0 }
+      ],
+      { duration: 550, easing: "ease-out" }
+    );
+    return () => animation.cancel();
+  }, [pathname]);
+
+  return (
+    <div
+      ref={bar}
+      aria-hidden="true"
+      style={{
+        position: "fixed", top: 0, left: 0, width: "100%",
+        height: 3, background: "#c5a46d", zIndex: 1000,
+        transformOrigin: "left", transform: "scaleX(0)",
+        opacity: 0, pointerEvents: "none"
+      }}
+    />
+  );
+}
+
 function AppRouter() {
   return (
     <BrowserRouter>
+      <PageProgress />
       <Suspense fallback={null}>
       <ScrollToTop />
       <Routes>
