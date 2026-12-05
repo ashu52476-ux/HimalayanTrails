@@ -37,7 +37,7 @@ export default function Admin(){
  }).catch(()=>{if(active){setError("Authentication unavailable. Try again.");setLoading(false);}});
  return()=>{active=false;unsubscribe?.();};
  },[]);
- async function login(){setBusy(true);setError("");try{const {sdk,auth}=await loadAuth();const provider=new sdk.GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});await sdk.signInWithPopup(auth,provider);}catch{setError("Sign-in did not complete. Allow pop-ups and try again.");}finally{setBusy(false);}}
+ async function login(){setBusy(true);setError("");try{const {sdk,auth}=await loadAuth();const provider=new sdk.GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});await sdk.signInWithPopup(auth,provider);}catch(e){const code=typeof e?.code==="string"?e.code:"unknown";setError("Google sign-in failed ("+code+"). "+(code==="auth/popup-blocked"?"Allow pop-ups in Chrome.":code==="auth/invalid-api-key"?"Check the Firebase API key in Vercel.":code==="auth/unauthorized-domain"?"Check Firebase authorized domains.":"Please share this error code for troubleshooting."));}finally{setBusy(false);}}
  async function logout(){setSession(null);setLoading(true);try{const {sdk,auth}=await loadAuth();await sdk.signOut(auth);navigate("/admin/login",{replace:true});}catch{setError("Sign-out failed. Close this browser tab.");}finally{setLoading(false);}}
  if(loading)return <main className="ht-admin ht-login"><p role="status">Verifying session…</p></main>;
  if(!session){
