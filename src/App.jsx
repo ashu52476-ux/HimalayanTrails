@@ -280,7 +280,7 @@ function App() {
         </p>
 
         <div className="contact-buttons">
-          <a href="https://wa.me/" className="whatsapp">
+          <a href="https://wa.me/918091138255" className="whatsapp">
             WhatsApp Us
           </a>
 
