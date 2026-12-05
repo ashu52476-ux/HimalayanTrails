@@ -13,6 +13,7 @@ function ScrollToTop() {
 
   return null;
 }
+const Admin = lazy(() => import("./pages/Admin"));
 const Destinations = lazy(() => import("./pages/Destinations"));
 const Shimla = lazy(() => import("./pages/Shimla"));
 import "./App.css";
@@ -346,6 +347,7 @@ function AppRouter() {
       <Suspense fallback={null}>
       <ScrollToTop />
       <Routes>
+        <Route path="/admin/*" element={<Admin />} />
         <Route path="/" element={<App />} />
         <Route path="/destinations" element={<Destinations />} />
 <Route path="/destinations/shimla" element={<Shimla />} />
