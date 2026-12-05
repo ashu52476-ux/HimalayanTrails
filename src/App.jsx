@@ -1,4 +1,4 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
 function ScrollToTop() {
   const { pathname, hash, key } = useLocation();
@@ -13,10 +13,11 @@ function ScrollToTop() {
 
   return null;
 }
-import Destinations from "./pages/Destinations";
-import Shimla from "./pages/Shimla";
+const Destinations = lazy(() => import("./pages/Destinations"));
+const Shimla = lazy(() => import("./pages/Shimla"));
 import "./App.css";
 import Logo from "./components/Logo";
+import HeroVideo from "./components/HeroVideo";
 
 function App() {
   return (
@@ -41,16 +42,7 @@ function App() {
 
       {/* HERO */}
       <section className="hero" id="home">
-  <video
-    className="hero-video"
-    autoPlay
-    muted
-    loop
-    playsInline
-   
-  >
-    <source src="/videos/hero.mp4" type="video/mp4" />
-  </video>
+  <HeroVideo className="hero-video" src="/videos/hero.mp4" />
 
   <div className="hero-overlay"></div>
 
@@ -319,6 +311,8 @@ function App() {
             src="/himalayan-trails-logo.png.png"
             alt=""
             className="footer-logo-image"
+            loading="lazy"
+            decoding="async"
           />
           <div>
             <div className="logo-name">Himalayan Trails</div>
@@ -350,12 +344,14 @@ function App() {
 function AppRouter() {
   return (
     <BrowserRouter>
+      <Suspense fallback={null}>
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<App />} />
         <Route path="/destinations" element={<Destinations />} />
 <Route path="/destinations/shimla" element={<Shimla />} />
       </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }
