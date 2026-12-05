@@ -1432,3 +1432,22 @@ body {
 }
 .destination-large-image { overflow: hidden; }
 .destination-large-image .lazy-card-image { transition: transform 0.5s ease; }
+
+/* Shared navigation and dedicated travel pages */
+.navbar nav a[aria-current="page"] { color:#1d4937; font-weight:700; box-shadow:inset 0 -2px #1d4937; }
+.navbar nav .mobile-plan-link { display:none; }
+.footer-links { flex-wrap:wrap; }
+.dedicated-heading { padding:85px 7%; background:#e9ece5; }
+.dedicated-heading h1 { font:500 clamp(38px,6vw,76px)/1.08 "Playfair Display",serif; margin:20px 0; }
+.dedicated-heading p { max-width:680px; color:#657067; line-height:1.8; }
+.dedicated-content { padding:65px 7%; }
+.enquiry-layout { display:grid; grid-template-columns:1fr 2fr; gap:48px; }
+.enquiry-layout h2 { font:500 32px "Playfair Display",serif; }
+.enquiry-layout p { line-height:1.7; color:#657067; overflow-wrap:anywhere; }
+.enquiry-form { background:white; padding:30px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.enquiry-form label { display:grid; gap:8px; font-size:14px; font-weight:600; }
+.enquiry-form input,.enquiry-form textarea { width:100%; min-width:0; border:1px solid #b9c6bc; border-radius:3px; padding:12px; font:inherit; color:inherit; background:white; }
+.enquiry-form textarea { resize:vertical; }
+.enquiry-wide { grid-column:1/-1; }
+.enquiry-form button { border:0; cursor:pointer; grid-column:1/-1; justify-self:start; }
+@media(max-width:850px){.navbar nav .mobile-plan-link{display:block}.dedicated-heading{padding:48px 7%}.dedicated-content{padding:40px 7%}.enquiry-layout,.enquiry-form{grid-template-columns:1fr;gap:20px}.enquiry-form{padding:20px}}
