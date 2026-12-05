@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import Logo from "../components/Logo";
+import { Navbar, Footer } from "../components/SiteChrome";
 function Destinations() {
   const destinations = [
     {
@@ -70,21 +70,7 @@ function Destinations() {
 
   return (
     <div className="destinations-page">
-  <header className="navbar">
-  <Logo />
-
-  <nav>
-    <Link to="/">Home</Link>
-    <Link to="/destinations">Destinations</Link>
-    <Link to="/#packages">Packages</Link>
-    <Link to="/#about">About Us</Link>
-    <Link to="/#contact">Contact</Link>
-  </nav>
-
-  <Link className="nav-button" to="/#contact">
-    Plan Your Trip
-  </Link>
-</header>
+  <Navbar />
       <section className="destinations-hero">
         <div className="destinations-hero-overlay"></div>
 
@@ -131,7 +117,7 @@ function Destinations() {
                 {destination.name === "Shimla" ? (
   <Link to="/destinations/shimla">Explore Shimla →</Link>
 ) : (
-  <Link to="/#contact">Plan This Trip →</Link>
+  <Link to="/plan-your-trip">Plan This Trip →</Link>
 )}
               </div>
             </article>
@@ -146,8 +132,9 @@ function Destinations() {
           Share your dates, budget and preferences. We'll help you
           create a Himachal trip around you.
         </p>
-        <Link to="/#contact">Plan My Trip →</Link>
+        <Link to="/plan-your-trip">Plan My Trip →</Link>
       </section>
+      <Footer />
     </div>
   );
 }
