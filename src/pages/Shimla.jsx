@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Logo from "../components/Logo";
 
 function Shimla() {
   const sightseeing = [
@@ -54,13 +55,7 @@ function Shimla() {
 
       {/* NAVBAR */}
       <header className="navbar">
-        <Link to="/" className="logo">
-          <div className="logo-mark">🏔️</div>
-          <div>
-            <div className="logo-name">Himalayan Trails</div>
-            <div className="logo-sub">CO.</div>
-          </div>
-        </Link>
+        <Logo />
 
         <nav>
           <Link to="/">Home</Link>
@@ -70,7 +65,7 @@ function Shimla() {
           <Link to="/#contact">Contact</Link>
         </nav>
 
-        <Link className="nav-cta" to="/#contact">
+        <Link className="nav-button" to="/#contact">
           Plan Your Trip
         </Link>
       </header>

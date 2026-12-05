@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Logo from "../components/Logo";
 function Destinations() {
   const destinations = [
     {
@@ -70,17 +71,7 @@ function Destinations() {
   return (
     <div className="destinations-page">
   <header className="navbar">
-  <div className="logo">
-    <img
-  src="/images/logo.png"
-  alt="Himalayan Trails Co."
-  className="navbar-logo"
-/>
-    <div>
-      <div className="logo-name">Himalayan Trails</div>
-      <div className="logo-sub">CO.</div>
-    </div>
-  </div>
+  <Logo />
 
   <nav>
     <Link to="/">Home</Link>
@@ -90,7 +81,7 @@ function Destinations() {
     <Link to="/#contact">Contact</Link>
   </nav>
 
-  <Link className="nav-cta" to="/#contact">
+  <Link className="nav-button" to="/#contact">
     Plan Your Trip
   </Link>
 </header>

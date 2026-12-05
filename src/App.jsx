@@ -12,6 +12,7 @@ function ScrollToTop() {
 import Destinations from "./pages/Destinations";
 import Shimla from "./pages/Shimla";
 import "./App.css";
+import Logo from "./components/Logo";
 
 function App() {
   return (
@@ -19,18 +20,7 @@ function App() {
 
       {/* NAVBAR */}
 <header className="navbar">
-  <div className="logo">
-  <img
-    src="/himalayan-trails-logo.png.png"
-    alt="Himalayan Trails Co."
-    className="navbar-logo"
-  />
-
-  <div>
-    <div className="logo-name">Himalayan Trails</div>
-    <div className="logo-sub">Co.</div>
-  </div>
-</div>
+  <Logo />
 
         <nav>
          <Link to="/">Home</Link>

@@ -40,6 +40,13 @@ a {
   gap: 10px;
 }
 
+.navbar-logo {
+  width: 90px;
+  height: 70px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 .logo-mark {
   font-size: 30px;
 }
@@ -1244,7 +1251,6 @@ footer p {
   .shimla-hero {
     min-height: 550px;
   }
-}
   .shimla-hero-content {
     margin: 0 7%;
   }
@@ -1283,9 +1289,12 @@ footer p {
     height: 280px;
   }
 
-.navbar-logo {
-  width: 90px;
-  height: 900px;
-  object-fit: contain;
-  flex-shrink: 0;
+}
+
+/* Mobile logo */
+@media (max-width: 850px) {
+  .navbar-logo {
+    width: 64px;
+    height: 52px;
+  }
 }
