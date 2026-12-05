@@ -1,0 +1,49 @@
+import React,{useEffect,useState} from "react";
+import {Link,Navigate,useLocation,useNavigate} from "react-router-dom";
+import "./Admin.css";
+const config={apiKey:import.meta.env.VITE_FIREBASE_API_KEY,authDomain:import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,projectId:import.meta.env.VITE_FIREBASE_PROJECT_ID,appId:import.meta.env.VITE_FIREBASE_APP_ID};
+const ready=Object.values(config).every(Boolean);
+let authPromise;
+function loadAuth(){
+ if(!authPromise) authPromise=(async()=>{
+ const app=await import(/* @vite-ignore */ "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js");
+ const sdk=await import(/* @vite-ignore */ "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js");
+ const auth=sdk.getAuth(app.initializeApp(config,"ht-admin"));
+ await sdk.setPersistence(auth,sdk.browserSessionPersistence);
+ return {sdk,auth};
+ })().catch(e=>{authPromise=null;throw e});
+ return authPromise;
+}
+export default function Admin(){
+ const [session,setSession]=useState(null),[loading,setLoading]=useState(ready),[error,setError]=useState(""),[busy,setBusy]=useState(false);
+ const navigate=useNavigate(),location=useLocation();
+ useEffect(()=>{
+ if(!ready)return;
+ let active=true,unsubscribe,sequence=0;
+ loadAuth().then(({sdk,auth})=>{
+ if(!active)return;
+ unsubscribe=sdk.onIdTokenChanged(auth,async user=>{
+ const id=++sequence;setLoading(true);setSession(null);
+ try{
+ if(!user)return;
+ const token=await user.getIdToken();
+ const response=await fetch("/api/admin-session",{method:"POST",headers:{Authorization:"Bearer "+token},cache:"no-store"});
+ const data=await response.json();
+ if(!response.ok)throw new Error(data.error||"Access denied");
+ if(active&&id===sequence){setSession(data);setError("");}
+ }catch(e){if(active&&id===sequence)setError(e.message);}
+ finally{if(active&&id===sequence)setLoading(false);}
+ });
+ }).catch(()=>{if(active){setError("Authentication unavailable. Try again.");setLoading(false);}});
+ return()=>{active=false;unsubscribe?.();};
+ },[]);
+ async function login(){setBusy(true);setError("");try{const {sdk,auth}=await loadAuth();const provider=new sdk.GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});await sdk.signInWithPopup(auth,provider);}catch{setError("Sign-in did not complete. Allow pop-ups and try again.");}finally{setBusy(false);}}
+ async function logout(){setSession(null);setLoading(true);try{const {sdk,auth}=await loadAuth();await sdk.signOut(auth);navigate("/admin/login",{replace:true});}catch{setError("Sign-out failed. Close this browser tab.");}finally{setLoading(false);}}
+ if(loading)return <main className="ht-admin ht-login"><p role="status">Verifying session…</p></main>;
+ if(!session){
+ if(location.pathname!=="/admin/login")return <Navigate to="/admin/login" replace/>;
+ return <main className="ht-admin ht-login"><section className="ht-login-card"><div className="ht-brand">HIMALAYAN TRAILS CO.</div><small>BUSINESS MANAGEMENT PORTAL</small><h1>Welcome back</h1><p>Sign in with your authorized Google account.</p>{!ready&&<p role="status">Admin setup pending. Firebase configuration is required.</p>}{error&&<p role="alert">{error}</p>}<button disabled={!ready||busy} onClick={login}>{busy?"Signing in…":"Continue with Google"}</button><Link to="/">← Back to website</Link></section></main>;
+ }
+ if(location.pathname!=="/admin/dashboard")return <Navigate to="/admin/dashboard" replace/>;
+ return <main className="ht-admin ht-dashboard"><aside><div className="ht-brand">HIMALAYAN TRAILS</div><small>ADMIN PORTAL</small><nav aria-label="Admin navigation"><Link to="/admin/dashboard" aria-current="page">Overview</Link><Link to="/">Public website ↗</Link></nav><button onClick={logout}>Sign out</button></aside><section className="ht-workspace"><header><div><small>BUSINESS MANAGEMENT</small><h1>Business overview</h1><p>{session.email}</p></div></header><p className="ht-notice">Your admin account is verified. Business data will appear after the CRM is connected.</p><div className="ht-metrics">{["Customer enquiries","Pending quotations","Confirmed bookings","Revenue"].map(label=><article key={label}><small>{label}</small><h2>—</h2><p>Not connected</p></article>)}</div><h2>Business tools</h2><div className="ht-metrics">{["Customer CRM","PDF itinerary generator","Package costing","Hotel rates","Transport rates","Bookings"].map(label=><article key={label}><h3>{label}</h3><p>Coming in a later phase</p></article>)}</div></section></main>;
+}
