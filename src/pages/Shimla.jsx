@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Logo from "../components/Logo";
+import HeroVideo from "../components/HeroVideo";
 
 function Shimla() {
   const sightseeing = [
@@ -72,15 +73,7 @@ function Shimla() {
 
       {/* HERO */}
      <section className="shimla-hero">
-  <video
-    className="shimla-hero-video"
-    autoPlay
-    muted
-    loop
-    playsInline
-  >
-    <source src="/videos/shimla-hero.mp4" type="video/mp4" />
-  </video>
+  <HeroVideo className="shimla-hero-video" src="/videos/shimla-hero.mp4" />
         <div className="shimla-hero-overlay"></div>
 
         <div className="shimla-hero-content">
@@ -156,11 +149,8 @@ function Shimla() {
           {sightseeing.map((place, index) => (
             <article className="shimla-place-card" key={place.name}>
               <div
-                className="shimla-place-image"
-                style={{
-                  backgroundImage: `url("${place.image}")`,
-                }}
-              >
+                className="shimla-place-image">
+                <img className="lazy-card-image" src={place.image} alt="" loading="lazy" decoding="async" />
                 <span>
                   {String(index + 1).padStart(2, "0")}
                 </span>

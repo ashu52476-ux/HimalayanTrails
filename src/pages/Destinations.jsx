@@ -117,11 +117,8 @@ function Destinations() {
               key={destination.name}
             >
               <div
-                className="destination-large-image"
-                style={{
-                  backgroundImage: `url("${destination.image}")`,
-                }}
-              >
+                className="destination-large-image">
+                <img className="lazy-card-image" src={destination.image} alt="" loading="lazy" decoding="async" />
                 <span className="destination-number">
                   {String(index + 1).padStart(2, "0")}
                 </span>
