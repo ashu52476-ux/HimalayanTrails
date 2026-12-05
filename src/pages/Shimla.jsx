@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import Logo from "../components/Logo";
+import { Navbar, Footer } from "../components/SiteChrome";
 import HeroVideo from "../components/HeroVideo";
 
 function Shimla() {
@@ -55,21 +55,7 @@ function Shimla() {
     <div className="shimla-page">
 
       {/* NAVBAR */}
-      <header className="navbar">
-        <Logo />
-
-        <nav>
-          <Link to="/">Home</Link>
-          <Link to="/destinations">Destinations</Link>
-          <Link to="/#packages">Packages</Link>
-          <Link to="/#about">About Us</Link>
-          <Link to="/#contact">Contact</Link>
-        </nav>
-
-        <Link className="nav-button" to="/#contact">
-          Plan Your Trip
-        </Link>
-      </header>
+      <Navbar />
 
       {/* HERO */}
      <section className="shimla-hero">
@@ -317,11 +303,12 @@ function Shimla() {
           experience you're looking for.
         </p>
 
-        <Link to="/#contact">
+        <Link to="/plan-your-trip">
           Plan My Shimla Trip →
         </Link>
       </section>
 
+      <Footer />
     </div>
   );
 }
