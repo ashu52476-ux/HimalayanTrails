@@ -114,8 +114,8 @@ function Destinations() {
                 <span>{destination.subtitle}</span>
                 <h3>{destination.name}</h3>
                 <p>{destination.description}</p>
-                {destination.name === "Shimla" ? (
-  <Link to="/destinations/shimla">Explore Shimla →</Link>
+                {["Shimla","Manali"].includes(destination.name) ? (
+  <Link to={"/destinations/"+destination.name.toLowerCase()}>Explore {destination.name} →</Link>
 ) : (
   <Link to="/plan-your-trip">Plan This Trip →</Link>
 )}
