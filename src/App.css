@@ -901,10 +901,6 @@ footer p {
   z-index: 1;
 }
 
-.shimla-hero-content {
-  position: relative;
-  z-index: 2;
-}
 
 .shimla-hero-content {
   position: relative;
@@ -1424,3 +1420,15 @@ body {
   .footer-links { justify-content: center; flex-wrap: wrap; gap: 2px 20px; margin: 18px 0; }
   .copyright { padding-top: 18px; line-height: 1.6; }
 }
+
+/* Lazy card images retain the existing cover crop and overlays. */
+.lazy-card-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.destination-large-image { overflow: hidden; }
+.destination-large-image:hover .lazy-card-image { object-fit: cover; }
