@@ -15,6 +15,7 @@ function ScrollToTop() {
 }
 const Admin = lazy(() => import("./pages/Admin"));
 const Destinations = lazy(() => import("./pages/Destinations"));
+const DestinationGuide = lazy(() => import("./pages/DestinationGuide"));
 const Manali = lazy(() => import("./pages/Manali"));
 const Shimla = lazy(() => import("./pages/Shimla"));
 import "./App.css";
@@ -147,29 +148,29 @@ function App() {
             </div>
           </Link>
 
-          <article className="destination-card spiti">
+          <Link to="/destinations/spiti" className="destination-card spiti">
             <div>
               <span>03</span>
               <h3>Spiti Valley</h3>
               <p>The Middle Land</p>
             </div>
-          </article>
+          </Link>
 
-          <article className="destination-card dharamshala">
+          <Link to="/destinations/dharamshala" className="destination-card dharamshala">
             <div>
               <span>04</span>
               <h3>Dharamshala</h3>
               <p>Peace in the Himalayas</p>
             </div>
-          </article>
+          </Link>
 
-          <article className="destination-card dalhousie">
+          <Link to="/destinations/dalhousie" className="destination-card dalhousie">
             <div>
               <span>05</span>
               <h3>Dalhousie</h3>
               <p>Colonial Charm & Nature</p>
             </div>
-          </article>
+          </Link>
 
           <article className="destination-card custom">
             <div>
@@ -351,6 +352,7 @@ function AppRouter() {
         <Route path="/admin/*" element={<Admin />} />
         <Route path="/" element={<App />} />
         <Route path="/destinations" element={<Destinations />} />
+<Route path="/destinations/:slug" element={<DestinationGuide />} />
 <Route path="/destinations/manali" element={<Manali />} />
 <Route path="/destinations/shimla" element={<Shimla />} />
       <Route path="/packages" element={<DedicatedPage Page={Packages}/>} />
