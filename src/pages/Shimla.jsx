@@ -303,7 +303,7 @@ function Shimla() {
           experience you're looking for.
         </p>
 
-        <Link to="/plan-your-trip">
+        <Link to="/plan-your-trip?destination=Shimla">
           Plan My Shimla Trip →
         </Link>
       </section>
