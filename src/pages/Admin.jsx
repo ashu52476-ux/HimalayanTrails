@@ -47,7 +47,7 @@ export default function Admin(){
  if(loading)return <main className="ht-admin ht-login"><p role="status">Verifying session…</p></main>;
  if(!session){
  if(location.pathname!=="/admin/login")return <Navigate to="/admin/login" replace/>;
- return <main className="ht-admin ht-login"><section className="ht-login-card"><div className="ht-brand">HIMALAYAN TRAILS CO.</div><small>BUSINESS MANAGEMENT PORTAL</small><h1>Welcome back</h1><p>Sign in with your authorized Google account.</p>{!ready&&<p role="status">Admin setup pending. Firebase configuration is required.</p>}{error&&<p role="alert">{error}</p>}<button disabled={!ready||busy} onClick={login}>{busy?"Signing in…":"Continue with Google"}</button><Link to="/">← Back to website</Link></section></main>;
+ return <main className="ht-admin ht-login"><section className="ht-login-card"><img className="ht-login-logo" src="/himalayan-trails-logo.png.png" alt="Himalayan Trails Co. logo" width="84" height="84"/><div className="ht-brand">HIMALAYAN TRAILS CO.</div><small>BUSINESS MANAGEMENT PORTAL</small><h1>Welcome back</h1><p>Sign in with your authorized Google account.</p>{!ready&&<p role="status">Admin setup pending. Firebase configuration is required.</p>}{error&&<p role="alert">{error}</p>}<button disabled={!ready||busy} onClick={login}>{busy?"Signing in…":"Continue with Google"}</button><Link to="/">← Back to website</Link></section></main>;
  }
  const builder=location.pathname==="/admin/package-builder";
  const hotels=location.pathname==="/admin/hotels";
