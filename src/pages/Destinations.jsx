@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Navbar, Footer } from "../components/SiteChrome";
 function Destinations() {
   const destinations = [
+{ name:"Chandigarh", subtitle:"The City Beautiful", description:"Discover gardens, lakeside walks, modern architecture and the gateway to Himachal Pradesh.", slug:"chandigarh" },
 { name:"Jibhi & Tirthan Valley", subtitle:"Forest retreats", description:"Discover peaceful villages and nature trails.", slug:"jibhi-tirthan" },
 { name:"Bir Billing", subtitle:"Adventure & culture", description:"Explore mountain villages and seasonal paragliding.", slug:"bir-billing" },
     {
@@ -77,11 +78,11 @@ function Destinations() {
         <div className="destinations-hero-overlay"></div>
 
         <div className="destinations-hero-content">
-          <span>EXPLORE HIMACHAL PRADESH</span>
+          <span>EXPLORE HIMACHAL & CHANDIGARH</span>
           <h1>Places Worth<br />Remembering.</h1>
           <p>
             From peaceful hill stations to remote Himalayan valleys,
-            discover the places that make Himachal unforgettable.
+            discover unforgettable places across Himachal Pradesh and Chandigarh.
           </p>
         </div>
       </section>
@@ -90,7 +91,7 @@ function Destinations() {
         <div className="section-heading">
           <div>
             <span className="section-label">OUR DESTINATIONS</span>
-            <h2>Discover Himachal</h2>
+            <h2>Discover Himachal & Chandigarh</h2>
           </div>
 
           <p>
@@ -128,7 +129,7 @@ function Destinations() {
         <h2>Tell us where you want to go.</h2>
         <p>
           Share your dates, budget and preferences. We'll help you
-          create a Himachal trip around you.
+          create a personalized trip around you.
         </p>
         <Link to="/plan-your-trip">Plan My Trip →</Link>
       </section>
