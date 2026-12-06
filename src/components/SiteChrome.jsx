@@ -1,8 +1,13 @@
-import { Link, NavLink } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import Logo from "./Logo";
 const links = [["/","Home"],["/destinations","Destinations"],["/packages","Packages"],["/about","About Us"],["/contact","Contact"],["/plan-your-trip","Plan Your Trip"]];
 export function Navbar() {
- return <header className="navbar"><Logo /><nav aria-label="Main navigation">{links.map(([to,label])=><NavLink key={to} to={to} end={to==="/"} className={to==="/plan-your-trip"?"mobile-plan-link":undefined}>{label}</NavLink>)}</nav><NavLink className="nav-button" to="/plan-your-trip">Plan Your Trip</NavLink></header>;
+ const [open,setOpen]=useState(false);
+ const location=useLocation();
+ useEffect(()=>setOpen(false),[location.pathname,location.search]);
+ useEffect(()=>{if(!open)return;const close=e=>{if(e.key==="Escape")setOpen(false);};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close);},[open]);
+ return <header className="navbar"><Logo/><button type="button" className="site-menu-toggle" aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} aria-controls="site-navigation" onClick={()=>setOpen(v=>!v)}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d={open?"M6 6l12 12M18 6L6 18":"M4 6h16M4 12h16M4 18h16"}/></svg></button><nav id="site-navigation" className={open?"site-nav-open":""} aria-label="Main navigation">{links.map(([to,label])=><NavLink key={to} to={to} end={to==="/"} onClick={()=>setOpen(false)} className={to==="/plan-your-trip"?"mobile-plan-link":undefined}>{label}</NavLink>)}</nav><NavLink className="nav-button" to="/plan-your-trip">Plan Your Trip</NavLink></header>;
 }
 export function Footer() { return (<footer>
         <div className="footer-logo">
