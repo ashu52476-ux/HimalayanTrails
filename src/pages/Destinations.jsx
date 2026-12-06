@@ -106,8 +106,8 @@ function Destinations() {
               key={destination.name}
             >
               <div
-                className="destination-large-image">
-                {destination.image && <img className="lazy-card-image" src={destination.image} alt="" loading="lazy" decoding="async" />}
+                className={"destination-large-image"+(destination.image?"":" destination-no-photo")}>
+                {destination.image ? <img className="lazy-card-image" src={destination.image} alt="" loading="lazy" decoding="async" /> : <span className="destination-text-cover">{destination.name}</span>}
                 <span className="destination-number">
                   {String(index + 1).padStart(2, "0")}
                 </span>
