@@ -336,6 +336,7 @@ function PageProgress() {
   );
 }
 
+const PackageDetail = lazy(() => import("./pages/TravelPages").then(m => ({default:m.PackageDetail})));
 const Packages = lazy(() => import("./pages/TravelPages").then(m => ({default:m.Packages})));
 const About = lazy(() => import("./pages/TravelPages").then(m => ({default:m.About})));
 const Contact = lazy(() => import("./pages/TravelPages").then(m => ({default:m.Contact})));
@@ -355,6 +356,7 @@ function AppRouter() {
 <Route path="/destinations/:slug" element={<DestinationGuide />} />
 <Route path="/destinations/manali" element={<Manali />} />
 <Route path="/destinations/shimla" element={<Shimla />} />
+      <Route path="/packages/:slug" element={<DedicatedPage Page={PackageDetail}/>} />
       <Route path="/packages" element={<DedicatedPage Page={Packages}/>} />
         <Route path="/about" element={<DedicatedPage Page={About}/>} />
         <Route path="/contact" element={<DedicatedPage Page={Contact}/>} />
