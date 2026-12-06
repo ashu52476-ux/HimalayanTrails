@@ -5,7 +5,7 @@ function ScrollToTop() {
 
   React.useEffect(() => {
     if (hash) {
-      document.querySelector(hash)?.scrollIntoView();
+      try { document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView(); } catch { /* Ignore malformed fragments. */ }
     } else {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
@@ -126,7 +126,7 @@ function App() {
 
           <p>
             Discover some of the most beautiful destinations across
-            Himachal Pradesh.
+            Himachal Pradesh and nearby Chandigarh.
           </p>
         </div>
 
@@ -172,15 +172,16 @@ function App() {
             </div>
           </Link>
 
-          <article className="destination-card custom">
+          <Link to="/plan-your-trip" className="destination-card custom">
             <div>
               <span>06</span>
               <h3>Your Himachal</h3>
               <p>Tell us where you want to go</p>
             </div>
-          </article>
+          </Link>
 
         </div>
+        <Link className="editorial-more" to="/destinations">View all destinations →</Link>
       </section>
 
       {/* PACKAGES */}
@@ -197,26 +198,26 @@ function App() {
           <article className="package-card">
             <div className="package-image package-shimla"></div>
             <div className="package-body">
-              <span>4 DAYS / 3 NIGHTS</span>
-              <h3>Shimla & Manali Escape</h3>
+              <span>6 DAYS / 5 NIGHTS</span>
+              <h3>Shimla & Manali</h3>
               <p>
                 A perfect introduction to the mountains with scenic
                 views, local experiences and comfortable stays.
               </p>
-              <Link to="/plan-your-trip">Enquire Now →</Link>
+              <Link to="/packages/shimla-manali">View Itinerary →</Link>
             </div>
           </article>
 
           <article className="package-card">
             <div className="package-image package-spiti"></div>
             <div className="package-body">
-              <span>5+ DAYS</span>
+              <span>9 DAYS / 8 NIGHTS</span>
               <h3>Spiti Valley Adventure</h3>
               <p>
                 Explore the raw beauty, monasteries and high-altitude
                 landscapes of the Spiti Valley.
               </p>
-              <Link to="/plan-your-trip">Enquire Now →</Link>
+              <Link to="/packages/spiti">View Itinerary →</Link>
             </div>
           </article>
 
@@ -234,6 +235,7 @@ function App() {
           </article>
 
         </div>
+        <Link className="editorial-more" to="/packages">View all packages →</Link>
       </section>
 
       {/* ABOUT */}
@@ -261,8 +263,8 @@ function App() {
             Himalayas, we'll help you plan it.
           </p>
 
-          <Link to="/plan-your-trip" className="primary-button">
-            Start Your Journey →
+          <Link to="/about" className="primary-button">
+            Our Story →
           </Link>
         </div>
       </section>
@@ -343,11 +345,13 @@ const Contact = lazy(() => import("./pages/TravelPages").then(m => ({default:m.C
 const PlanTrip = lazy(() => import("./pages/TravelPages").then(m => ({default:m.PlanTrip})));
 function DedicatedPage({Page}) { return <div className="site"><Navbar/><Page/><Footer/></div>; }
 
+function NotFound(){return <div className="site"><Navbar/><main className="dedicated-heading"><span className="section-label">PAGE NOT FOUND</span><h1>Off the beaten path.</h1><p>We couldn’t find this page.</p><Link className="primary-button" to="/">Return home →</Link></main><Footer/></div>}
+function PublicLoading(){const {pathname}=useLocation();return pathname.startsWith("/admin")?null:<div className="public-loading" role="status">Loading your journey…</div>}
 function AppRouter() {
   return (
     <BrowserRouter>
       <PageProgress />
-      <Suspense fallback={null}>
+      <Suspense fallback={<PublicLoading/>}>
       <ScrollToTop />
       <Routes>
         <Route path="/admin/*" element={<Admin />} />
@@ -361,6 +365,7 @@ function AppRouter() {
         <Route path="/about" element={<DedicatedPage Page={About}/>} />
         <Route path="/contact" element={<DedicatedPage Page={Contact}/>} />
         <Route path="/plan-your-trip" element={<DedicatedPage Page={PlanTrip}/>} />
+      <Route path="*" element={<NotFound/>}/>
       </Routes>
       </Suspense>
     </BrowserRouter>
