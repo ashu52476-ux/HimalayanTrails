@@ -19,7 +19,7 @@ export function Footer() { return (<footer>
             decoding="async"
           />
           <div>
-            <div className="logo-name">Himalayan Trails</div>
+            <div className="logo-name">Himalayan Trail</div>
             <div className="logo-sub">CO.</div>
           </div>
         </div>
@@ -37,7 +37,7 @@ export function Footer() { return (<footer>
         </div>
 
         <div className="copyright">
-          © 2026 Himalayan Trails Co. All rights reserved.
+          © 2026 Himalayan Trail Co. All rights reserved.
           <div style={{marginTop:"12px"}}><Link to="/admin/login" style={{color:"inherit",fontSize:"0.85rem",textDecoration:"underline"}}>Admin Login</Link></div>
         </div>
       </footer>); }
