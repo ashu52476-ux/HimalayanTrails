@@ -12,5 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           du -ah public | sort -hr | head -40
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
           ffmpeg -version
           python -m pip install Pillow
