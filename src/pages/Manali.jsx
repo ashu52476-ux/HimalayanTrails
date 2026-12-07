@@ -10,7 +10,7 @@ const places=[
 ["Naggar","Discover heritage architecture, village culture and views over the Kullu Valley."]
 ];
 export default function Manali(){
- useEffect(()=>{const old=document.title;document.title="Manali Travel Guide & Tour Packages | Himalayan Trails Co.";return()=>{document.title=old}},[]);
+ useEffect(()=>{const old=document.title;document.title="Manali Travel Guide & Tour Packages | Himalayan Trail Co.";return()=>{document.title=old}},[]);
  return <div className="shimla-page"><Navbar/>
  <section className="shimla-hero manali" style={{backgroundSize:"cover",backgroundPosition:"center"}}><div className="shimla-hero-overlay"/><div className="shimla-hero-content"><span>HIMACHAL PRADESH · MANALI</span><h1>Mountains.<br/>Adventure. Escape.</h1><p>Discover alpine valleys, riverside villages, snow-covered peaks and unforgettable Himalayan journeys.</p></div></section>
  <section className="shimla-intro"><div className="shimla-intro-text"><span className="section-label">ABOUT MANALI</span><h2>Where the mountains meet adventure.</h2><p>Nestled in the Kullu Valley beside the Beas River, Manali brings together forest trails, mountain scenery, traditional villages and lively cafés.</p><p>From peaceful temple visits to scenic excursions towards Solang and Lahaul, discover a journey shaped around your interests and the season.</p></div><div className="shimla-facts">{[["KNOWN FOR","Mountains & Adventure"],["IDEAL STAY","3–5 Days"],["EXPERIENCE","Nature · Culture · Adventure"]].map(([a,b])=><div key={a}><span>{a}</span><strong>{b}</strong></div>)}</div></section>

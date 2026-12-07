@@ -9,7 +9,7 @@ export default function Logo() {
         className="navbar-logo"
       />
       <div>
-        <div className="logo-name">Himalayan Trails</div>
+        <div className="logo-name">Himalayan Trail</div>
         <div className="logo-sub">CO.</div>
       </div>
     </Link>
