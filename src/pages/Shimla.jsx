@@ -8,37 +8,37 @@ function Shimla() {
     name: "The Ridge & Christ Church",
     description:
       "The heart of Shimla, The Ridge offers beautiful mountain views and is home to the iconic Christ Church, one of the city's best-known heritage landmarks.",
-   image: "/images/shimla/christ-church.png",
+   image: "/images/shimla/christ-church-png.webp",
   },
   {
     name: "Mall Road",
     description:
       "Shimla's famous pedestrian shopping street, filled with cafés, restaurants, local handicrafts, woollens and the classic hill-station atmosphere.",
-  image: "/images/shimla/mall-road.png",
+  image: "/images/shimla/mall-road-png.webp",
   },
   {
   name: "Jakhoo Temple & Hanuman Statue",
   description:
     "Located on Jakhoo Hill, this famous temple is associated with Lord Hanuman and is known for its striking Hanuman statue and beautiful Himalayan surroundings.",
-  image: "/images/shimla/jakhoo.png",
+  image: "/images/shimla/jakhoo-png.webp",
 },
   {
     name: "Viceregal Lodge",
     description:
       "A remarkable colonial-era building that now houses the Indian Institute of Advanced Study and forms an important part of Shimla's heritage.",
-   image: "/images/shimla/lodge.png",
+   image: "/images/shimla/lodge-png.webp",
   },
   {
   name: "Kufri",
   description:
     "A popular mountain excursion near Shimla known for Himalayan scenery, nature experiences and winter activities.",
-  image: "/images/shimla/kufri.png",
+  image: "/images/shimla/kufri-png.webp",
 },
   {
     name: "Naldehra & Mashobra",
     description:
       "Peaceful escapes surrounded by forests and mountain landscapes, ideal for travellers looking beyond the busy city centre.",
-    image: "/images/shimla/naldehra.png",
+    image: "/images/shimla/naldehra-png.webp",
   },
 ];
 

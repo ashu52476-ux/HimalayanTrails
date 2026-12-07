@@ -1,0 +1,59 @@
+name: Optimize media
+on:
+  push:
+    branches: [media-optimization]
+    paths: ['.github/workflows/optimize-media.yml']
+permissions:
+  contents: write
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install Pillow
+      - name: Optimize photographs and update references
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageOps
+          files = list(Path('public/images/shimla').glob('*')) + [Path('public/spiti.jpg')]
+          for p in files:
+              if p.suffix.lower() not in ('.jpg','.jpeg','.png'): continue
+              target = p.with_name(p.stem + '-' + p.suffix[1:] + '.webp')
+              with Image.open(p) as im:
+                  im = ImageOps.exif_transpose(im)
+                  im.thumbnail((1920,1920))
+                  im.save(target, 'WEBP', quality=85, method=6)
+              if target.stat().st_size >= p.stat().st_size:
+                  target.unlink()
+                  continue
+              old = p.relative_to('public').as_posix()
+              new = target.relative_to('public').as_posix()
+              for root in ('src','api','public'):
+                  for f in Path(root).rglob('*'):
+                      if f.suffix not in ('.jsx','.js','.ts','.tsx','.css','.html','.json'): continue
+                      if any(x in f.name.lower() for x in ('admin','hotelmaster','packagebuilder','quotationprint')): continue
+                      s=f.read_text()
+                      if old in s: f.write_text(s.replace(old,new))
+              print(old, p.stat().st_size, '->', target.stat().st_size)
+          PY
+      - name: Compress hero videos
+        run: |
+          for f in public/videos/*.mp4; do
+            ffmpeg -nostdin -y -i "$f" -vf "scale=w='min(1920,iw)':h=-2" -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart "$f.tmp.mp4"
+            if [ "$(stat -c%s "$f.tmp.mp4")" -lt "$(stat -c%s "$f")" ]; then mv "$f.tmp.mp4" "$f"; else rm "$f.tmp.mp4"; fi
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci && npm run build
+      - name: Commit preview assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public src api
+          git diff --cached --quiet || git commit -m "Optimize public media for preview"
+          git push origin HEAD:media-optimization
