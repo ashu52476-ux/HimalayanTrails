@@ -92,7 +92,56 @@ export default function Admin() {
       unsubscribe?.();
     };
   }, []);
+  const [notice, setNotice] = useState("");
+  async function passwordLogin(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const fields = new FormData(form);
+    const email = fields.get("email").trim();
+    const reset = event.nativeEvent.submitter?.value === "reset";
+    if (!form.elements.email.reportValidity()) return;
+    setBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      const { sdk, auth } = await loadAuth();
+      if (reset) {
+        await sdk.sendPasswordResetEmail(auth, email);
+        setNotice(
+          "If this account is registered, check your inbox for a CRM password link.",
+        );
+      } else {
+        await sdk.signInWithEmailAndPassword(
+          auth,
+          email,
+          fields.get("password"),
+        );
+      }
+    } catch (e) {
+      if (e.code === "auth/operation-not-allowed")
+        setError(
+          "Email/password sign-in is disabled in Firebase. Use Google or contact the administrator.",
+        );
+      else if (e.code === "auth/too-many-requests")
+        setError("Too many attempts. Please try again later.");
+      else if (e.code === "auth/network-request-failed")
+        setError("Check your internet connection and try again.");
+      else if (reset && e.code === "auth/user-not-found")
+        setNotice(
+          "If this account is registered, check your inbox for a CRM password link.",
+        );
+      else
+        setError(
+          reset
+            ? "Could not send the password link. Please try again."
+            : "Sign-in failed. Check your User ID and CRM password.",
+        );
+    } finally {
+      setBusy(false);
+    }
+  }
   async function login() {
+    setNotice("");
     setBusy(true);
     setError("");
     try {
@@ -153,15 +202,53 @@ export default function Admin() {
           <div className="ht-brand">HIMALAYAN TRAIL CO.</div>
           <small>BUSINESS MANAGEMENT PORTAL</small>
           <h1>Welcome back</h1>
-          <p>Sign in with your authorized Google account.</p>
+          <form className="crm-login" onSubmit={passwordLogin}>
+            <label>
+              User ID
+              <input
+                type="email"
+                name="email"
+                autoComplete="username"
+                placeholder="Approved email address"
+                required
+              />
+            </label>
+            <label>
+              CRM password
+              <input
+                type="password"
+                name="password"
+                autoComplete="current-password"
+                placeholder="Enter your CRM password"
+                required
+              />
+            </label>
+            <button disabled={!ready || busy} type="submit">
+              Sign in
+            </button>
+            <button
+              disabled={!ready || busy}
+              type="submit"
+              value="reset"
+              formNoValidate
+              className="crm-reset"
+            >
+              Set or reset CRM password
+            </button>
+          </form>
+          {notice && <p role="status">{notice}</p>}
           {!ready && (
             <p role="status">
               Admin setup pending. Firebase configuration is required.
             </p>
           )}
           {error && <p role="alert">{error}</p>}
-          <button disabled={!ready || busy} onClick={login}>
-            {busy ? "Signing in…" : "Continue with Google"}
+          <button
+            className="crm-google"
+            disabled={!ready || busy}
+            onClick={login}
+          >
+            Continue with Google
           </button>
           <Link to="/">← Back to website</Link>
         </section>

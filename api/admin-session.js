@@ -9,7 +9,7 @@ export default async function handler(req,res){
  try{
  const payload=JSON.parse(Buffer.from(token.split(".")[1],"base64url").toString());
  if(payload.aud!==project||payload.iss!=="https://securetoken.google.com/"+project) return res.status(401).json({error:"Session project mismatch (ADMIN_PROJECT)"});
- if(!Number.isFinite(payload.exp)||payload.exp<=Date.now()/1000||payload.firebase?.sign_in_provider!=="google.com") return res.status(401).json({error:"Session expired or unsupported provider (ADMIN_TOKEN)"});
+ if(!Number.isFinite(payload.exp)||payload.exp<=Date.now()/1000||!["google.com","password"].includes(payload.firebase?.sign_in_provider)) return res.status(401).json({error:"Session expired or unsupported provider (ADMIN_TOKEN)"});
  const upstream=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({idToken:token}),signal:AbortSignal.timeout(10000)});
  if(!upstream.ok){
  const detail=await upstream.json().catch(()=>({}));

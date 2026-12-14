@@ -295,3 +295,49 @@
     padding: 0;
   }
 }
+.ht-login .ht-login-card {
+  padding: clamp(20px, 4vw, 34px);
+  font-size: 14px;
+}
+.ht-login .ht-login-card h1 {
+  font-size: 24px;
+  margin: 8px 0;
+}
+.crm-login,
+.crm-login label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+.crm-login {
+  gap: 14px;
+}
+.crm-login input {
+  min-width: 0;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #bccad5;
+  border-radius: 7px;
+  font: 400 16px system-ui;
+  color: #203447;
+  background: white;
+}
+.ht-login
+  .ht-login-card
+  button:is(.crm-google, .crm-reset):not(.ht-nav-backdrop) {
+  background: white;
+  color: #345f83;
+  border: 1px solid #cbd6e0;
+}
+.ht-login .ht-login-card button.crm-reset:not(.ht-nav-backdrop) {
+  border: none;
+  padding: 7px;
+}
+.ht-login
+  .ht-login-card
+  button:is(.crm-google, .crm-reset):hover:not(:disabled) {
+  background: #eef4fa;
+}
+.ht-login-card p {
+  margin: 0;
+}
