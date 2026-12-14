@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import AdminIcon from "./AdminIcon";
 
-import { stages, colors, dateLabel, request, normalize } from "./crmData";
+import { stages, colors, dateLabel, request, watchLeads } from "./crmData";
 export default function Leads({ loadAuth, writable, quote }) {
   const { state } = useLocation();
   const [rows, setRows] = useState(null),
@@ -13,17 +13,17 @@ export default function Leads({ loadAuth, writable, quote }) {
     [draft, edit] = useState(null),
     [saving, busy] = useState(false),
     [failure, fail] = useState("");
+  const editing = !!draft;
   useEffect(() => {
-    const c = new AbortController();
-    request(loadAuth, { action: "list" }, c.signal)
-      .then((data) => {
-        if (!c.signal.aborted) setRows(data.leads.map(normalize));
-      })
-      .catch((e) => {
-        if (!c.signal.aborted) setError(e.message);
-      });
-    return () => c.abort();
-  }, [loadAuth, reload]);
+    if (editing) return;
+    return watchLeads(loadAuth, (data) => {
+      setRows(data);
+      setError("");
+    }, (error) => {
+      setRows(null);
+      setError(error.message);
+    });
+  }, [loadAuth, reload, editing]);
   const today = new Date().toLocaleDateString("sv-SE", {
     timeZone: "Asia/Kolkata",
   });
@@ -71,7 +71,7 @@ export default function Leads({ loadAuth, writable, quote }) {
     <div className="crm">
       <div className="crm-heading">
         <div>
-          <small>SALES OVERVIEW</small>
+          <small>WEBSITE LEADS · AUTO-REFRESH 1 MIN</small>
           <h1>Customer enquiries</h1>
         </div>
         {quote && <Link to="/admin/package-builder">+ Build quotation</Link>}

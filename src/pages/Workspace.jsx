@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { stages, colors, dateLabel, request, normalize } from "./crmData";
+import { stages, colors, dateLabel, watchLeads } from "./crmData";
 import AdminIcon from "./AdminIcon";
 import "./Workspace.css";
 
@@ -26,10 +26,11 @@ export function Dashboard({ loadAuth, session, links }) {
         if (alive) set((old) => ({ ...old, [key]: null }));
       }
     }
-    if (session.permissions.includes("leads"))
-      read("leads", async () =>
-        (await request(loadAuth, { action: "list" })).leads.map(normalize),
-      );
+    const stop = session.permissions.includes("leads")
+      ? watchLeads(loadAuth,
+          leads => set(old => ({ ...old, leads })),
+          () => set(old => ({ ...old, leads: null })))
+      : null;
     for (const key of ["packages", "hotels"])
       if (session.permissions.includes(key))
         read(key, async () => {
@@ -39,6 +40,7 @@ export function Dashboard({ loadAuth, session, links }) {
         });
     return () => {
       alive = false;
+      stop?.();
     };
   }, [session, loadAuth, version]);
   const leads = data.leads || [],

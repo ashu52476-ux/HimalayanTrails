@@ -47,3 +47,29 @@ function normalize(row) {
 }
 
 export { stages, colors, dateLabel, request, normalize };
+
+// Refresh only visible CRM screens. Stop pending reads when an editor opens.
+export function watchLeads(loadAuth, receive, failed) {
+  const controller = new AbortController();
+  let pending = false;
+  async function refresh() {
+    if (pending || document.hidden || controller.signal.aborted) return;
+    pending = true;
+    try {
+      const data = await request(loadAuth, { action: "list" }, controller.signal);
+      if (!controller.signal.aborted) receive(data.leads.map(normalize));
+    } catch (error) {
+      if (!controller.signal.aborted) failed(error);
+    } finally {
+      pending = false;
+    }
+  }
+  refresh();
+  const timer = window.setInterval(refresh, 60000);
+  document.addEventListener("visibilitychange", refresh);
+  return () => {
+    controller.abort();
+    window.clearInterval(timer);
+    document.removeEventListener("visibilitychange", refresh);
+  };
+}
