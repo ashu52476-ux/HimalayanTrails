@@ -4,6 +4,7 @@ import "./Admin.css";
 import AdminIcon from "./AdminIcon";
 import PackageBuilder from "./PackageBuilder";
 import HotelMaster from "./HotelMaster";
+import { Dashboard, Employees } from "./Workspace";
 import Leads from "./Leads";
 import "./CRM.css";
 const config = {
@@ -257,11 +258,14 @@ export default function Admin() {
   }
   const builder = location.pathname === "/admin/package-builder";
   const hotels = location.pathname === "/admin/hotels";
+  const can = (key) => session.permissions?.includes(key);
   const links = [
-    ["dashboard", "Lead pipeline", "users"],
-    ["package-builder", "Package builder", "file"],
-    ["hotels", "Hotel master", "hotel"],
-  ];
+    ["dashboard", "Dashboard", "home"],
+    can("leads") && ["leads", "Lead pipeline", "users"],
+    can("packages") && ["package-builder", "Package builder", "file"],
+    can("hotels") && ["hotels", "Hotel master", "hotel"],
+    session.owner && ["employees", "Employees", "users"],
+  ].filter(Boolean);
   const page = links.find(([key]) => location.pathname === "/admin/" + key);
   if (!page) return <Navigate to="/admin/dashboard" replace />;
   return (
@@ -311,8 +315,16 @@ export default function Admin() {
             <PackageBuilder loadAuth={loadAuth} />
           ) : hotels ? (
             <HotelMaster loadAuth={loadAuth} />
+          ) : page[0] === "employees" ? (
+            <Employees loadAuth={loadAuth} />
+          ) : page[0] === "dashboard" ? (
+            <Dashboard loadAuth={loadAuth} session={session} links={links} />
           ) : (
-            <Leads loadAuth={loadAuth} />
+            <Leads
+              loadAuth={loadAuth}
+              writable={can("update")}
+              quote={can("packages")}
+            />
           )}
         </div>
       </div>

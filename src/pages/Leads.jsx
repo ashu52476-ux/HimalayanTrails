@@ -1,60 +1,15 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import AdminIcon from "./AdminIcon";
 
-const stages = ["New", "Contacted", "Quotation Sent", "Confirmed", "Closed"];
-const colors = ["#3568bc", "#8964ae", "#b77219", "#138069", "#68788c"];
-const dateLabel = (value) =>
-  value
-    ? new Date(value + "T00:00:00").toLocaleDateString("en-IN", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-      })
-    : "—";
-async function request(loadAuth, body, signal) {
-  const { auth } = await loadAuth();
-  const token = await auth.currentUser.getIdToken();
-  const res = await fetch("/api/admin-crm", {
-    method: "POST",
-    signal,
-    headers: {
-      Authorization: "Bearer " + token,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(body),
-  });
-  const data = await res.json();
-  if (!res.ok) throw Error(data.error || "CRM unavailable");
-  return data;
-}
-function normalize(row) {
-  const fields = Object.fromEntries(
-    Object.entries(row).map(([k, v]) => [
-      k.toLowerCase().replace(/[^a-z]/g, ""),
-      String(v ?? ""),
-    ]),
-  );
-  const date = (s) =>
-    s?.match(/^\d{4}-\d\d-\d\dT/)
-      ? new Date(s).toLocaleDateString("sv-SE", { timeZone: "Asia/Kolkata" })
-      : s || "";
-  return {
-    ...fields,
-    leadId: fields.leadid || fields.id,
-    name: fields.name || fields.customername,
-    travelDate: date(fields.traveldate),
-    followUp: date(fields.followup || fields.followupdate),
-    status: fields.status || "New",
-    remarks: fields.remarks || "",
-  };
-}
-export default function Leads({ loadAuth }) {
+import { stages, colors, dateLabel, request, normalize } from "./crmData";
+export default function Leads({ loadAuth, writable, quote }) {
+  const { state } = useLocation();
   const [rows, setRows] = useState(null),
     [error, setError] = useState(""),
     [reload, refresh] = useState(0);
-  const [filter, select] = useState("All"),
-    [query, search] = useState(""),
+  const [filter, select] = useState(state?.filter || "All"),
+    [query, search] = useState(state?.search || ""),
     [draft, edit] = useState(null),
     [saving, busy] = useState(false),
     [failure, fail] = useState("");
@@ -91,6 +46,7 @@ export default function Leads({ loadAuth }) {
     visible.sort((a, b) => a.followUp.localeCompare(b.followUp));
   async function save(e) {
     e.preventDefault();
+    if (!writable) return;
     const { leadId, status, followUp, remarks } = draft;
     busy(true);
     fail("");
@@ -118,7 +74,7 @@ export default function Leads({ loadAuth }) {
           <small>SALES OVERVIEW</small>
           <h1>Customer enquiries</h1>
         </div>
-        <Link to="/admin/package-builder">+ Build quotation</Link>
+        {quote && <Link to="/admin/package-builder">+ Build quotation</Link>}
       </div>
       <div className="crm-counts">
         {["All", ...stages, "Due"].map((f, i) => (
@@ -230,6 +186,7 @@ export default function Leads({ loadAuth }) {
             <label>
               Stage
               <select
+                disabled={!writable}
                 value={draft.status}
                 onChange={(e) => edit({ ...draft, status: e.target.value })}
               >
@@ -241,6 +198,7 @@ export default function Leads({ loadAuth }) {
             <label>
               Follow-up date
               <input
+                disabled={!writable}
                 type="date"
                 value={draft.followUp}
                 onChange={(e) => edit({ ...draft, followUp: e.target.value })}
@@ -249,6 +207,7 @@ export default function Leads({ loadAuth }) {
             <label>
               Remarks
               <textarea
+                readOnly={!writable}
                 rows="4"
                 maxLength={2000}
                 value={draft.remarks}
@@ -256,9 +215,11 @@ export default function Leads({ loadAuth }) {
               />
             </label>
             {failure && <span role="alert">{failure}</span>}
-            <button disabled={saving || !draft.leadId}>
-              <AdminIcon name="check" /> {saving ? "Saving…" : "Save changes"}
-            </button>
+            {writable && (
+              <button disabled={saving || !draft.leadId}>
+                <AdminIcon name="check" /> {saving ? "Saving…" : "Save changes"}
+              </button>
+            )}
             <button type="button" disabled={saving} onClick={() => edit(null)}>
               Cancel
             </button>
