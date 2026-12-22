@@ -37,17 +37,20 @@ function loadAuth() {
 function SignInButton({ disabled }) {
   const [side, setSide] = useState("center");
 
+  function canDodge(button) {
+    // Use the browser's validity state, including values filled by a password manager.
+    return (
+      !disabled &&
+      button.form.matches(":invalid") &&
+      !button.matches(":focus-visible") &&
+      window.matchMedia("(prefers-reduced-motion: no-preference)").matches
+    );
+  }
+
   function dodge(event) {
     const button = event.currentTarget;
-    // Use the browser's validity state, including values filled by a password manager.
-    if (
-      disabled ||
-      button.form.matches(":valid") ||
-      button.matches(":focus-visible") ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
+    if (!canDodge(button)) return;
+    if (event.type === "pointerdown") event.preventDefault();
 
     const { left, width } = button.parentElement.getBoundingClientRect();
     setSide(event.clientX < left + width / 2 ? "right" : "left");
@@ -69,12 +72,16 @@ function SignInButton({ disabled }) {
           type="submit"
           disabled={disabled}
           data-side={side}
+          onPointerDown={(event) => {
+            if (event.isPrimary && event.button === 0) dodge(event);
+          }}
           onPointerMove={(event) => {
             if (event.pointerType === "mouse" && !event.buttons) dodge(event);
           }}
           onClick={(event) => {
-            // Move after a tap so the native submit action can still focus the missing field.
-            if (event.detail > 0) dodge(event);
+            // A canceled pointerdown can still produce a click. Keep keyboard submits native.
+            const fromPointer = event.detail > 0 || event.nativeEvent.pointerType;
+            if (fromPointer && canDodge(event.currentTarget)) event.preventDefault();
           }}
         >
           Sign in <span aria-hidden="true">→</span>

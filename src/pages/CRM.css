@@ -362,6 +362,8 @@
   }
   .crm-login:invalid .crm-trail button:not(:focus-visible, :disabled) {
     width: min(100%, clamp(106px, 40%, 140px));
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
   .crm-login:invalid .crm-trail button[data-side="left"] {
     transform: translateX(calc(50% - 50cqi));
