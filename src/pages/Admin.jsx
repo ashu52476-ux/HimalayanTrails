@@ -33,6 +33,64 @@ function loadAuth() {
     });
   return authPromise;
 }
+
+function SignInButton({ disabled }) {
+  const [side, setSide] = useState("center");
+
+  function dodge(event) {
+    const button = event.currentTarget;
+    // Use the browser's validity state, including values filled by a password manager.
+    if (
+      disabled ||
+      button.form.matches(":valid") ||
+      button.matches(":focus-visible") ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const { left, width } = button.parentElement.getBoundingClientRect();
+    setSide(event.clientX < left + width / 2 ? "right" : "left");
+  }
+
+  return (
+    <div className="crm-sign-in">
+      <div className="crm-trail">
+        <svg aria-hidden="true" viewBox="0 0 360 48" fill="none">
+          <path
+            d="M12 30 C45 -3 72 42 116 22 S206 5 250 26 S306 41 348 27"
+            stroke="currentColor" strokeWidth="2" strokeDasharray="3 6" strokeLinecap="round"
+          />
+          <circle cx="12" cy="30" r="4" fill="white" stroke="currentColor" strokeWidth="2.5" />
+          <path d="M348 28s-8-8-8-14a8 8 0 0 1 16 0c0 6-8 14-8 14Z" fill="currentColor" />
+          <circle cx="348" cy="14" r="3" fill="white" />
+        </svg>
+        <button
+          type="submit"
+          disabled={disabled}
+          data-side={side}
+          onPointerMove={(event) => {
+            if (event.pointerType === "mouse" && !event.buttons) dodge(event);
+          }}
+          onClick={(event) => {
+            // Move after a tap so the native submit action can still focus the missing field.
+            if (event.detail > 0) dodge(event);
+          }}
+        >
+          Sign in <span aria-hidden="true">→</span>
+        </button>
+      </div>
+      <div className="crm-login-hint">
+        <span className="crm-trail-steps" aria-hidden="true" />
+        <span className="crm-trail-start">Fill both fields to catch the button.</span>
+        <span className="crm-trail-email">Enter a valid email address.</span>
+        <span className="crm-trail-password">Enter your CRM password.</span>
+        <span className="crm-trail-ready">Ready to sign in.</span>
+      </div>
+    </div>
+  );
+}
+
 export default function Admin() {
   const [session, setSession] = useState(null),
     [loading, setLoading] = useState(ready),
@@ -224,9 +282,7 @@ export default function Admin() {
                 required
               />
             </label>
-            <button disabled={!ready || busy} type="submit">
-              Sign in
-            </button>
+            <SignInButton disabled={!ready || busy} />
             <button
               disabled={!ready || busy}
               type="submit"

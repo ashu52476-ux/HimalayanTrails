@@ -322,6 +322,92 @@
   color: #203447;
   background: white;
 }
+.crm-login :is(input, button):focus-visible {
+  outline: 3px solid #345f83;
+  outline-offset: 2px;
+}
+.crm-trail {
+  display: grid;
+  place-items: center;
+  position: relative;
+  container-type: inline-size;
+}
+.crm-trail > svg {
+  position: absolute;
+  visibility: hidden;
+  width: 100%;
+  height: 100%;
+  color: #7693ac;
+  pointer-events: none;
+}
+.crm-trail button {
+  position: relative;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px;
+  border-radius: 9px;
+}
+.crm-trail button span {
+  margin-left: 6px;
+}
+.crm-login-hint {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .crm-login:invalid .crm-trail:has(button:enabled) > svg {
+    visibility: visible;
+  }
+  .crm-trail button {
+    transition: transform 240ms cubic-bezier(.2,.8,.2,1), width 230ms ease;
+  }
+  .crm-login:invalid .crm-trail button:not(:focus-visible, :disabled) {
+    width: min(100%, clamp(106px, 40%, 140px));
+  }
+  .crm-login:invalid .crm-trail button[data-side="left"] {
+    transform: translateX(calc(50% - 50cqi));
+  }
+  .crm-login:invalid .crm-trail button[data-side="right"] {
+    transform: translateX(calc(50cqi - 50%));
+  }
+  .crm-trail button:focus-visible {
+    transition: none;
+  }
+  .crm-login-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 9px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #486278;
+  }
+  .crm-trail-steps {
+    display: flex;
+    gap: 3px;
+  }
+  .crm-trail-steps::before,
+  .crm-trail-steps::after {
+    content: "";
+    width: 15px;
+    height: 4px;
+    border-radius: 2px;
+    background: #d6e0e8;
+  }
+  .crm-login:has(input:valid) .crm-trail-steps::before,
+  .crm-login:valid .crm-trail-steps::after {
+    background: var(--ht-accent);
+  }
+  .crm-login-hint span:not(.crm-trail-steps) {
+    display: none;
+  }
+  .crm-login:not(:has(input:valid, input:not(:placeholder-shown))) .crm-trail-start,
+  .crm-login:has([name="email"]:invalid):has(input:not(:placeholder-shown)) .crm-trail-email,
+  .crm-login:invalid:has([name="email"]:valid) .crm-trail-password,
+  .crm-login:valid .crm-trail-ready {
+    display: block;
+  }
+}
 .ht-login
   .ht-login-card
   button:is(.crm-google, .crm-reset):not(.ht-nav-backdrop) {
