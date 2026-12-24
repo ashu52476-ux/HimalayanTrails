@@ -89,7 +89,7 @@ function SignInButton({ disabled }) {
       </div>
       <div className="crm-login-hint">
         <span className="crm-trail-steps" aria-hidden="true" />
-        <span className="crm-trail-start">Fill both fields to catch the button.</span>
+        <span className="crm-trail-start">Enter your email and password to sign in.</span>
         <span className="crm-trail-email">Enter a valid email address.</span>
         <span className="crm-trail-password">Enter your CRM password.</span>
         <span className="crm-trail-ready">Ready to sign in.</span>
@@ -105,6 +105,7 @@ export default function Admin() {
     [busy, setBusy] = useState(false);
   const navigate = useNavigate(),
     location = useLocation();
+  const [showPassword, setShowPassword] = useState(false);
   const [menu, setMenu] = useState(false);
   useEffect(() => {
     if (!menu) return;
@@ -258,37 +259,47 @@ export default function Admin() {
     return (
       <main className="ht-admin ht-login">
         <section className="ht-login-card">
-          <img
-            className="ht-login-logo"
-            src="/himalayan-trails-logo.png.png"
-            alt="Himalayan Trail Co. logo"
-            width="84"
-            height="84"
-          />
-          <div className="ht-brand">HIMALAYAN TRAIL CO.</div>
-          <small>BUSINESS MANAGEMENT PORTAL</small>
-          <h1>Welcome back</h1>
+          <header className="crm-welcome">
+            <img className="ht-login-logo" src="/himalayan-trails-logo.png.png"
+              alt="Himalayan Trail Co." width="120" height="80" />
+            <div>
+              <small>Travel CRM</small>
+              <h1>Welcome back</h1>
+            </div>
+          </header>
           <form className="crm-login" onSubmit={passwordLogin}>
-            <label>
-              User ID
+            <label className="crm-field">
               <input
                 type="email"
                 name="email"
                 autoComplete="username"
-                placeholder="Approved email address"
+                placeholder=" "
                 required
               />
+              <span>Email address</span>
             </label>
-            <label>
-              CRM password
+            <div className="crm-secret">
+              <label className="crm-field">
               <input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 name="password"
                 autoComplete="current-password"
-                placeholder="Enter your CRM password"
+                placeholder=" "
                 required
               />
-            </label>
+                <span>CRM password</span>
+              </label>
+              <button type="button" className="crm-reveal"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                onClick={() => setShowPassword(value => !value)}>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                  <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
+                  <circle cx="12" cy="12" r="3" />
+                  {showPassword && <path d="M3 3L21 21" />}
+                </svg>
+              </button>
+            </div>
             <SignInButton disabled={!ready || busy} />
             <button
               disabled={!ready || busy}
@@ -297,7 +308,7 @@ export default function Admin() {
               formNoValidate
               className="crm-reset"
             >
-              Set or reset CRM password
+              Set or reset password
             </button>
           </form>
           {notice && <p role="status">{notice}</p>}
@@ -307,6 +318,7 @@ export default function Admin() {
             </p>
           )}
           {error && <p role="alert">{error}</p>}
+          <div className="crm-or">or</div>
           <button
             className="crm-google"
             disabled={!ready || busy}
