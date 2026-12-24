@@ -295,36 +295,146 @@
     padding: 0;
   }
 }
+/* Material sign-in surface, scoped to the CRM entry screen. */
+.ht-admin.ht-login {
+  --ht-accent: #365f82;
+  background: radial-gradient(ellipse at top, #394e61, #202c38 70%);
+  padding: 20px 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
 .ht-login .ht-login-card {
-  padding: clamp(20px, 4vw, 34px);
+  width: min(100%, 454px);
+  grid-template-columns: minmax(0, 1fr);
+  padding: 26px clamp(18px, 5vw, 36px) 18px;
+  gap: 10px;
+  border-radius: 28px;
+  box-shadow: 0 4px 10px #101a2633, 0 20px 52px #101a2640;
+  color: #202e3c;
   font-size: 14px;
 }
-.ht-login .ht-login-card h1 {
-  font-size: 24px;
-  margin: 8px 0;
+.ht-login .crm-welcome {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 14px;
 }
-.crm-login,
-.crm-login label {
-  display: grid;
-  gap: 8px;
-  font-weight: 600;
+.ht-login .crm-welcome .ht-login-logo {
+  width: 34%;
+  height: auto;
+  margin: 0;
+}
+.crm-welcome div {
+  border-left: 1px solid #ccd6df;
+  padding-left: 16px;
+}
+.ht-login .crm-welcome small {
+  font: 650 11px system-ui;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #486681;
+}
+.ht-login .ht-login-card h1 {
+  font: 600 clamp(20px, 5vw, 26px)/1.2 system-ui;
+  letter-spacing: -.6px;
+  margin: 4px 0 0;
 }
 .crm-login {
-  gap: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
 }
-.crm-login input {
-  min-width: 0;
+.crm-field, .crm-secret {
+  display: block;
+  position: relative;
+}
+.crm-field input {
   width: 100%;
-  padding: 12px;
-  border: 1px solid #bccad5;
-  border-radius: 7px;
+  height: 56px;
+  padding: 0 15px;
+  border-radius: 8px;
+  border: 1px solid #768594;
   font: 400 16px system-ui;
   color: #203447;
   background: white;
 }
-.crm-login :is(input, button):focus-visible {
+.crm-field span {
+  position: absolute;
+  top: 50%;
+  left: 11px;
+  transform: translateY(-50%);
+  padding: 0 5px;
+  background: white;
+  color: #536576;
+  font: 400 16px system-ui;
+  pointer-events: none;
+}
+.crm-field input:is(:focus, :not(:placeholder-shown), :autofill) + span {
+  top: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+.crm-field input:focus {
+  outline: 2px solid var(--ht-accent);
+  outline-offset: -2px;
+}
+.crm-field input:focus + span { color: var(--ht-accent); }
+.crm-secret input { padding-right: 53px; }
+.ht-login .crm-secret button.crm-reveal:not(.ht-nav-backdrop) {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  color: #405a71;
+  background: transparent;
+  border-radius: 50%;
+}
+.ht-login .crm-secret button.crm-reveal:hover:not(:disabled) { background: #edf3f9; }
+.ht-login .crm-secret button.crm-reveal svg { width: 21px; height: 21px; }
+.ht-login :is(button, a):focus-visible {
   outline: 3px solid #345f83;
   outline-offset: 2px;
+}
+.ht-login .ht-login-card button {
+  border-radius: 30px;
+  font-weight: 600;
+  min-height: 44px;
+}
+.ht-login .crm-trail button {
+  box-shadow: 0 2px 5px #1d354633;
+  min-height: 48px;
+  padding: 10px;
+  white-space: nowrap;
+}
+.crm-login .crm-reset { margin-top: -10px; }
+.crm-or {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #546371;
+  font-size: 13px;
+}
+.crm-or::before, .crm-or::after {
+  content: "";
+  height: 1px;
+  background: #d5dee7;
+  flex: 1;
+}
+.ht-login .ht-login-card > a {
+  color: #506477;
+  text-decoration: none;
+  font-weight: 500;
+}
+.ht-login .ht-login-card > a:hover { text-decoration: underline; }
+.ht-login .ht-login-card p[role="alert"] { color: #a62521; }
+@media (prefers-reduced-motion: no-preference) {
+  .crm-field span { transition: top 150ms ease, font-size 150ms ease; }
+}
+@media (max-width: 380px) {
+  .ht-login .crm-welcome { gap: 9px; }
+  .crm-welcome div { padding-left: 10px; }
+  .ht-login .crm-login-hint { font-size: 11px; }
 }
 .crm-trail {
   display: grid;
