@@ -1,3 +1,4 @@
+import PageHero from "../components/PageHero";
 import { DestinationCard } from "../components/TravelCards";
 import { Link } from "react-router-dom";
 import { Navbar, Footer } from "../components/SiteChrome";
@@ -60,18 +61,11 @@ function Destinations() {
   return (
     <div className="destinations-page">
   <Navbar />
-      <section className="destinations-hero">
-        <div className="destinations-hero-overlay"></div>
-
-        <div className="destinations-hero-content">
-          <span>EXPLORE HIMACHAL & CHANDIGARH</span>
-          <h1>Places Worth<br />Remembering.</h1>
-          <p>
-            From peaceful hill stations to remote Himalayan valleys,
-            discover unforgettable places across Himachal Pradesh and Chandigarh.
-          </p>
-        </div>
-      </section>
+      <PageHero photo="destinations" label="EXPLORE HIMACHAL & CHANDIGARH"
+        title={<>Places Worth<br/>Remembering.</>}>
+        From peaceful hill stations to remote Himalayan valleys,
+        discover unforgettable places across Himachal Pradesh and Chandigarh.
+      </PageHero>
 
       <section className="destinations-list travel-surface">
         <div className="section-heading">

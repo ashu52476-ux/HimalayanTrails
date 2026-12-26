@@ -1,0 +1,36 @@
+import { useState } from "react";
+import "./PageHero.css";
+import { pagePhotos } from "./pagePhotos";
+
+const pangi = {
+  desktop: "/pangi-sunset.webp",
+  mobile: "/pangi-sunset-mobile.webp",
+  horizon: 30,
+};
+
+function HeroPhoto({ image }) {
+  const [failed, setFailed] = useState(false);
+  const source = failed ? pangi : image;
+  return (
+    <picture>
+      <source media="(max-width: 760px)" srcSet={source.mobile}/>
+      <img src={source.desktop} alt="" fetchPriority="high" decoding="async"
+        style={{ "--horizon": source.horizon + "%" }}
+        onError={source === pangi ? undefined : () => setFailed(true)}/>
+    </picture>
+  );
+}
+
+export default function PageHero({ photo, label, title, children, action }) {
+  return (
+    <section className="page-hero">
+      <HeroPhoto key={photo} image={pagePhotos[photo] ?? pangi}/>
+      <div className="page-hero-copy">
+        <span>{label}</span>
+        <h1>{title}</h1>
+        <p>{children}</p>
+        {action}
+      </div>
+    </section>
+  );
+}

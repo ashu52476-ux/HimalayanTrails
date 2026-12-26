@@ -19,6 +19,7 @@ const DestinationGuide = lazy(() => import("./pages/DestinationGuide"));
 const Manali = lazy(() => import("./pages/Manali"));
 const Shimla = lazy(() => import("./pages/Shimla"));
 import "./App.css";
+import PageHero from "./components/PageHero";
 import { DestinationCard, TourCard } from "./components/TravelCards";
 import { Navbar, Footer } from "./components/SiteChrome";
 import HeroVideo from "./components/HeroVideo";
@@ -224,7 +225,14 @@ const Contact = lazy(() => import("./pages/TravelPages").then(m => ({default:m.C
 const PlanTrip = lazy(() => import("./pages/TravelPages").then(m => ({default:m.PlanTrip})));
 function DedicatedPage({Page}) { return <div className="site"><Navbar/><Page/><Footer/></div>; }
 
-function NotFound(){return <div className="site"><Navbar/><main className="dedicated-heading"><span className="section-label">PAGE NOT FOUND</span><h1>Off the beaten path.</h1><p>We couldn’t find this page.</p><Link className="primary-button" to="/">Return home →</Link></main><Footer/></div>}
+function NotFound() {
+  return <div className="site"><Navbar/><main>
+    <PageHero photo="not-found" label="PAGE NOT FOUND" title="Off the beaten path."
+      action={<Link className="primary-button" to="/">Return home →</Link>}>
+      We couldn’t find this page.
+    </PageHero>
+  </main><Footer/></div>;
+}
 function PublicLoading(){const {pathname}=useLocation();return pathname.startsWith("/admin")?null:<div className="public-loading" role="status">Loading your journey…</div>}
 function AppRouter() {
   return (
