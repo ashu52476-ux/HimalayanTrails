@@ -10,3 +10,9 @@ Use a separate Firebase test project for previews when possible. Firestore rules
 6. Check access in a separate browser. Lead access covers all enquiries. Packages include margins and full editing and deletion. Hotels include rates and full editing and deletion. Edit the employee to revoke access or clear Active account. Existing screens may retain previously loaded information until refreshed. Disable the Firebase Authentication user as well when offboarding.
 
 Run node --test tests/access.test.js for mocked API authorization tests. These tests do not exercise deployed Firestore rules.
+
+## Enquiry delivery
+
+Set ENQUIRY_SCRIPT_URL as a sensitive server variable on each deployment that accepts enquiries. Use the deployed Google Apps Script web app URL, never a VITE_ variable. Keep the endpoint, CRM keys and any service account files out of Git. For local tests run npm test. Tests use a mock endpoint and do not send email or write leads.
+
+The public submissions handler in Apps Script must independently enforce its field limits, treat text as literal values and require authorization for any CRM action. After changing an Apps Script deployment, update ENQUIRY_SCRIPT_URL, redeploy and confirm delivery to the backup sheet before retiring the old deployment. Check whether the CRM uses that same deployment first.
