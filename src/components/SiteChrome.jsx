@@ -1,13 +1,42 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import Logo from "./Logo";
+
 const links = [["/","Home"],["/destinations","Destinations"],["/packages","Packages"],["/about","About Us"],["/contact","Contact"],["/plan-your-trip","Plan Your Trip"]];
 export function Navbar() {
  const [open,setOpen]=useState(false);
  const location=useLocation();
  useEffect(()=>setOpen(false),[location.pathname,location.search]);
  useEffect(()=>{if(!open)return;const close=e=>{if(e.key==="Escape")setOpen(false);};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close);},[open]);
- return <header className="navbar"><Logo/><button type="button" className="site-menu-toggle" aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} aria-controls="site-navigation" onClick={()=>setOpen(v=>!v)}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d={open?"M6 6l12 12M18 6L6 18":"M4 6h16M4 12h16M4 18h16"}/></svg></button><nav id="site-navigation" className={open?"site-nav-open":""} aria-label="Main navigation">{links.map(([to,label])=><NavLink key={to} to={to} end={to==="/"} onClick={()=>setOpen(false)} className={to==="/plan-your-trip"?"mobile-plan-link":undefined}>{label}</NavLink>)}</nav><NavLink className="nav-button" to="/plan-your-trip">Plan Your Trip</NavLink></header>;
+ return <header className="navbar trail-nav">
+ <style>{`
+   header.navbar.trail-nav{background:#102e26;color:#f7f4e9;height:74px;min-height:74px;padding:0 4%;border-bottom:1px solid #daba8055;box-shadow:none}
+   .trail-nav .logo{color:inherit;gap:12px;text-decoration:none}
+   .trail-nav .logo .navbar-logo{width:62px;height:52px;object-fit:contain;padding:3px;background:#faf8f2;border-radius:8px}
+   .trail-nav .logo>div{display:flex;align-items:baseline;gap:.24em;font:500 clamp(20px,1.8vw,27px)/1.15 "Playfair Display",serif;white-space:nowrap}
+   .trail-nav .logo .logo-name,.trail-nav .logo .logo-sub{font:inherit;letter-spacing:-.45px;color:inherit;margin:0}
+   .trail-nav .logo .logo-sub{color:#e6ca98;text-transform:capitalize}
+   .trail-nav nav a{color:#f4f2e9;font-size:14px;padding:12px 0}
+   .trail-nav nav a:hover,.trail-nav nav a[aria-current="page"]{color:#efd19c;box-shadow:inset 0 -2px #daba80;font-weight:500}
+   .trail-nav .nav-button,.trail-nav nav .mobile-plan-link{background:#f6f2e7;color:#102e26;border-radius:8px}
+   .trail-nav .nav-button{padding:13px 19px}
+   .trail-nav .nav-button:hover,.trail-nav nav .mobile-plan-link:hover,.trail-nav nav .mobile-plan-link[aria-current="page"]{background:#ead6ad;color:#102e26}
+   .trail-nav :focus-visible,.trail-nav .site-menu-toggle:focus-visible{outline:2px solid #e6ca98;outline-offset:3px}
+   @media(max-width:960px){
+     header.navbar.trail-nav{height:64px;min-height:64px}
+     .trail-nav .logo{gap:9px}
+     .trail-nav .logo .navbar-logo{width:50px;height:43px}
+     .trail-nav .logo>div{font-size:clamp(16px,5vw,22px)}
+     .trail-nav .site-menu-toggle{color:#faf3df;border:1px solid #e6ca9855;border-radius:10px}
+     .trail-nav nav{background:#102e26;border-top:1px solid #ffffff22;max-height:calc(100dvh - 64px);padding:10px 4% 18px}
+     .trail-nav nav a{width:100%;padding:14px 12px;text-align:left}
+     .trail-nav nav a:hover,.trail-nav nav a[aria-current="page"]{background:#22463a;color:#efd19c;box-shadow:none}
+     .trail-nav nav .mobile-plan-link{text-align:center;font-weight:600}
+   }
+ `}</style>
+ <Link to="/" className="logo" onClick={()=>setOpen(false)} aria-label="Himalayan Trail Co home">
+   <img src="/himalayan-trails-logo.png.png" className="navbar-logo" alt=""/>
+   <div><span className="logo-name">Himalayan Trail</span><span className="logo-sub">Co</span></div>
+ </Link><button type="button" className="site-menu-toggle" aria-label={open?"Close navigation":"Open navigation"} aria-expanded={open} aria-controls="site-navigation" onClick={()=>setOpen(v=>!v)}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d={open?"M6 6l12 12M18 6L6 18":"M4 6h16M4 12h16M4 18h16"}/></svg></button><nav id="site-navigation" className={open?"site-nav-open":""} aria-label="Main navigation">{links.map(([to,label])=><NavLink key={to} to={to} end={to==="/"} onClick={()=>setOpen(false)} className={to==="/plan-your-trip"?"mobile-plan-link":undefined}>{label}</NavLink>)}</nav><NavLink className="nav-button" to="/plan-your-trip">Plan Your Trip <span aria-hidden="true"> ↗</span></NavLink></header>;
 }
 const footerPlaces = [
   ["shimla","Shimla"], ["manali","Manali"], ["spiti","Spiti Valley"],
