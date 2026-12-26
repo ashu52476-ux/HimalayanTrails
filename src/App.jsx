@@ -177,12 +177,59 @@ function WhatsAppEnquiry() {
     </a>
   </>;
 }
+const benefits = [
+  ["Local expertise", "We plan around Himachal’s mountain roads, seasonal changes and the time each drive takes.",
+    <><path d="m3 33 13-23 8 14 5-9 10 18H3Zm9-16 4 3 4-3m4 7-5 9"/><circle cx="29" cy="7" r="3"/></>],
+  ["Customised itineraries", "Want an extra day in Manali or a quieter stay in Jibhi? We adjust the route to your pace.",
+    <><circle cx="8" cy="32" r="4"/><path d="M12 32h19a5 5 0 0 0 0-10H11a5 5 0 0 1 0-10h6M36 11c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z"/><circle cx="29" cy="11" r="2"/></>],
+  ["Transparent pricing", "Your quote shows what’s included and which extras you’ll pay for separately.",
+    <path d="M9 5h24v32l-4-3-4 3-4-3-4 3-4-3-4 3V5Zm7 7h11m-11 5h11m-9-5a5 5 0 0 1 0 10h-2l8 8"/>],
+  ["Personal assistance", "From your first enquiry to your journey home, you can call or message us for help.",
+    <path d="M5 23v-3a16 16 0 0 1 32 0v6a9 9 0 0 1-9 9h-4M5 20h5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8a3 3 0 0 1-3-3Zm32 0h-5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3M24 35a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z"/>]
+];
+
+function WhyChooseUs() {
+  const section = React.useRef(null);
+  React.useEffect(() => {
+    if (!window.IntersectionObserver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("arrived");
+        observer.unobserve(entry.target);
+      }
+    });
+    section.current.querySelectorAll("article").forEach(card => observer.observe(card));
+    return () => observer.disconnect();
+  }, []);
+  return <section className="ed-band ed-values" ref={section} aria-labelledby="why-us">
+    <style>{`
+      .ed-values #why-us{margin:0 0 clamp(22px,3vw,40px);color:#183729}
+      .trail-benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+      .trail-benefits article{background:#fffef9;border:1px solid #d9ded3;border-radius:16px;padding:clamp(19px,1.8vw,32px)}
+      .trail-benefits svg{display:block;color:#23533e;background:#e9f0e7;border-radius:50%;padding:11px;width:58px;height:58px;box-sizing:border-box}
+      .trail-benefits h3{font:500 clamp(21px,1.65vw,28px)/1.25 "Playfair Display",serif;color:#183729;margin:22px 0 10px;text-wrap:balance}
+      .trail-benefits article p{font-size:15px;line-height:1.6;margin:0}
+      @media(max-width:1150px){.trail-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      @media(max-width:620px){.trail-benefits{grid-template-columns:1fr;gap:12px}.trail-benefits article{display:grid;grid-template-columns:42px 1fr;gap:7px 12px;padding:18px 15px}.trail-benefits svg{grid-row:1/3;width:42px;height:42px;padding:7px}.trail-benefits h3{margin:0}.trail-benefits article p{grid-column:2;font-size:14px}}
+      @media(prefers-reduced-motion:no-preference){.trail-benefits .arrived{animation:trailRise .45s ease-out backwards;animation-delay:var(--delay)}}
+      @keyframes trailRise{from{opacity:.45;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    `}</style>
+    <h2 id="why-us">Why choose us?</h2>
+    <div className="trail-benefits">{benefits.map(([title,copy,icon],index)=>
+      <article key={title} style={{"--delay":index*55+"ms"}}>
+        <svg aria-hidden="true" viewBox="0 0 42 42" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{icon}</svg>
+        <h3>{title}</h3><p>{copy}</p>
+      </article>)}
+    </div>
+  </section>;
+}
 function App(){return <div className="site editorial-home"><Navbar/><main>
 <section className="ed-hero" id="home"><div className="ed-hero-copy"><span className="section-label">HIMALAYAN TRAIL CO. / INDIA</span><h1>Go where<br/>the mountains<br/><em>take you.</em></h1><p>Thoughtfully planned journeys through Himachal Pradesh and beyond. Travel at your own pace, with people who care.</p><div className="ed-actions"><Link className="primary-button" to="/packages">Explore tour packages →</Link><a href="#destinations">Discover destinations ↓</a></div></div><div className="ed-film"><HeroVideo className="hero-video" src="/videos/hero.mp4"/><span>THE HIMALAYAS · INDIA</span></div></section>
 <section className="ed-band ed-stone" id="packages"><div className="ed-heading"><div><span className="section-label">01 / JOURNEYS</span><h2>Popular tour packages.</h2></div><Link to="/packages">All packages →</Link></div><PackageCarousel/></section>
 <section className="ed-band" id="destinations"><div className="ed-heading"><div><span className="section-label">02 / EXPLORE</span><h2>Places to fall in love with.</h2></div><Link to="/destinations">All destinations →</Link></div><div className="ed-dest-grid">{featured.map(([slug,name,desc])=><Link className="ed-dest" key={slug} to={"/destinations/"+slug}><HomePhoto slug={photos["place-"+slug] ? "place-"+slug : slug} className="ed-photo"/><div className="ed-caption"><div><h3>{name}</h3><p>{desc}</p></div><span aria-hidden="true">↗</span></div></Link>)}</div></section>
 <section className="ed-band ed-story" id="about"><div className="about-image"/><div><span className="section-label">03 / OUR STORY</span><h2>Born in the Himalayas.</h2><p>We believe travel is more than visiting places. It's about meaningful memories, local experiences and journeys that stay with you.</p><Link className="primary-button" to="/about">Get to know us →</Link></div></section>
-<section className="ed-band ed-values"><span className="section-label">THE HIMALAYAN TRAIL DIFFERENCE</span><div className="ed-value-grid">{[["Local expertise","Itineraries shaped around the places and people of Himachal."],["Thoughtful journeys","Comfortable stays and practical routes."],["Personal service","Support from your first enquiry to your return home."]].map(([name,desc],i)=><div key={name}><small>0{i+1}</small><h3>{name}</h3><p>{desc}</p></div>)}</div></section>
+<WhyChooseUs/>
 <section className="ed-band ed-contact" id="contact"><span className="section-label">04 / YOUR NEXT JOURNEY</span><h2>Where would you like to go?</h2><p>Share your dates, interests and budget. We'll help you plan a journey around you.</p><div className="ed-actions"><Link className="primary-button" to="/plan-your-trip">Plan your trip →</Link><a href="https://wa.me/918091138255">WhatsApp us</a><a href="mailto:himalayantrailco@gmail.com">Email us</a></div></section>
 </main><WhatsAppEnquiry/><Footer/></div>}
 function PageProgress() {
