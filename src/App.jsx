@@ -27,41 +27,20 @@ const homeTours=[["shimla-manali","Shimla & Manali","5 nights / 6 days","Classic
 function PackageCarousel(){
  const track=React.useRef(null), hold=React.useRef(0);
  const [paused,setPaused]=React.useState(false);
- const animation=React.useRef(0);
  const move = (direction) => {
    const el = track.current;
-   if (!el) return;
-
-   cancelAnimationFrame(animation.current);
-   const step = el.children[1].offsetLeft - el.firstElementChild.offsetLeft;
+   if (!el || el.scrollWidth <= el.clientWidth) return;
    const end = el.scrollWidth - el.clientWidth;
-   const from = el.scrollLeft;
-   const wrapsToStart = direction > 0 && from >= end - 4;
-   const wrapsToEnd = direction < 0 && from <= 4;
-   const target = wrapsToStart ? 0 : wrapsToEnd ? end : from + direction * step;
-   const next = Math.max(0, Math.min(end, target));
-
-   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-     el.scrollLeft = next;
-     return;
-   }
-
-   // Let mobile browsers animate the same scroll surface used for touch swipes.
-   if (window.matchMedia("(pointer: coarse)").matches) {
-     el.scrollTo({ left: next, behavior: "smooth" });
-     return;
-   }
-
-   const start = performance.now();
-   const tick = (now) => {
-     const progress = Math.min(1, (now - start) / 1200);
-     const eased = progress * progress * (3 - 2 * progress);
-     el.scrollLeft = from + (next - from) * eased;
-     if (progress < 1) animation.current = requestAnimationFrame(tick);
-   };
-   animation.current = requestAnimationFrame(tick);
+   const origin = el.firstElementChild.getBoundingClientRect().left;
+   const stops = Array.from(el.children, card =>
+     Math.min(end, card.getBoundingClientRect().left - origin)
+   );
+   const left = direction > 0
+     ? stops.find(x => x > el.scrollLeft + 2) ?? 0
+     : stops.reverse().find(x => x < el.scrollLeft - 2) ?? end;
+   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+   el.scrollTo({ left, behavior: reduced ? "instant" : "smooth" });
  };
- React.useEffect(() => () => cancelAnimationFrame(animation.current), []);
  React.useEffect(() => {
    if (paused) return;
    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -74,9 +53,9 @@ function PackageCarousel(){
  }, [paused]);
  const manual=(d)=>{hold.current=Date.now()+7000;move(d)};
  return <div className="home-package-carousel">
- <style>{`.home-package-carousel .ed-tours{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:none;scroll-behavior:auto!important;scrollbar-width:none;overscroll-behavior-x:contain;padding-bottom:4px;margin-right:calc(-7vw);padding-right:7vw;scroll-padding-right:7vw}.home-package-carousel .ed-tours::-webkit-scrollbar{display:none}.home-package-carousel .ed-tour{flex:0 0 calc((100% - 32px)/3);min-width:0;scroll-snap-align:none}.home-package-carousel .carousel-controls{display:flex;justify-content:flex-end;gap:6px;margin-bottom:8px}.home-package-carousel .carousel-controls button{border:1px solid #9eaea1;background:transparent;color:#1d4937;border-radius:24px;min-width:36px;min-height:36px;padding:0 10px;cursor:pointer}.home-package-carousel .ed-tour-photo{background-size:cover;background-position:center}@media(max-width:760px){.home-package-carousel .ed-tour{flex-basis:84%}} @media(prefers-reduced-motion:reduce){.home-package-carousel .ed-tours{scroll-behavior:auto}}`}</style>
+ <style>{`.home-package-carousel .ed-tours{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:auto!important;scrollbar-width:none;overscroll-behavior-x:contain;padding-bottom:4px;margin-right:0;padding-right:0}.home-package-carousel .ed-tours::-webkit-scrollbar{display:none}.home-package-carousel .ed-tour{flex:0 0 calc((100% - 32px)/3);min-width:0;scroll-snap-align:start}.home-package-carousel .carousel-controls{display:flex;justify-content:flex-end;gap:6px;margin-bottom:8px}.home-package-carousel .carousel-controls button{border:1px solid #9eaea1;background:transparent;color:#1d4937;border-radius:24px;min-width:44px;min-height:44px;padding:0 10px;cursor:pointer}.home-package-carousel .ed-tour-photo{background-size:cover;background-position:center}@media(max-width:760px){.home-package-carousel .ed-tour{flex-basis:100%}} @media(prefers-reduced-motion:reduce){.home-package-carousel .ed-tours{scroll-behavior:auto}}`}</style>
  <div className="carousel-controls"><button type="button" onClick={()=>manual(-1)} aria-label="Previous package">←</button><button type="button" onClick={()=>setPaused(p=>!p)} aria-label={paused?"Resume automatic scrolling":"Pause automatic scrolling"}>{paused?"Play":"Pause"}</button><button type="button" onClick={()=>manual(1)} aria-label="Next package">→</button></div>
- <div className="ed-tours" ref={track} onPointerDown={()=>{cancelAnimationFrame(animation.current);hold.current=Date.now()+4500}} onTouchEnd={()=>hold.current=Date.now()+4500} aria-label="Tour packages">{homeTours.map(([slug,name,duration,desc,photo])=><article className="ed-tour" key={slug}><div className={"ed-tour-photo "+photo}/><div><span className="section-label">{duration}</span><h3>{name}</h3><p>{desc}</p><small>Price on request</small><Link to={slug==="custom"?"/plan-your-trip":"/packages/"+slug}>{slug==="custom"?"Plan my trip":"View itinerary"} →</Link></div></article>)}</div></div>;
+ <div className="ed-tours" ref={track} onPointerDown={()=>{hold.current=Date.now()+4500}} onTouchEnd={()=>hold.current=Date.now()+4500} aria-label="Tour packages">{homeTours.map(([slug,name,duration,desc,photo])=><article className="ed-tour" key={slug}><div className={"ed-tour-photo "+photo}/><div><span className="section-label">{duration}</span><h3>{name}</h3><p>{desc}</p><small>Price on request</small><Link to={slug==="custom"?"/plan-your-trip":"/packages/"+slug}>{slug==="custom"?"Plan my trip":"View itinerary"} →</Link></div></article>)}</div></div>;
 }
 function App(){return <div className="site editorial-home"><Navbar/><main>
 <section className="ed-hero" id="home"><div className="ed-hero-copy"><span className="section-label">HIMALAYAN TRAIL CO. / INDIA</span><h1>Go where<br/>the mountains<br/><em>take you.</em></h1><p>Thoughtfully planned journeys through Himachal Pradesh and beyond. Travel at your own pace, with people who care.</p><div className="ed-actions"><Link className="primary-button" to="/packages">Explore tour packages →</Link><a href="#destinations">Discover destinations ↓</a></div></div><div className="ed-film"><HeroVideo className="hero-video" src="/videos/hero.mp4"/><span>THE HIMALAYAS · INDIA</span></div></section>
