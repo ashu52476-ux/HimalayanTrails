@@ -19,6 +19,7 @@ const DestinationGuide = lazy(() => import("./pages/DestinationGuide"));
 const Manali = lazy(() => import("./pages/Manali"));
 const Shimla = lazy(() => import("./pages/Shimla"));
 import "./App.css";
+import { DestinationCard, TourCard } from "./components/TravelCards";
 import { Navbar, Footer } from "./components/SiteChrome";
 import HeroVideo from "./components/HeroVideo";
 
@@ -36,42 +37,6 @@ const homeTours=[
   ["devi-darshan","Himachal 9 Devi Darshan","4 nights / 5 days","Naina Devi, Chintpurni and Jwala Ji"],
   ["custom","Himachal Your Way","Custom journey","Choose your stops, dates and pace"]
 ];
-const photos = {
-  "place-shimla": "1597074866923-dc0589150358",
-  "place-manali": "1609920658906-8223bd289001",
-  "place-spiti": "1628782379401-4fff9cdcbbfe",
-  "place-dharamshala": "1643541930842-25f95aa30ff1",
-  "spiti": "1653844573020-71f77a0ccb8c",
-  "shimla-manali": "1641735735000-c9719ac2740b",
-  "shimla": "1779610908286-7f4e7cfc6dca",
-  "manali": "1773739967497-e09144a822d4",
-  "dharamshala-dalhousie": "1625401586082-9a9b17bc4ce5",
-  "complete-himachal": "1788237857415-3c60cb073b97",
-  "kinnaur": "1607836046730-3317bd58a31b",
-  "jibhi-tirthan": "1706013075801-4e777ecfe422",
-  "kasol-manali": "1581791534721-e599df4417f7",
-  "devi-darshan": "1656670585754-5df18489f838",
-  "chandigarh": "1687850020094-65edaf8c33fb",
-  "dalhousie": "1647264815094-4b8ca7391247",
-  "custom": "1657894736581-ccc35d62d9e2"
-};
-function HomePhoto({ slug, className }) {
-  const src = "https://images.unsplash.com/photo-" + photos[slug];
-  const crop = "?auto=format&fit=crop&q=80&w=";
-  return <div className={className} style={{position:"relative",overflow:"hidden"}}>
-    <img alt="" loading="lazy" decoding="async"
-      src={src + crop + "900&h=600"}
-      srcSet={src + crop + "600&h=400 600w, " + src + crop + "900&h=600 900w"}
-      sizes="(max-width: 760px) 90vw, 32vw"
-      style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover"}}
-      onError={({currentTarget: image})=>{
-        if (image.hasAttribute("srcset")) {
-          image.removeAttribute("srcset");
-          image.src="/spiti-jpg.webp";
-        }
-      }}/>
-  </div>;
-}
 function PackageCarousel(){
  const track=React.useRef(null), hold=React.useRef(0);
  const [paused,setPaused]=React.useState(false);
@@ -101,42 +66,15 @@ function PackageCarousel(){
  }, [paused]);
  const manual=(d)=>{hold.current=Date.now()+7000;move(d)};
  return <div className="home-package-carousel">
- <style>{`.home-package-carousel .ed-tours{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:auto!important;scrollbar-width:none;overscroll-behavior-x:contain;padding-bottom:4px;margin-right:0;padding-right:0}.home-package-carousel .ed-tours::-webkit-scrollbar{display:none}.home-package-carousel .ed-tour{flex:0 0 calc((100% - 32px)/3);min-width:0;scroll-snap-align:start}.home-package-carousel .carousel-controls{display:flex;justify-content:flex-end;gap:6px;margin-bottom:8px}.home-package-carousel .carousel-controls button{border:1px solid #9eaea1;background:transparent;color:#1d4937;border-radius:24px;min-width:44px;min-height:44px;padding:0 10px;cursor:pointer}.home-package-carousel .ed-tour-photo{background-size:cover;background-position:center}@media(max-width:760px){.home-package-carousel .ed-tour{flex-basis:100%}} @media(prefers-reduced-motion:reduce){.home-package-carousel .ed-tours{scroll-behavior:auto}}`}</style>
- <style>{`
-.home-package-carousel .ed-tour{position:relative;border-radius:14px;overflow:hidden}
-.ed-tour .tour-time{position:absolute;top:14px;left:14px;background:#fffdf6f5;color:#183d30;display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:24px;font:600 13px/1.3 "DM Sans",sans-serif}
-.ed-tour svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;fill:none;flex-shrink:0}
-.ed-tour .tour-body h3{margin:0;font-size:clamp(23px,2vw,30px);line-height:1.16}
-.ed-tour .tour-body p{display:flex;gap:7px;font-size:14px;line-height:1.5;margin:10px 0 18px;color:#496052}
-.tour-body p svg{margin-top:2px}
-.ed-tour .tour-actions{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;margin-top:auto;border-top:1px solid #dee4db;padding-top:14px;flex-wrap:wrap}
-.ed-tour .tour-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0;font-size:14px;text-decoration:none}
-.ed-tour .tour-actions a:last-child{padding:0 16px;background:#1d4937;color:white;border-radius:8px}
-.ed-tour .tour-actions a:last-child:hover{background:#103326}
-.ed-tour .tour-actions a:first-child:hover{text-decoration:underline}
-@media(min-width:761px) and (max-width:1050px){.home-package-carousel .ed-tour{flex-basis:calc((100% - 16px)/2)}}
-@media(max-width:370px){.ed-tour .tour-actions a{font-size:13px}.ed-tour .tour-actions a:last-child{padding:0 10px}}
-`}</style>
  <div className="carousel-controls"><button type="button" onClick={()=>manual(-1)} aria-label="Previous package">←</button><button type="button" onClick={()=>setPaused(p=>!p)} aria-label={paused?"Resume automatic scrolling":"Pause automatic scrolling"}>{paused?"Play":"Pause"}</button><button type="button" onClick={()=>manual(1)} aria-label="Next package">→</button></div>
- <div className="ed-tours" ref={track} onPointerDown={()=>{hold.current=Date.now()+4500}} onTouchEnd={()=>hold.current=Date.now()+4500} aria-label="Tour packages">{homeTours.map(([slug,name,duration,route])=>
-   <article className="ed-tour" key={slug}>
-     <HomePhoto slug={slug} className="ed-tour-photo"/>
-     <span className="tour-time"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18"/></svg>{duration}</span>
-     <div className="tour-body">
-       <h3>{name}</h3>
-       <p><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>{route}</p>
-       <div className="tour-actions">
-         <Link to={slug==="custom"?"/plan-your-trip":"/packages/"+slug}>{slug==="custom"?"Plan my trip":"Itinerary"} →</Link>
-         <Link aria-label={"Get a quote for "+name} to={"/plan-your-trip?destination="+encodeURIComponent(name)}>Get a quote</Link>
-       </div>
-     </div>
-   </article>)}</div></div>;
+ <div className="travel-track" ref={track} onPointerDown={()=>{hold.current=Date.now()+4500}} onTouchEnd={()=>hold.current=Date.now()+4500} aria-label="Tour packages">{homeTours.map(([slug,name,duration,route])=>
+   <TourCard key={slug} slug={slug} name={name} duration={duration} route={route}/>)}</div></div>;
 }
 function WhatsAppEnquiry() {
   const link = React.useRef(null);
   React.useEffect(() => {
     const button = link.current;
-    const controls = document.querySelectorAll("#packages a, #packages button, #destinations .ed-caption, #destinations .ed-heading a, #home a, #about a, .trail-benefits article, #why-us");
+    const controls = document.querySelectorAll("#packages a, #packages button, #destinations .travel-body, #destinations .ed-heading a, #home a, #about a, .trail-benefits article, #why-us");
     const contact = document.getElementById("contact");
     let frame;
     function update() {
@@ -226,8 +164,12 @@ function WhyChooseUs() {
 }
 function App(){return <div className="site editorial-home"><Navbar/><main>
 <section className="ed-hero" id="home"><div className="ed-hero-copy"><span className="section-label">HIMALAYAN TRAIL CO. / INDIA</span><h1>Go where<br/>the mountains<br/><em>take you.</em></h1><p>Thoughtfully planned journeys through Himachal Pradesh and beyond. Travel at your own pace, with people who care.</p><div className="ed-actions"><Link className="primary-button" to="/packages">Explore tour packages →</Link><a href="#destinations">Discover destinations ↓</a></div></div><div className="ed-film"><HeroVideo className="hero-video" src="/videos/hero.mp4"/><span>THE HIMALAYAS · INDIA</span></div></section>
-<section className="ed-band ed-stone" id="packages"><div className="ed-heading"><div><span className="section-label">01 / JOURNEYS</span><h2>Popular tour packages.</h2></div><Link to="/packages">All packages →</Link></div><PackageCarousel/></section>
-<section className="ed-band" id="destinations"><div className="ed-heading"><div><span className="section-label">02 / EXPLORE</span><h2>Places to fall in love with.</h2></div><Link to="/destinations">All destinations →</Link></div><div className="ed-dest-grid">{featured.map(([slug,name,desc])=><Link className="ed-dest" key={slug} to={"/destinations/"+slug}><HomePhoto slug={photos["place-"+slug] ? "place-"+slug : slug} className="ed-photo"/><div className="ed-caption"><div><h3>{name}</h3><p>{desc}</p></div><span aria-hidden="true">↗</span></div></Link>)}</div></section>
+<section className="ed-band travel-surface" id="packages"><div className="ed-heading"><div><span className="section-label">01 / JOURNEYS</span><h2>Popular tour packages.</h2></div><Link to="/packages">All packages →</Link></div><PackageCarousel/></section>
+<section className="ed-band travel-surface" id="destinations"><div className="ed-heading"><div><span className="section-label">02 / EXPLORE</span><h2>Places to fall in love with.</h2></div><Link to="/destinations">All destinations →</Link></div><div className="travel-grid">
+  {featured.map(([slug, name, subtitle]) =>
+    <DestinationCard key={slug} slug={slug} name={name} subtitle={subtitle}/>
+  )}
+</div></section>
 <section className="ed-band ed-story" id="about"><div className="about-image" style={{position:"relative",overflow:"hidden",background:"#e8ebe6"}}>
   <img loading="lazy" decoding="async" alt="Hillside buildings overlooking the Spiti Valley beneath snow-covered peaks"
     src="https://images.unsplash.com/photo-1746093846930-ab89242b9fb9?auto=format&fit=crop&w=1200&q=82"

@@ -1,0 +1,189 @@
+/* One set of image, type and interaction rules for the public travel cards. */
+.travel-grid, .travel-track {
+  --columns: 3;
+  --gap: 20px;
+  --forest: #173b32;
+  --tonal: #e1eee5;
+  --card-shadow: 0 1px 2px #112f231a, 0 3px 7px #112f230d;
+  gap: var(--gap);
+}
+.travel-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+}
+.site .packages.travel-surface, .destinations-page .destinations-list.travel-surface,
+.shimla-page .shimla-sightseeing.travel-surface, .ed-band.travel-surface {
+  background: #f5f3ec;
+}
+.travel-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--forest);
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: var(--card-shadow);
+  text-decoration: none;
+  transition: box-shadow 200ms ease, background-color 160ms ease;
+}
+.travel-media {
+  position: relative;
+  flex: none;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #e1e8df;
+}
+.travel-media:has(img[hidden]) {
+  background: #e1e8df url("/spiti-jpg.webp") center / cover;
+}
+.travel-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  transition: transform 350ms cubic-bezier(.2, 0, 0, 1);
+}
+.travel-card svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.travel-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #fffdf7f5;
+  font: 600 13px/1.35 "DM Sans", sans-serif;
+  padding: 7px 12px;
+  border-radius: 24px;
+  box-shadow: 0 1px 4px #132e2624;
+}
+.travel-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  overflow-wrap: anywhere;
+}
+.travel-body h3 {
+  color: var(--forest);
+  font: 500 clamp(23px, 2vw, 30px)/1.2 "Playfair Display", serif;
+  margin: 0;
+}
+.travel-card .travel-body p {
+  font: 400 14px/1.55 "DM Sans", sans-serif;
+  color: #486055;
+  margin: 10px 0 0;
+}
+.travel-card .travel-body .travel-price { font-weight: 600; color: var(--forest); }
+.travel-meta { display: flex; align-items: start; gap: 7px; }
+.travel-meta svg { margin-top: 2px; }
+.travel-place-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.travel-open {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--tonal);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.travel-open svg { width: 21px; height: 21px; }
+.travel-card .travel-body .travel-description { border-top: 1px solid #e2e7df; padding-top: 14px; margin-top: 16px; }
+.travel-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #e2e7df;
+}
+.travel-card .travel-body p:has(+ .travel-actions) { margin-bottom: 18px; }
+.travel-actions a, .carousel-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 30px;
+  color: #173b32;
+  font: 600 14px/1.25 "DM Sans", sans-serif;
+  text-decoration: none;
+  padding: 0 12px;
+  transition: background-color 180ms ease, box-shadow 180ms ease, transform 150ms ease;
+}
+.travel-actions a:first-child { margin-left: -10px; }
+.travel-actions .travel-primary { color: #fff; background: var(--forest); padding: 0 18px; }
+.travel-place:focus-visible, .travel-actions a:focus-visible, .carousel-controls button:focus-visible {
+  outline: 3px solid #28624f;
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .travel-card:has(.travel-actions):hover, .travel-place:hover {
+    box-shadow: 0 2px 5px #112f2321, 0 6px 14px #112f2317;
+  }
+  .travel-place:hover img { transform: scale(1.035); }
+  .travel-place:hover .travel-open { background: var(--forest); color: white; }
+  .travel-actions a:hover, .carousel-controls button:hover { background: #e1eee5; }
+  .travel-actions .travel-primary:hover { background: #275947; box-shadow: 0 2px 5px #112f2330; }
+}
+.travel-place:active, .travel-actions a:active, .carousel-controls button:active { background: #d4e7dc; }
+.travel-actions .travel-primary:active { background: #0b3025; }
+.travel-actions a:active, .carousel-controls button:active { transform: scale(.97); }
+
+.home-package-carousel .carousel-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.carousel-controls button {
+  border: 1px solid #b2c3b8;
+  background: #fffdf8;
+  cursor: pointer;
+}
+.travel-track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* Leave space for edge shadows without changing snap distances. */
+  padding: 8px 8px 16px;
+  margin-inline: -8px;
+  scroll-padding-inline: 8px;
+}
+.travel-track::-webkit-scrollbar { display: none; }
+.travel-track > .travel-card {
+  flex: 0 0 calc((100% + var(--gap)) / var(--columns) - var(--gap));
+  scroll-snap-align: start;
+}
+@media (max-width: 1050px) {
+  .travel-grid, .travel-track { --columns: 2; }
+}
+@media (max-width: 760px) {
+  .travel-grid, .travel-track { --columns: 1; --gap: 18px; }
+  .travel-body { padding: 18px; }
+}
+@media (max-width: 390px) {
+  .travel-actions a { font-size: 13px; }
+  .travel-actions .travel-primary { padding: 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .travel-card, .travel-card *, .carousel-controls button { transition: none; }
+  .travel-place:hover img, .travel-actions a:active, .carousel-controls button:active { transform: none; }
+}
