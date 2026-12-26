@@ -23,8 +23,21 @@ import { Navbar, Footer } from "./components/SiteChrome";
 import HeroVideo from "./components/HeroVideo";
 
 const featured=[["shimla","Shimla","The Queen of Hills"],["manali","Manali","Mountains & adventure"],["spiti","Spiti Valley","The Middle Land"],["dharamshala","Dharamshala","Culture & mountain calm"],["dalhousie","Dalhousie","Forest retreats"],["chandigarh","Chandigarh","The City Beautiful"]];
-const homeTours=[["shimla-manali","Shimla & Manali","5 nights / 6 days","Classic Himalayan holiday","package-shimla"],["spiti","Spiti Valley Adventure","8 nights / 9 days","High Himalayan villages and monasteries","package-spiti"],["shimla","Shimla Escape","2 nights / 3 days","Heritage and peaceful hill views","package-shimla"],["manali","Manali Getaway","3 nights / 4 days","Mountain villages and adventure","manali"],["dharamshala-dalhousie","Dharamshala & Dalhousie","4 nights / 5 days","Culture and forest retreats","dharamshala"],["complete-himachal","Complete Himachal","8 nights / 9 days","A multi-destination mountain circuit","custom"],["kinnaur","Kinnaur & Chitkul","5 nights / 6 days","Orchards and dramatic valleys","custom"],["jibhi-tirthan","Jibhi & Tirthan Valley","3 nights / 4 days","Quiet forest and riverside retreats","dalhousie"],["kasol-manali","Kasol & Manali","4 nights / 5 days","Parvati Valley and mountain scenery","manali"],["devi-darshan","Himachal 9 Devi Darshan","4 nights / 5 days","A customizable pilgrimage circuit","package-temple"],["custom","Himachal Your Way","Custom journey","A trip designed around you","custom"]];
+const homeTours=[
+  ["shimla-manali","Shimla & Manali","5 nights / 6 days","Kufri and Solang Valley"],
+  ["spiti","Spiti Valley Adventure","8 nights / 9 days","Kinnaur and Tabo, with Kaza if acclimatised"],
+  ["shimla","Shimla Escape","2 nights / 3 days","The Ridge, Jakhoo and Kufri"],
+  ["manali","Manali Getaway","3 nights / 4 days","Old Manali, Vashisht and Solang"],
+  ["dharamshala-dalhousie","Dharamshala & Dalhousie","4 nights / 5 days","McLeod Ganj, Bhagsu and Khajjiar"],
+  ["complete-himachal","Complete Himachal","8 nights / 9 days","Shimla, Manali, Dharamshala and Dalhousie"],
+  ["kinnaur","Kinnaur & Chitkul","5 nights / 6 days","Sangla, Kalpa and Chitkul if accessible"],
+  ["jibhi-tirthan","Jibhi & Tirthan Valley","3 nights / 4 days","Jibhi waterfall and Tirthan Valley or Jalori Pass"],
+  ["kasol-manali","Kasol & Manali","4 nights / 5 days","Manikaran, Kasol and Manali"],
+  ["devi-darshan","Himachal 9 Devi Darshan","4 nights / 5 days","Naina Devi, Chintpurni and Jwala Ji"],
+  ["custom","Himachal Your Way","Custom journey","Choose your stops, dates and pace"]
+];
 const photos = {
+  "spiti": "1653844573020-71f77a0ccb8c",
   "shimla-manali": "1641735735000-c9719ac2740b",
   "shimla": "1779610908286-7f4e7cfc6dca",
   "manali": "1773739967497-e09144a822d4",
@@ -85,8 +98,35 @@ function PackageCarousel(){
  const manual=(d)=>{hold.current=Date.now()+7000;move(d)};
  return <div className="home-package-carousel">
  <style>{`.home-package-carousel .ed-tours{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:auto!important;scrollbar-width:none;overscroll-behavior-x:contain;padding-bottom:4px;margin-right:0;padding-right:0}.home-package-carousel .ed-tours::-webkit-scrollbar{display:none}.home-package-carousel .ed-tour{flex:0 0 calc((100% - 32px)/3);min-width:0;scroll-snap-align:start}.home-package-carousel .carousel-controls{display:flex;justify-content:flex-end;gap:6px;margin-bottom:8px}.home-package-carousel .carousel-controls button{border:1px solid #9eaea1;background:transparent;color:#1d4937;border-radius:24px;min-width:44px;min-height:44px;padding:0 10px;cursor:pointer}.home-package-carousel .ed-tour-photo{background-size:cover;background-position:center}@media(max-width:760px){.home-package-carousel .ed-tour{flex-basis:100%}} @media(prefers-reduced-motion:reduce){.home-package-carousel .ed-tours{scroll-behavior:auto}}`}</style>
+ <style>{`
+.home-package-carousel .ed-tour{position:relative;border-radius:14px;overflow:hidden}
+.ed-tour .tour-time{position:absolute;top:14px;left:14px;background:#fffdf6f5;color:#183d30;display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:24px;font:600 13px/1.3 "DM Sans",sans-serif}
+.ed-tour svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;fill:none;flex-shrink:0}
+.ed-tour .tour-body h3{margin:0;font-size:clamp(23px,2vw,30px);line-height:1.16}
+.ed-tour .tour-body p{display:flex;gap:7px;font-size:14px;line-height:1.5;margin:10px 0 18px;color:#496052}
+.tour-body p svg{margin-top:2px}
+.ed-tour .tour-actions{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;margin-top:auto;border-top:1px solid #dee4db;padding-top:14px;flex-wrap:wrap}
+.ed-tour .tour-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0;font-size:14px;text-decoration:none}
+.ed-tour .tour-actions a:last-child{padding:0 16px;background:#1d4937;color:white;border-radius:8px}
+.ed-tour .tour-actions a:last-child:hover{background:#103326}
+.ed-tour .tour-actions a:first-child:hover{text-decoration:underline}
+@media(min-width:761px) and (max-width:1050px){.home-package-carousel .ed-tour{flex-basis:calc((100% - 16px)/2)}}
+@media(max-width:370px){.ed-tour .tour-actions a{font-size:13px}.ed-tour .tour-actions a:last-child{padding:0 10px}}
+`}</style>
  <div className="carousel-controls"><button type="button" onClick={()=>manual(-1)} aria-label="Previous package">←</button><button type="button" onClick={()=>setPaused(p=>!p)} aria-label={paused?"Resume automatic scrolling":"Pause automatic scrolling"}>{paused?"Play":"Pause"}</button><button type="button" onClick={()=>manual(1)} aria-label="Next package">→</button></div>
- <div className="ed-tours" ref={track} onPointerDown={()=>{hold.current=Date.now()+4500}} onTouchEnd={()=>hold.current=Date.now()+4500} aria-label="Tour packages">{homeTours.map(([slug,name,duration,desc,photo])=><article className="ed-tour" key={slug}>{photos[slug] ? <HomePhoto slug={slug} className="ed-tour-photo"/> : <div className={"ed-tour-photo "+photo}/>}<div><span className="section-label">{duration}</span><h3>{name}</h3><p>{desc}</p><small>Price on request</small><Link to={slug==="custom"?"/plan-your-trip":"/packages/"+slug}>{slug==="custom"?"Plan my trip":"View itinerary"} →</Link></div></article>)}</div></div>;
+ <div className="ed-tours" ref={track} onPointerDown={()=>{hold.current=Date.now()+4500}} onTouchEnd={()=>hold.current=Date.now()+4500} aria-label="Tour packages">{homeTours.map(([slug,name,duration,route])=>
+   <article className="ed-tour" key={slug}>
+     <HomePhoto slug={slug} className="ed-tour-photo"/>
+     <span className="tour-time"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18"/></svg>{duration}</span>
+     <div className="tour-body">
+       <h3>{name}</h3>
+       <p><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>{route}</p>
+       <div className="tour-actions">
+         <Link to={slug==="custom"?"/plan-your-trip":"/packages/"+slug}>{slug==="custom"?"Plan my trip":"Itinerary"} →</Link>
+         <Link aria-label={"Get a quote for "+name} to={"/plan-your-trip?destination="+encodeURIComponent(name)}>Get a quote</Link>
+       </div>
+     </div>
+   </article>)}</div></div>;
 }
 function App(){return <div className="site editorial-home"><Navbar/><main>
 <section className="ed-hero" id="home"><div className="ed-hero-copy"><span className="section-label">HIMALAYAN TRAIL CO. / INDIA</span><h1>Go where<br/>the mountains<br/><em>take you.</em></h1><p>Thoughtfully planned journeys through Himachal Pradesh and beyond. Travel at your own pace, with people who care.</p><div className="ed-actions"><Link className="primary-button" to="/packages">Explore tour packages →</Link><a href="#destinations">Discover destinations ↓</a></div></div><div className="ed-film"><HeroVideo className="hero-video" src="/videos/hero.mp4"/><span>THE HIMALAYAS · INDIA</span></div></section>
