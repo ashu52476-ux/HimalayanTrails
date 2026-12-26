@@ -9,7 +9,7 @@
   color: #fff;
 }
 
-.page-hero picture, .page-hero::before {
+.page-hero picture, .page-hero-video, .page-hero::before {
   position: absolute;
   inset: 0;
   z-index: -2;
@@ -21,6 +21,18 @@
   height: 100%;
   object-fit: cover;
   object-position: center var(--horizon);
+}
+
+/* The responsive photo stays visible until playback actually starts. */
+.page-hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.page-hero-video[data-started="true"] { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .page-hero-video { transition: opacity 250ms ease; }
 }
 
 .page-hero::before {

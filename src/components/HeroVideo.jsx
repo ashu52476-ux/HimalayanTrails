@@ -1,7 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function HeroVideo({ className, src }) {
   const ref = useRef(null);
+  const [started, setStarted] = useState(false);
 
   useEffect(() => {
     const video = ref.current;
@@ -35,7 +36,10 @@ export default function HeroVideo({ className, src }) {
 
   const poster = src === "/videos/hero.mp4" ? "/spiti-jpg.webp" : undefined;
   return (
-    <video poster={poster} preload="auto" ref={ref} className={className} autoPlay muted loop playsInline aria-hidden="true">
+    <video poster={poster} preload="auto" ref={ref} className={className} autoPlay muted loop playsInline
+      aria-hidden="true" data-started={started}
+      onPlaying={() => setStarted(true)} onError={() => setStarted(false)}
+      onEmptied={() => setStarted(false)}>
       <source src={src} type="video/mp4" />
     </video>
   );

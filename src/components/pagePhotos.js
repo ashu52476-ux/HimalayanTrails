@@ -47,6 +47,7 @@ export const pagePhotos = {
     horizon: 47,
   },
   "shimla": {
+    video: "/videos/shimla-hero.mp4",
     desktop: "https://images.unsplash.com/photo-1779610908286-7f4e7cfc6dca?w=1500&h=834&fit=crop&fm=webp&q=64",
     mobile: "https://images.unsplash.com/photo-1779610908286-7f4e7cfc6dca?rect=1051,0,2503,2877&w=760&fm=webp&q=68",
     horizon: 51,
