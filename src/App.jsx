@@ -37,6 +37,10 @@ const homeTours=[
   ["custom","Himachal Your Way","Custom journey","Choose your stops, dates and pace"]
 ];
 const photos = {
+  "place-shimla": "1597074866923-dc0589150358",
+  "place-manali": "1609920658906-8223bd289001",
+  "place-spiti": "1628782379401-4fff9cdcbbfe",
+  "place-dharamshala": "1643541930842-25f95aa30ff1",
   "spiti": "1653844573020-71f77a0ccb8c",
   "shimla-manali": "1641735735000-c9719ac2740b",
   "shimla": "1779610908286-7f4e7cfc6dca",
@@ -128,14 +132,59 @@ function PackageCarousel(){
      </div>
    </article>)}</div></div>;
 }
+function WhatsAppEnquiry() {
+  const link = React.useRef(null);
+  React.useEffect(() => {
+    const button = link.current;
+    const controls = document.querySelectorAll("#packages a, #packages button, #destinations .ed-caption, #destinations .ed-heading a, #home a, #about a");
+    const contact = document.getElementById("contact");
+    let frame;
+    function update() {
+      const box = button.getBoundingClientRect();
+      const blocked = contact.getBoundingClientRect().top < box.bottom ||
+        Array.from(controls).some(item => {
+          const r = item.getBoundingClientRect();
+          return r.right > box.left - 4 && r.left < box.right && r.bottom > box.top - 4 && r.top < box.bottom + 4;
+        });
+      button.style.visibility = blocked ? "hidden" : "visible";
+    }
+    function schedule() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    }
+    update();
+    window.addEventListener("scroll",schedule,true);
+    window.addEventListener("resize",schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll",schedule,true);
+      window.removeEventListener("resize",schedule);
+    };
+  }, []);
+  return <>
+    <style>{`
+      .editorial-home .wa-enquiry{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:20;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#116745;color:#fff;border:1px solid #ffffff80;border-radius:40px;box-shadow:0 5px 18px #102f2233;font:600 15px/1 "DM Sans",sans-serif;text-decoration:none;padding:12px 19px 12px 14px}
+      .editorial-home .wa-enquiry:hover{background:#08482f}
+      .wa-enquiry:focus-visible{outline:3px solid #db9c41;outline-offset:3px}
+      @media(max-width:1050px){.editorial-home .wa-enquiry{right:14px;bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px;padding:0}.wa-enquiry span{display:none}}
+    `}</style>
+    <a ref={link} className="wa-enquiry" aria-label="Chat with Himalayan Trail Co on WhatsApp" target="_blank" rel="noopener noreferrer"
+       href={"https://wa.me/918091138255?text="+encodeURIComponent("Hi Himalayan Trail Co! I'd like help planning a trip to Himachal Pradesh.")}>
+      <svg width="27" height="27" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M4 28l1.8-6A12.6 12.6 0 1 1 10 26.4Z" stroke="currentColor" strokeWidth="2.1" strokeLinejoin="round"/>
+        <path fill="currentColor" d="M11.2 9.2c.6-.2 1.2-.1 1.5.6l1.4 3.1c.2.5-.2 1-1.1 2-.3.3-.2.6 0 .9 1.1 1.9 2.6 3.1 4.4 3.9.4.2.6.1.9-.2l1.3-1.6c.3-.4.6-.4 1-.2l3 1.5c.5.2.5.6.4 1.2-.3 2.2-2.6 3.1-4.5 2.7-4.6-1-9.7-5.3-10.5-9.7-.3-1.6.6-3.7 2.2-4.2Z"/>
+      </svg><span>Chat on WhatsApp</span>
+    </a>
+  </>;
+}
 function App(){return <div className="site editorial-home"><Navbar/><main>
 <section className="ed-hero" id="home"><div className="ed-hero-copy"><span className="section-label">HIMALAYAN TRAIL CO. / INDIA</span><h1>Go where<br/>the mountains<br/><em>take you.</em></h1><p>Thoughtfully planned journeys through Himachal Pradesh and beyond. Travel at your own pace, with people who care.</p><div className="ed-actions"><Link className="primary-button" to="/packages">Explore tour packages →</Link><a href="#destinations">Discover destinations ↓</a></div></div><div className="ed-film"><HeroVideo className="hero-video" src="/videos/hero.mp4"/><span>THE HIMALAYAS · INDIA</span></div></section>
 <section className="ed-band ed-stone" id="packages"><div className="ed-heading"><div><span className="section-label">01 / JOURNEYS</span><h2>Popular tour packages.</h2></div><Link to="/packages">All packages →</Link></div><PackageCarousel/></section>
-<section className="ed-band" id="destinations"><div className="ed-heading"><div><span className="section-label">02 / EXPLORE</span><h2>Places to fall in love with.</h2></div><Link to="/destinations">All destinations →</Link></div><div className="ed-dest-grid">{featured.map(([slug,name,desc])=><Link className="ed-dest" key={slug} to={"/destinations/"+slug}>{["chandigarh","dalhousie"].includes(slug) ? <HomePhoto slug={slug} className="ed-photo"/> : <div className={"ed-photo "+slug}/>}<div className="ed-caption"><div><h3>{name}</h3><p>{desc}</p></div><span aria-hidden="true">↗</span></div></Link>)}</div></section>
+<section className="ed-band" id="destinations"><div className="ed-heading"><div><span className="section-label">02 / EXPLORE</span><h2>Places to fall in love with.</h2></div><Link to="/destinations">All destinations →</Link></div><div className="ed-dest-grid">{featured.map(([slug,name,desc])=><Link className="ed-dest" key={slug} to={"/destinations/"+slug}><HomePhoto slug={photos["place-"+slug] ? "place-"+slug : slug} className="ed-photo"/><div className="ed-caption"><div><h3>{name}</h3><p>{desc}</p></div><span aria-hidden="true">↗</span></div></Link>)}</div></section>
 <section className="ed-band ed-story" id="about"><div className="about-image"/><div><span className="section-label">03 / OUR STORY</span><h2>Born in the Himalayas.</h2><p>We believe travel is more than visiting places. It's about meaningful memories, local experiences and journeys that stay with you.</p><Link className="primary-button" to="/about">Get to know us →</Link></div></section>
 <section className="ed-band ed-values"><span className="section-label">THE HIMALAYAN TRAIL DIFFERENCE</span><div className="ed-value-grid">{[["Local expertise","Itineraries shaped around the places and people of Himachal."],["Thoughtful journeys","Comfortable stays and practical routes."],["Personal service","Support from your first enquiry to your return home."]].map(([name,desc],i)=><div key={name}><small>0{i+1}</small><h3>{name}</h3><p>{desc}</p></div>)}</div></section>
 <section className="ed-band ed-contact" id="contact"><span className="section-label">04 / YOUR NEXT JOURNEY</span><h2>Where would you like to go?</h2><p>Share your dates, interests and budget. We'll help you plan a journey around you.</p><div className="ed-actions"><Link className="primary-button" to="/plan-your-trip">Plan your trip →</Link><a href="https://wa.me/918091138255">WhatsApp us</a><a href="mailto:himalayantrailco@gmail.com">Email us</a></div></section>
-</main><Footer/></div>}
+</main><WhatsAppEnquiry/><Footer/></div>}
 function PageProgress() {
   const { pathname } = useLocation();
   const bar = React.useRef(null);
