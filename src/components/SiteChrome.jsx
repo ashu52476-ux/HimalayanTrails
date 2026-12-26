@@ -9,27 +9,27 @@ export function Navbar() {
  useEffect(()=>{if(!open)return;const close=e=>{if(e.key==="Escape")setOpen(false);};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close);},[open]);
  return <header className="navbar trail-nav">
  <style>{`
-   header.navbar.trail-nav{background:#102e26;color:#f7f4e9;height:74px;min-height:74px;padding:0 4%;border-bottom:1px solid #daba8055;box-shadow:none}
+   header.navbar.trail-nav{background:#f8f6f0;color:#173b32;height:74px;min-height:74px;padding:0 4%;border-bottom:1px solid #b69a6355;box-shadow:none}
    .trail-nav .logo{color:inherit;gap:12px;text-decoration:none}
-   .trail-nav .logo .navbar-logo{width:62px;height:52px;object-fit:contain;padding:3px;background:#faf8f2;border-radius:8px}
+   .trail-nav .logo .navbar-logo{width:62px;height:52px;object-fit:contain;padding:3px;background:transparent;border-radius:8px}
    .trail-nav .logo>div{display:flex;align-items:baseline;gap:.24em;font:500 clamp(20px,1.8vw,27px)/1.15 "Playfair Display",serif;white-space:nowrap}
    .trail-nav .logo .logo-name,.trail-nav .logo .logo-sub{font:inherit;letter-spacing:-.45px;color:inherit;margin:0}
-   .trail-nav .logo .logo-sub{color:#e6ca98;text-transform:capitalize}
-   .trail-nav nav a{color:#f4f2e9;font-size:14px;padding:12px 0}
-   .trail-nav nav a:hover,.trail-nav nav a[aria-current="page"]{color:#efd19c;box-shadow:inset 0 -2px #daba80;font-weight:500}
-   .trail-nav .nav-button,.trail-nav nav .mobile-plan-link{background:#f6f2e7;color:#102e26;border-radius:8px}
+   .trail-nav .logo .logo-sub{color:#173b32;text-transform:capitalize}
+   .trail-nav nav a{color:#173b32;font-size:14px;padding:12px 0}
+   .trail-nav nav a:hover,.trail-nav nav a[aria-current="page"]{color:#173b32;box-shadow:inset 0 -2px #b69a63;font-weight:500}
+   .trail-nav .nav-button,.trail-nav nav .mobile-plan-link{background:#173b32;color:#f8f6f0;border-radius:8px}
    .trail-nav .nav-button{padding:13px 19px}
-   .trail-nav .nav-button:hover,.trail-nav nav .mobile-plan-link:hover,.trail-nav nav .mobile-plan-link[aria-current="page"]{background:#ead6ad;color:#102e26}
-   .trail-nav :focus-visible,.trail-nav .site-menu-toggle:focus-visible{outline:2px solid #e6ca98;outline-offset:3px}
+   .trail-nav .nav-button:hover,.trail-nav nav .mobile-plan-link:hover,.trail-nav nav .mobile-plan-link[aria-current="page"]{background:#173b32;color:#f8f6f0}
+   .trail-nav :focus-visible,.trail-nav .site-menu-toggle:focus-visible{outline:2px solid #946f36;outline-offset:3px}
    @media(max-width:960px){
      header.navbar.trail-nav{height:64px;min-height:64px}
      .trail-nav .logo{gap:9px}
      .trail-nav .logo .navbar-logo{width:50px;height:43px}
      .trail-nav .logo>div{font-size:clamp(16px,5vw,22px)}
-     .trail-nav .site-menu-toggle{color:#faf3df;border:1px solid #e6ca9855;border-radius:10px}
-     .trail-nav nav{background:#102e26;border-top:1px solid #ffffff22;max-height:calc(100dvh - 64px);padding:10px 4% 18px}
+     .trail-nav .site-menu-toggle{color:#173b32;border:1px solid #946f3655;border-radius:10px}
+     .trail-nav nav{background:#f8f6f0;border-top:1px solid #b69a6355;max-height:calc(100dvh - 64px);padding:10px 4% 18px}
      .trail-nav nav a{width:100%;padding:14px 12px;text-align:left}
-     .trail-nav nav a:hover,.trail-nav nav a[aria-current="page"]{background:#22463a;color:#efd19c;box-shadow:none}
+     .trail-nav nav a:hover,.trail-nav nav a[aria-current="page"]{background:#eee7d7;color:#173b32;box-shadow:none}
      .trail-nav nav .mobile-plan-link{text-align:center;font-weight:600}
    }
  `}</style>
