@@ -32,12 +32,12 @@ export function Footer() {
       .trail-footer h3{font:600 12px/1.4 "DM Sans",sans-serif;text-transform:uppercase;letter-spacing:2px;color:#e2c99a;margin:5px 0 16px}
       .trail-footer .tf-contact a{min-height:43px;max-width:100%;overflow-wrap:anywhere}
       .tf-contact svg{color:#e2c99a;flex:none}
-      .trail-footer .tf-ridge{display:block;width:100%;height:clamp(62px,8vw,125px);margin:12px 0 0}
+      .trail-footer .tf-ridge{display:block;width:100%;height:auto;aspect-ratio:1200/110;margin:12px 0 0}
       .trail-footer .tf-bottom{border-top:1px solid #ffffff38;display:flex;align-items:center;gap:24px;padding:16px 0;color:#c6d5cd;font-size:13px}
       .tf-bottom small{font-size:inherit;margin-right:auto}
       .trail-footer button{background:none;border:none;font:inherit;cursor:pointer;padding:0}
       @media(max-width:1080px){.trail-footer .tf-grid{grid-template-columns:1.35fr 1fr 1fr}.tf-contact{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}.trail-footer .tf-contact h3{margin:0}}
-      @media(max-width:760px){.trail-footer .tf-grid{grid-template-columns:1fr 1fr;gap:28px 16px}.tf-intro,.tf-contact{grid-column:1/-1}.tf-contact{display:block}.trail-footer .tf-grid h3{margin:0 0 9px;font-size:11px}.trail-footer .tf-brand{font-size:23px}.tf-brand span{max-width:none}.trail-footer .tf-motto{margin:12px 0 18px;font-size:17px}.trail-footer .tf-grid a:not(.tf-plan):not(.tf-brand){font-size:14px;min-height:42px}.trail-footer .tf-bottom{flex-wrap:wrap;justify-content:space-between;gap:6px 14px}.tf-bottom small{width:100%;font-size:12px}.trail-footer .tf-ridge{margin-top:0}}
+      @media(max-width:760px){.trail-footer .tf-grid{grid-template-columns:1fr 1fr;gap:28px 16px}.tf-intro,.tf-contact{grid-column:1/-1}.tf-contact{display:block}.trail-footer .tf-grid h3{margin:0 0 9px;font-size:11px}.trail-footer .tf-brand{font-size:23px}.tf-brand span{max-width:none}.trail-footer .tf-motto{margin:12px 0 18px;font-size:17px}.trail-footer .tf-grid a:not(.tf-plan):not(.tf-brand){font-size:14px;min-height:42px}.trail-footer .tf-bottom{flex-wrap:wrap;justify-content:space-between;gap:6px 14px}.tf-bottom small{width:100%;font-size:12px}.trail-footer .tf-ridge{margin-top:8px;aspect-ratio:1200/180}}
     `}</style>
     <div className="tf-wrap">
       <div className="tf-grid">
@@ -56,7 +56,7 @@ export function Footer() {
           ].map(([href,label,d])=><a key={href} href={href}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d={d}/></svg><span>{label}</span></a>)}
         </div>
       </div>
-      <svg className="tf-ridge" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+      <svg className="tf-ridge" viewBox="0 0 1200 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <circle cx="799" cy="54" r="25" fill="#daba80"/>
         <path fill="#23483c" d="M0 100 110 75 158 58 185 68 263 43 313 65 359 49 400 59 472 24 495 36 517 29 581 69 655 44 684 51 720 43 780 71 860 47 906 59 995 29 1100 78 1200 91V110H0Z"/>
         <path fill="#193c32" stroke="#829985" strokeWidth="1.2" d="M0 84 65 75 100 81 181 63 258 78 324 53 352 61 420 36 451 45 500 33 522 38 570 8 600 32 620 29 666 59 685 52 740 78 820 81 900 56 931 61 985 45 1016 55 1046 49 1124 81 1200 73V112H0Z"/>
