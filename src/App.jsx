@@ -136,7 +136,7 @@ function WhatsAppEnquiry() {
   const link = React.useRef(null);
   React.useEffect(() => {
     const button = link.current;
-    const controls = document.querySelectorAll("#packages a, #packages button, #destinations .ed-caption, #destinations .ed-heading a, #home a, #about a");
+    const controls = document.querySelectorAll("#packages a, #packages button, #destinations .ed-caption, #destinations .ed-heading a, #home a, #about a, .trail-benefits article, #why-us");
     const contact = document.getElementById("contact");
     let frame;
     function update() {
@@ -204,13 +204,13 @@ function WhyChooseUs() {
   }, []);
   return <section className="ed-band ed-values" ref={section} aria-labelledby="why-us">
     <style>{`
-      .ed-values #why-us{margin:0 0 clamp(22px,3vw,40px);color:#183729}
+      .ed-values #why-us{scroll-margin-top:110px;margin:0 0 clamp(22px,3vw,40px);color:#183729}
       .trail-benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
       .trail-benefits article{background:#fffef9;border:1px solid #d9ded3;border-radius:16px;padding:clamp(19px,1.8vw,32px)}
       .trail-benefits svg{display:block;color:#23533e;background:#e9f0e7;border-radius:50%;padding:11px;width:58px;height:58px;box-sizing:border-box}
       .trail-benefits h3{font:500 clamp(21px,1.65vw,28px)/1.25 "Playfair Display",serif;color:#183729;margin:22px 0 10px;text-wrap:balance}
       .trail-benefits article p{font-size:15px;line-height:1.6;margin:0}
-      @media(max-width:1150px){.trail-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      @media(min-width:1151px) and (max-width:1440px){.trail-benefits h3{min-height:2.5em}} @media(max-width:1150px){.trail-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}}
       @media(max-width:620px){.trail-benefits{grid-template-columns:1fr;gap:12px}.trail-benefits article{display:grid;grid-template-columns:42px 1fr;gap:7px 12px;padding:18px 15px}.trail-benefits svg{grid-row:1/3;width:42px;height:42px;padding:7px}.trail-benefits h3{margin:0}.trail-benefits article p{grid-column:2;font-size:14px}}
       @media(prefers-reduced-motion:no-preference){.trail-benefits .arrived{animation:trailRise .45s ease-out backwards;animation-delay:var(--delay)}}
       @keyframes trailRise{from{opacity:.45;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
