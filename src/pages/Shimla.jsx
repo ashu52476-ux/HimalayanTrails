@@ -1,3 +1,4 @@
+import { SightCard } from "../components/TravelCards";
 import { Link } from "react-router-dom";
 import { Navbar, Footer } from "../components/SiteChrome";
 import HeroVideo from "../components/HeroVideo";
@@ -118,7 +119,7 @@ function Shimla() {
       </section>
 
       {/* SIGHTSEEING */}
-      <section className="shimla-sightseeing">
+      <section className="shimla-sightseeing travel-surface">
         <div className="section-heading">
           <div>
             <span className="section-label">PLACES TO VISIT</span>
@@ -131,22 +132,9 @@ function Shimla() {
           </p>
         </div>
 
-        <div className="shimla-sightseeing-grid">
+        <div className="travel-grid">
           {sightseeing.map((place, index) => (
-            <article className="shimla-place-card" key={place.name}>
-              <div
-                className="shimla-place-image">
-                <img className="lazy-card-image" src={place.image} alt="" loading="lazy" decoding="async" />
-                <span>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-              </div>
-
-              <div className="shimla-place-content">
-                <h3>{place.name}</h3>
-                <p>{place.description}</p>
-              </div>
-            </article>
+            <SightCard key={place.name} place={place} number={index + 1}/>
           ))}
         </div>
       </section>
