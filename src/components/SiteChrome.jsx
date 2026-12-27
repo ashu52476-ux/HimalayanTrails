@@ -12,8 +12,8 @@ export function Navbar() {
    header.navbar.trail-nav{background:#f8f6f0;color:#173b32;height:74px;min-height:74px;padding:0 4%;border-bottom:1px solid #b69a6355;box-shadow:none}
    .trail-nav .logo{color:inherit;gap:12px;text-decoration:none}
    .trail-nav .logo .navbar-logo{width:62px;height:52px;object-fit:contain;padding:3px;background:transparent;border-radius:8px}
-   .trail-nav .logo>div{display:flex;align-items:baseline;gap:.24em;font:500 clamp(20px,1.8vw,27px)/1.15 "Playfair Display",serif;white-space:nowrap}
-   .trail-nav .logo .logo-name,.trail-nav .logo .logo-sub{font:inherit;letter-spacing:-.45px;color:inherit;margin:0}
+   .trail-nav .logo>div{display:flex;align-items:baseline;gap:.23em;font:600 clamp(19px,1.7vw,25px)/1.15 "DM Sans",sans-serif;white-space:nowrap}
+   .trail-nav .logo .logo-name,.trail-nav .logo .logo-sub{font:inherit;letter-spacing:-.035em;color:inherit;margin:0}
    .trail-nav .logo .logo-sub{color:#173b32;text-transform:capitalize}
    .trail-nav nav a{color:#173b32;font-size:14px;padding:12px 0}
    .trail-nav nav a:hover,.trail-nav nav a[aria-current="page"]{color:#173b32;box-shadow:inset 0 -2px #b69a63;font-weight:500}
@@ -28,7 +28,7 @@ export function Navbar() {
      }
      .trail-nav .logo{gap:clamp(7px,2vw,9px)}
      .trail-nav .logo .navbar-logo{width:clamp(39px,11.4vw,50px);height:clamp(34px,9.8vw,43px)}
-     .trail-nav .logo>div{font-size:clamp(16px,5vw,22px)}
+     .trail-nav .logo>div{font-size:clamp(16px,4.8vw,20px)}
      .trail-nav .site-menu-toggle{
        position:relative;color:#173b32;border:0;
        --menu-icon-box:clamp(34px,10vw,44px);

@@ -34,9 +34,8 @@ export default function HeroVideo({ className, src }) {
     };
   }, [src]);
 
-  const poster = src === "/videos/hero.mp4" ? "/spiti-jpg.webp" : undefined;
   return (
-    <video poster={poster} preload="auto" ref={ref} className={className} autoPlay muted loop playsInline
+    <video preload="auto" ref={ref} className={className} autoPlay muted loop playsInline
       aria-hidden="true" data-started={started}
       onPlaying={() => setStarted(true)} onError={() => setStarted(false)}
       onEmptied={() => setStarted(false)}>
