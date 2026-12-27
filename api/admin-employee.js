@@ -2,6 +2,8 @@ import { randomBytes } from "node:crypto";
 import verify from "./admin-session.js";
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
+  if (req.method !== "POST")
+    return res.status(405).json({ error: "Method not allowed" });
   let owner = false;
   if (process.env.CRM_STAFF_ENABLED !== "true")
     return res
@@ -20,7 +22,9 @@ export default async function handler(req, res) {
   });
   if (!owner)
     return res.status(403).json({ error: "Administrator access required." });
-  const email = String(req.body?.email || "")
+  if (typeof req.body?.email !== "string" || req.body.email.length > 254)
+    return res.status(400).json({ error: "Invalid email." });
+  const email = req.body.email
     .trim()
     .toLowerCase();
   if (

@@ -14,10 +14,13 @@ test("CRM checks current grants on each request", async (t) => {
   });
   let email = "staff@example.org",
     active = true,
-    grants = ["leads"];
+    grants = ["leads"],
+    validSince = "100",
+    disabled = false,
+    emailVerified = true;
   t.mock.method(globalThis, "fetch", async (url) => {
     const data = url.includes("accounts:lookup")
-      ? { users: [{ email, emailVerified: true, localId: "test" }] }
+      ? { users: [{ email, emailVerified, disabled, validSince, localId: "test" }] }
       : url.includes("firestore.googleapis")
         ? {
             fields: {
@@ -37,6 +40,7 @@ test("CRM checks current grants on each request", async (t) => {
       JSON.stringify({
         email,
         email_verified: true,
+        auth_time: 100,
         sub: "test",
         iss: "https://securetoken.google.com/mock",
         aud: "mock",
@@ -73,6 +77,18 @@ test("CRM checks current grants on each request", async (t) => {
   assert.equal(await call(provision, { email: "new@example.org" }), 403);
   grants.push("update");
   assert.equal(await call(leads, update), 200);
+  assert.equal(await call(leads, { ...update, remarks: " =1" }), 400);
+  assert.equal(await call(leads, { ...update, leadId: ["HT-1"] }), 400);
+  assert.equal(await call(leads, { ...update, followUp: "2027-02-30" }), 400);
+  validSince = "101";
+  assert.equal(await call(session), 403);
+  validSince = "100";
+  disabled = true;
+  assert.equal(await call(leads, { action: "list" }), 403);
+  disabled = false;
+  emailVerified = false;
+  assert.equal(await call(session), 403);
+  emailVerified = true;
   grants = ["hotels"];
   assert.equal(await call(leads, { action: "list" }), 403);
   active = false;

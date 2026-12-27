@@ -1,3 +1,4 @@
+import { validSheetText, validDate } from "../lib/sheet-input.js";
 import verify from "./admin-session.js";
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
@@ -43,16 +44,18 @@ export default async function handler(req, res) {
         "Closed",
       ];
       if (
+        typeof d.leadId !== "string" ||
         !/^HT-[A-Z0-9-]{1,50}$/i.test(d.leadId || "") ||
         !statuses.includes(d.status) ||
-        !(d.followUp === "" || /^\d{4}-\d{2}-\d{2}$/.test(d.followUp || ""))
+        (d.followUp !== "" && !validDate(d.followUp)) ||
+        !validSheetText(d.remarks ?? "", 2000)
       )
         return res.status(400).json({ error: "Invalid lead details" });
       Object.assign(payload, {
         leadId: d.leadId,
         status: d.status,
         followUp: d.followUp,
-        remarks: String(d.remarks ?? "").slice(0, 2000),
+        remarks: d.remarks ?? "",
       });
     }
     const upstream = await fetch(endpoint, {

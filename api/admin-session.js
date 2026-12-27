@@ -58,10 +58,12 @@ export default async function handler(req, res) {
     if (
       !user ||
       user.disabled ||
-      !user.emailVerified ||
+      user.emailVerified !== true ||
+      !Number.isSafeInteger(payload.auth_time) ||
+      (user.validSince != null && !(payload.auth_time >= Number(user.validSince))) ||
       user.localId !== payload.sub ||
       !user.email ||
-      !payload.email_verified ||
+      payload.email_verified !== true ||
       payload.email !== user.email
     )
       return res.status(403).json({ error: "Account not authorized" });
