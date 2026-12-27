@@ -1,0 +1,96 @@
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(320px, 48vh, 470px);
+  overflow: hidden;
+  background: #213b35;
+  color: #fff;
+}
+
+.page-hero picture, .page-hero-video, .page-hero::before {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.page-hero picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center var(--horizon);
+}
+
+/* The responsive photo stays visible until playback actually starts. */
+.page-hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.page-hero-video[data-started="true"] { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .page-hero-video { transition: opacity 250ms ease; }
+}
+
+.page-hero::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, #071d19db, #081d1aaf 36%, #081d1914 74%);
+}
+
+.page-hero-copy {
+  width: min(650px, 86%);
+  margin-inline: 7%;
+  padding-block: clamp(36px, 6vw, 76px);
+  text-shadow: 0 1px 4px #06191742;
+}
+
+.page-hero-copy > span {
+  display: block;
+  margin-bottom: 22px;
+  font: 700 12px/1.5 "DM Sans", sans-serif;
+  letter-spacing: 4px;
+  text-wrap: balance;
+}
+
+.page-hero .page-hero-copy h1 {
+  font: 500 clamp(36px, 5vw, 64px)/1.1 "Playfair Display", serif;
+  letter-spacing: normal;
+  color: #fff;
+  margin: 14px 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.page-hero .page-hero-copy p {
+  margin: 0;
+  max-width: 510px;
+  font: 400 16px/1.65 "DM Sans", sans-serif;
+  color: #fffffff2;
+}
+
+.page-hero-copy a { margin-top: 20px; }
+
+@media (min-width: 761px) and (max-width: 1120px) {
+  .page-hero::before {
+    background: linear-gradient(90deg, #071d19da, #081d1ab3 53%, #081d1914 90%);
+  }
+  .page-hero-copy { width: 61%; }
+}
+
+@media (max-width: 760px) {
+  .page-hero {
+    min-height: clamp(440px, 57svh, 520px);
+    align-items: flex-end;
+  }
+  .page-hero picture img { object-position: 58% 24%; }
+  .page-hero::before {
+    background: linear-gradient(0deg, #061817f0, #081c19b8 49%, transparent 82%);
+  }
+  .page-hero-copy { padding: 168px 0 32px; }
+  .page-hero-copy > span { font-size: 11px; letter-spacing: .18em; }
+  .page-hero .page-hero-copy h1 { font-size: clamp(30px, 9.25vw, 42px); }
+}

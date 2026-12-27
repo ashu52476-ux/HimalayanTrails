@@ -1,7 +1,7 @@
 import { SightCard } from "../components/TravelCards";
 import { Link } from "react-router-dom";
 import { Navbar, Footer } from "../components/SiteChrome";
-import HeroVideo from "../components/HeroVideo";
+import PageHero from "../components/PageHero";
 
 function Shimla() {
   const sightseeing = [
@@ -59,25 +59,10 @@ function Shimla() {
       <Navbar />
 
       {/* HERO */}
-     <section className="shimla-hero">
-  <HeroVideo className="shimla-hero-video" src="/videos/shimla-hero.mp4" />
-        <div className="shimla-hero-overlay"></div>
-
-        <div className="shimla-hero-content">
-          <span>HIMACHAL PRADESH · SHIMLA</span>
-
-          <h1>
-            The Queen
-            <br />
-            of Hills.
-          </h1>
-
-          <p>
-            Discover colonial charm, Himalayan views, peaceful forests,
-            local culture and unforgettable mountain experiences.
-          </p>
-        </div>
-      </section>
+     <PageHero photo="shimla" label="HIMACHAL PRADESH · SHIMLA" title={<>The Queen<br/>of Hills.</>}>
+        Discover colonial charm, Himalayan views, peaceful forests,
+        local culture and unforgettable mountain experiences.
+      </PageHero>
 
       {/* QUICK INFO */}
       <section className="shimla-intro">

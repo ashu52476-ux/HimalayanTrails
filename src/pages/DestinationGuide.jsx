@@ -1,3 +1,4 @@
+import PageHero from "../components/PageHero";
 import React,{useEffect} from "react";
 import {Link,useParams,Navigate} from "react-router-dom";
 import {Navbar,Footer} from "../components/SiteChrome";
@@ -7,7 +8,9 @@ export default function DestinationGuide(){
  useEffect(()=>{if(!d)return;const old=document.title;document.title=d[1]+" Travel Guide & Tour Packages | Himalayan Trail Co.";return()=>{document.title=old}},[d]);
  if(!d)return <Navigate to="/destinations" replace/>;
  const [id,name,headline,summary,stay,places,days,season,reach]=d;
- return <div className="shimla-page"><Navbar/><section className="shimla-hero" style={{background:"linear-gradient(125deg,#183e30,#526b58)"}}><div className="shimla-hero-content"><span>{id==="chandigarh"?"UNION TERRITORY":"HIMACHAL PRADESH"} · {name.toUpperCase()}</span><h1>{headline}.</h1><p>{summary}.</p></div></section>
+ return <div className="shimla-page"><Navbar/>
+ <PageHero photo={id} label={(id === "chandigarh" ? "UNION TERRITORY" : "HIMACHAL PRADESH") + " · " + name.toUpperCase()}
+   title={headline + "."}>{summary}.</PageHero>
  <section className="shimla-intro"><div className="shimla-intro-text"><span className="section-label">ABOUT {name.toUpperCase()}</span><h2>Discover {name} your way.</h2><p>{summary}. Explore at a comfortable pace with a journey tailored to your interests, travel dates and group.</p></div><div className="shimla-facts"><div><span>IDEAL STAY</span><strong>{stay}</strong></div><div><span>BEST SEASON</span><strong>{season}</strong></div></div></section>
  <section className="shimla-sightseeing"><div className="section-heading"><div><span className="section-label">PLACES TO VISIT</span><h2>Popular sightseeing</h2></div></div><div className="shimla-sightseeing-grid">{places.map((p,i)=>{const [a,b]=p.split("|");return <article className="shimla-place-card" key={a}><div className="shimla-place-content"><span className="section-label">{String(i+1).padStart(2,"0")}</span><h3>{a}</h3><p>{b}</p></div></article>})}</div></section>
  <section className="shimla-info"><div><span className="section-label">PLAN YOUR VISIT</span><h2>Travel essentials</h2></div><div className="shimla-info-grid"><div className="info-card"><span>BEST TIME</span><h3>{season}</h3><p>Weather and seasonal access vary.</p></div><div className="info-card"><span>HOW TO REACH</span><h3>Getting there</h3><p>{reach}</p></div><div className="info-card"><span>TRAVEL ADVICE</span><h3>Plan ahead</h3><p>Check local advisories, road access and weather before departure. Activities depend on conditions.</p></div></div></section>

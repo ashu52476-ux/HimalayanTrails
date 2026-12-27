@@ -176,8 +176,26 @@
   .travel-grid, .travel-track { --columns: 2; }
 }
 @media (max-width: 760px) {
-  .travel-grid, .travel-track { --columns: 1; --gap: 18px; }
-  .travel-body { padding: 18px; }
+  /* Match the caption to the card width on narrow phone viewports. */
+  .travel-grid, .travel-track { --columns: 1; --gap: clamp(14px, 4.1vw, 18px); }
+  .travel-card { border-radius: clamp(14px, 4.1vw, 18px); }
+  .travel-body { padding: clamp(13px, 4vw, 18px); }
+  .travel-body h3 { font-size: clamp(18px, 5.2vw, 22px); }
+  .travel-card .travel-body p {
+    font-size: clamp(13px, 3.2vw, 14px);
+    line-height: 1.45;
+    margin-top: clamp(6px, 1.8vw, 8px);
+  }
+  .travel-meta { gap: 6px; }
+  .travel-meta svg { width: 1.15em; height: 1.15em; }
+  .travel-place-heading { gap: 8px; }
+  .travel-open { width: clamp(34px, 10vw, 44px); height: auto; aspect-ratio: 1; }
+  .travel-open svg { width: 48%; height: 48%; }
+  .travel-card .travel-body .travel-description { padding-top: 10px; margin-top: 10px; }
+  .travel-card .travel-body p:has(+ .travel-actions) { margin-bottom: 12px; }
+  .travel-actions { padding-top: 9px; }
+  .travel-chip { font-size: 12px; padding: 6px 10px; top: 12px; left: 12px; }
+  .travel-chip svg { width: 15px; height: 15px; }
 }
 @media (max-width: 390px) {
   .travel-actions a { font-size: 13px; }

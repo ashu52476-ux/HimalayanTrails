@@ -579,63 +579,6 @@ footer p {
   color: #10231c;
 }
 
-/* DESTINATIONS HERO */
-
-.destinations-hero {
-  position: relative;
-  min-height: 520px;
-  display: flex;
-  align-items: center;
-  background-image:
-    linear-gradient(90deg, rgba(8, 25, 18, 0.78), rgba(8, 25, 18, 0.18)),
-    url("https://images.unsplash.com/photo-1763229716896-74234165e7be?auto=format&fit=crop&w=2000&q=85");
-  background-size: cover;
-  background-position: center;
-}
-
-.destinations-hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(7, 27, 19, 0.55),
-    rgba(7, 27, 19, 0.05)
-  );
-}
-
-.destinations-hero-content {
-  position: relative;
-  z-index: 2;
-  width: 650px;
-  margin-left: 8%;
-  color: white;
-}
-
-.destinations-hero-content > span {
-  display: block;
-  margin-bottom: 22px;
-  font-size: 12px;
-  letter-spacing: 4px;
-  font-weight: 700;
-}
-
-.destinations-hero-content h1 {
-  margin: 0 0 24px;
-  font-family: "Playfair Display", serif;
-  font-size: clamp(56px, 6vw, 88px);
-  line-height: 0.98;
-  font-weight: 500;
-}
-
-.destinations-hero-content p {
-  max-width: 600px;
-  margin: 0;
-  font-size: 18px;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-
 /* DESTINATION LIST */
 
 .destinations-list {
@@ -665,7 +608,6 @@ footer p {
   line-height: 1.7;
   color: #65736c;
 }
-
 
 /* DESTINATION GRID */
 
@@ -760,7 +702,6 @@ footer p {
   text-decoration: underline;
 }
 
-
 /* BOTTOM CTA */
 
 .destination-cta {
@@ -810,27 +751,9 @@ footer p {
   transform: translateY(-2px);
 }
 
-
 /* MOBILE */
 
 @media (max-width: 768px) {
-
-  .destinations-hero {
-    min-height: auto;
-  }
-
-  .destinations-hero-content {
-    width: auto;
-    margin: 0 7%;
-  }
-
-  .destinations-hero-content h1 {
-    font-size: 54px;
-  }
-
-  .destinations-hero-content p {
-    font-size: 16px;
-  }
 
   .destinations-list {
     padding: 75px 6%;
@@ -878,57 +801,6 @@ footer p {
 .shimla-page {
   background: #f7f5ef;
   color: #10231c;
-}
-
-.shimla-hero {
-  min-height: 650px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  background: #071510;
-}
-.shimla-hero-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
-}
-.shimla-hero-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-
-
-.shimla-hero-content {
-  position: relative;
-  z-index: 2;
-  margin-left: 8%;
-  max-width: 680px;
-  color: white;
-}
-
-.shimla-hero-content > span {
-  font-size: 12px;
-  letter-spacing: 4px;
-  font-weight: 700;
-}
-
-.shimla-hero-content h1 {
-  font-family: "Playfair Display", serif;
-  font-size: clamp(65px, 7vw, 110px);
-  line-height: 1;
-  font-weight: 500;
-  margin: 24px 0;
-}
-
-.shimla-hero-content p {
-  font-size: 18px;
-  line-height: 1.8;
-  max-width: 550px;
-  color: #f1f1f1;
 }
 
 /* INTRO */
@@ -1244,16 +1116,6 @@ footer p {
 /* MOBILE */
 
 @media (max-width: 768px) {
-  .shimla-hero {
-    min-height: 550px;
-  }
-  .shimla-hero-content {
-    margin: 0 7%;
-  }
-
-  .shimla-hero-content h1 {
-    font-size: 58px;
-  }
 
   .shimla-intro {
     grid-template-columns: 1fr;
@@ -1303,8 +1165,7 @@ section[id] {
   scroll-margin-top: 82px;
 }
 
-.hero-overlay,
-.shimla-hero-overlay {
+.hero-overlay {
   background: linear-gradient(90deg, rgba(5, 20, 13, 0.72), rgba(5, 20, 13, 0.3));
 }
 
@@ -1352,10 +1213,7 @@ section[id] {
   .footer-links a { padding: 8px 0; }
 
   /* Destinations page */
-  .destinations-hero { min-height: 440px; }
-  .destinations-hero-content { width: auto; margin: 0 7%; padding: 56px 0; }
-  .destinations-hero-content h1 { font-size: clamp(38px, 12vw, 56px); line-height: 1.05; }
-  .destinations-hero-content p { font-size: 16px; }
+
   .destinations-list { padding: 56px 6%; }
   .destinations-list .section-heading h2 { font-size: clamp(34px, 10vw, 48px); }
   .destinations-page-grid { grid-template-columns: 1fr; gap: 22px; }
@@ -1366,10 +1224,7 @@ section[id] {
   .destination-cta h2 { font-size: clamp(32px, 9.5vw, 46px); }
 
   /* Shimla page */
-  .shimla-hero { min-height: 500px; }
-  .shimla-hero-content { margin: 0 7%; padding: 56px 0; }
-  .shimla-hero-content h1 { font-size: clamp(44px, 14vw, 64px); }
-  .shimla-hero-content p { font-size: 16px; }
+
   .shimla-intro { grid-template-columns: 1fr; gap: 30px; padding: 56px 7%; }
   .shimla-facts { padding: 12px 24px; }
   .shimla-sightseeing, .shimla-experiences, .shimla-food,
@@ -1462,13 +1317,16 @@ body {
 /* Version 2.0 — editorial public design, scoped away from admin. */
 .site,.destinations-page,.shimla-page{--travel-stone:#eeede7;--travel-cream:#f7f5ef;--travel-ink:#17231d;--travel-green:#1d4937;--travel-border:#dcded6;background:var(--travel-cream);color:var(--travel-ink)}
 .site .hero{min-height:clamp(430px,68vh,650px)}.site .hero-content{padding:48px 0;max-width:620px}.site .hero h1{font-size:clamp(40px,6vw,76px);line-height:1.08;margin:16px 0}.site .hero p{font-size:16px;line-height:1.65}.site .hero-bottom{display:none}.site .hero-buttons{margin-top:24px}.site .intro,.site .destinations,.site .packages,.destinations-page .destinations-list,.shimla-page .shimla-intro,.shimla-page .shimla-sightseeing,.shimla-page .shimla-experiences,.shimla-page .shimla-food,.shimla-page .shimla-info,.shimla-page .shimla-itinerary,.site .shimla-info,.site .shimla-itinerary,.site .dedicated-content{padding:clamp(36px,6vw,76px) 7%}.site .intro,.site .packages,.shimla-page .shimla-intro,.shimla-page .shimla-food,.site .dedicated-content{background:white}.site .destinations,.shimla-page .shimla-sightseeing,.shimla-page .shimla-info,.site .shimla-info,.site .dedicated-heading{background:var(--travel-stone)}
-.site .section-heading h2,.site .intro h2,.site .about h2,.site .contact h2,.destinations-page .section-heading h2,.shimla-page .section-heading h2,.shimla-page .shimla-intro h2,.shimla-page .shimla-info h2,.shimla-page .shimla-food h2,.shimla-page .shimla-experiences h2,.shimla-page .shimla-itinerary h2,.site .shimla-info h2,.site .shimla-itinerary h2{font-size:clamp(30px,4vw,48px);line-height:1.15}.site .features{gap:24px;margin-top:36px}.site .features>div{border-top:1px solid var(--travel-border);padding-top:18px}.site .features h3{font-size:23px;margin:8px 0}.site .section-heading,.destinations-page .section-heading,.shimla-page .section-heading{margin-bottom:24px;gap:20px}.site .destination-grid,.site .package-grid,.destinations-page .destinations-page-grid,.shimla-page .shimla-sightseeing-grid{gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.site .destination-card{min-height:230px;padding:20px;border-radius:3px}.site .destination-card h3{font-size:28px}.site .destination-card p{font-size:13px}.site .package-card,.destinations-page .destination-large-card,.shimla-page .shimla-place-card,.shimla-page .info-card,.site .info-card,.shimla-page .food-card,.shimla-page .shimla-facts,.site .enquiry-form{border:1px solid var(--travel-border);border-radius:3px;box-shadow:none}.site .package-image,.destinations-page .destination-large-image,.shimla-page .shimla-place-image{height:auto;aspect-ratio:16/10}.site .package-body,.destinations-page .destination-large-content,.shimla-page .shimla-place-content,.shimla-page .info-card,.site .info-card,.shimla-page .food-card,.shimla-page .shimla-facts{padding:22px}.site .package-body h3,.destinations-page .destination-large-content h3,.shimla-page .shimla-place-content h3,.shimla-page .info-card h3,.site .info-card h3{font-size:25px;margin:10px 0}.site .package-body p,.destinations-page .destination-large-content p{font-size:15px;margin:10px 0 16px}.site .package-body a,.destinations-page .destination-large-content a{display:inline-block;margin-top:8px}.site .about{min-height:0}.site .about-image{min-height:320px}.site .about-content{padding:clamp(32px,6vw,72px);background:var(--travel-stone)}.site .contact,.destinations-page .destination-cta,.shimla-page .shimla-cta{padding:clamp(40px,6vw,76px) 7%;background:var(--travel-green)}.destinations-page .destination-cta h2,.shimla-page .shimla-cta h2{font-size:clamp(32px,4vw,48px)}.destinations-page .destinations-hero,.shimla-page .shimla-hero{min-height:clamp(300px,48vh,470px);overflow:hidden}.destinations-page .destinations-hero-content,.shimla-page .shimla-hero-content{padding:40px 0;margin:0 7%;max-width:720px}.destinations-page .destinations-hero-content h1,.shimla-page .shimla-hero-content h1{font-size:clamp(36px,5vw,64px);line-height:1.1;margin:14px 0}.destinations-page .destinations-hero-content p,.shimla-page .shimla-hero-content p{font-size:16px;line-height:1.65}.shimla-page .shimla-intro{gap:32px}.site .dedicated-heading{padding:clamp(36px,6vw,72px) 7%}.site .dedicated-heading h1{font-size:clamp(36px,5vw,58px);margin:14px 0}.site .enquiry-form{gap:16px}.site .enquiry-form input,.site .enquiry-form textarea{border-color:#bfc8bf}.site .editorial-more{display:inline-block;margin-top:24px;font-weight:600;color:var(--travel-green);border-bottom:1px solid currentColor;padding-bottom:4px}.destination-no-photo{display:grid;place-items:center;background:#dfe5dc}.destination-no-photo::after{display:none}.destination-text-cover{font-family:"Playfair Display",serif;font-size:26px;color:#1d4937;padding:20px;text-align:center}.destination-no-photo .destination-number{color:#52675a}.public-loading{padding:28px 7%;color:#1d4937;font-size:14px}.site section[id]{scroll-margin-top:64px}.site a:focus-visible,.destinations-page a:focus-visible,.shimla-page a:focus-visible{outline:2px solid #55725f;outline-offset:3px}.site footer,.destinations-page footer,.shimla-page footer{padding:36px 7% 24px}.site .copyright,.destinations-page .copyright,.shimla-page .copyright{color:#b4c2b8}
+.site .section-heading h2,.site .intro h2,.site .about h2,.site .contact h2,.destinations-page .section-heading h2,.shimla-page .section-heading h2,.shimla-page .shimla-intro h2,.shimla-page .shimla-info h2,.shimla-page .shimla-food h2,.shimla-page .shimla-experiences h2,.shimla-page .shimla-itinerary h2,.site .shimla-info h2,.site .shimla-itinerary h2{font-size:clamp(30px,4vw,48px);line-height:1.15}.site .features{gap:24px;margin-top:36px}.site .features>div{border-top:1px solid var(--travel-border);padding-top:18px}.site .features h3{font-size:23px;margin:8px 0}.site .section-heading,.destinations-page .section-heading,.shimla-page .section-heading{margin-bottom:24px;gap:20px}.site .destination-grid,.site .package-grid,.destinations-page .destinations-page-grid,.shimla-page .shimla-sightseeing-grid{gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.site .destination-card{min-height:230px;padding:20px;border-radius:3px}.site .destination-card h3{font-size:28px}.site .destination-card p{font-size:13px}.site .package-card,.destinations-page .destination-large-card,.shimla-page .shimla-place-card,.shimla-page .info-card,.site .info-card,.shimla-page .food-card,.shimla-page .shimla-facts,.site .enquiry-form{border:1px solid var(--travel-border);border-radius:3px;box-shadow:none}.site .package-image,.destinations-page .destination-large-image,.shimla-page .shimla-place-image{height:auto;aspect-ratio:16/10}.site .package-body,.destinations-page .destination-large-content,.shimla-page .shimla-place-content,.shimla-page .info-card,.site .info-card,.shimla-page .food-card,.shimla-page .shimla-facts{padding:22px}.site .package-body h3,.destinations-page .destination-large-content h3,.shimla-page .shimla-place-content h3,.shimla-page .info-card h3,.site .info-card h3{font-size:25px;margin:10px 0}.site .package-body p,.destinations-page .destination-large-content p{font-size:15px;margin:10px 0 16px}.site .package-body a,.destinations-page .destination-large-content a{display:inline-block;margin-top:8px}.site .about{min-height:0}.site .about-image{min-height:320px}.site .about-content{padding:clamp(32px,6vw,72px);background:var(--travel-stone)}.site .contact,.destinations-page .destination-cta,.shimla-page .shimla-cta{padding:clamp(40px,6vw,76px) 7%;background:var(--travel-green)}.destinations-page .destination-cta h2,.shimla-page .shimla-cta h2{font-size:clamp(32px,4vw,48px)}.shimla-page .shimla-intro{gap:32px}.site .dedicated-heading{padding:clamp(36px,6vw,72px) 7%}.site .dedicated-heading h1{font-size:clamp(36px,5vw,58px);margin:14px 0}.site .enquiry-form{gap:16px}.site .enquiry-form input,.site .enquiry-form textarea{border-color:#bfc8bf}.site .editorial-more{display:inline-block;margin-top:24px;font-weight:600;color:var(--travel-green);border-bottom:1px solid currentColor;padding-bottom:4px}.destination-no-photo{display:grid;place-items:center;background:#dfe5dc}.destination-no-photo::after{display:none}.destination-text-cover{font-family:"Playfair Display",serif;font-size:26px;color:#1d4937;padding:20px;text-align:center}.destination-no-photo .destination-number{color:#52675a}.public-loading{padding:28px 7%;color:#1d4937;font-size:14px}.site section[id]{scroll-margin-top:64px}.site a:focus-visible,.destinations-page a:focus-visible,.shimla-page a:focus-visible{outline:2px solid #55725f;outline-offset:3px}.site footer,.destinations-page footer,.shimla-page footer{padding:36px 7% 24px}.site .copyright,.destinations-page .copyright,.shimla-page .copyright{color:#b4c2b8}
 @media(max-width:650px){.site .hero{min-height:460px}.site .hero-content{padding:36px 0}.site .hero h1{font-size:clamp(36px,10vw,48px)}.site .hero-buttons{gap:8px}.site .hero-buttons a{padding:12px 16px}.site .destination-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.site .destination-card{min-height:170px;padding:12px}.site .destination-card h3{font-size:21px}.site .destination-card p{font-size:12px}.site .about-image{min-height:220px}.site .about-content{padding:32px 7%}.site .features{gap:18px}.site .package-body,.destinations-page .destination-large-content,.shimla-page .shimla-place-content,.shimla-page .info-card,.site .info-card{padding:18px}.site .enquiry-layout{grid-template-columns:1fr}.site section[id]{scroll-margin-top:58px}.site .enquiry-form{grid-template-columns:1fr;padding:16px}.site .enquiry-form input,.site .enquiry-form textarea{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.destination-large-card,.shimla-place-card,.lazy-card-image{transition:none!important;transform:none!important}}
 
 /* Editorial rebuild — public pages only */
-.editorial-home{background:#fff}.ed-hero{display:grid;grid-template-columns:1fr 1.12fr;background:#f7f5ef;min-height:540px}.ed-hero-copy{padding:clamp(32px,6vw,90px) 10%;align-self:center}.ed-hero h1{font-family:"Playfair Display",serif;font-weight:500;font-size:clamp(44px,5.6vw,86px);line-height:1.04;letter-spacing:-.045em;margin:22px 0;color:#17231d}.ed-hero h1 em{font-weight:500;color:#55725f}.ed-hero p,.ed-band p{color:#536158;line-height:1.7;font-size:16px}.ed-film{position:relative;min-height:440px;overflow:hidden;background:#e3c3a2 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20600%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23e3c3a2%22%2F%3E%3Cstop%20offset%3D%22.47%22%20stop-color%3D%22%23ffe4bb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b3bfb1%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23sky)%22%20d%3D%22M0%200h800v600H0z%22%2F%3E%3Ccircle%20cx%3D%22510%22%20cy%3D%22184%22%20r%3D%2239%22%20fill%3D%22%23fff4cf%22%2F%3E%3Cpath%20fill%3D%22%23b6aaa0%22%20d%3D%22M0%20232l108-53%2078%2030%2083-42%2046%2025%2015-2%20128%2082%2078-27%20101-61%2038%2012%20125-51v455H0Z%22%2F%3E%3Cpath%20fill%3D%22%2382908a%22%20d%3D%22M0%20195l107%2038%2025-2%20113%2046%2028-3%2099%2048%20151-30%20144-62%2042%202%2091-26v394H0Z%22%2F%3E%3Cpath%20fill%3D%22%23506e68%22%20d%3D%22M0%20376l128-54%2047%206%2098-18%20169%2051%20155-39%2063-37%2047%205%2093-38v348H0Z%22%2F%3E%3Cpath%20fill%3D%22%23274b43%22%20d%3D%22M0%20297l96%2030%2050%2028%2064%208%2078%2035%20141%2032%20130%2051%20241%2020v99H0Z%22%2F%3E%3Cpath%20fill%3D%22%23173832%22%20d%3D%22M800%20343l-81%2021-76%2040-54%206-130%2057-128%2021-175%20112h644Z%22%2F%3E%3C%2Fsvg%3E") center/cover no-repeat}.ed-film>span{position:absolute;bottom:20px;left:22px;color:white;background:#17231d99;padding:8px 12px;font-size:10px;letter-spacing:2px}.ed-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:26px}.ed-actions>a:not(.primary-button),.ed-heading>a{font-weight:600;font-size:14px;color:#1d4937;border-bottom:1px solid #9eaea1;padding-bottom:4px}.ed-band{padding:clamp(36px,6vw,84px) 7%;background:white}.ed-values{background:#eeede7}.ed-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}.ed-band h2{font-family:"Playfair Display",serif;font-size:clamp(32px,4vw,54px);font-weight:500;line-height:1.15;margin:12px 0;letter-spacing:-.025em}.ed-value-grid h3{font-family:"Playfair Display",serif;font-size:25px;font-weight:500;margin:0 0 5px}.ed-story{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,6vw,80px)}.ed-story .about-image{min-height:320px}.ed-value-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}.ed-value-grid>div{border-top:1px solid #bfc8bf;padding-top:16px}.ed-value-grid small{color:#55725f}.ed-value-grid h3{margin-top:12px}.ed-contact{text-align:center}.ed-contact .ed-actions{justify-content:center}.destinations-page .destinations-hero{background:linear-gradient(90deg,rgba(8,25,18,.78),rgba(8,25,18,.18)),url("/spiti-jpg.webp") center/cover no-repeat;min-height:clamp(320px,48vh,470px)}.destinations-page .destinations-hero-overlay{display:none}.destinations-page .destinations-hero-content{color:#fff;padding:clamp(36px,6vw,76px) 0}.destinations-page .destinations-hero-content p{color:rgba(255,255,255,.92)}.destinations-page .destination-large-card{border:0;border-bottom:1px solid #dcded6;background:transparent}.destinations-page .destination-large-card:hover{transform:none;box-shadow:none}.destinations-page .destination-large-image:after,.destinations-page .destination-number{display:none}.destinations-page .destination-large-content{padding:16px 0 22px}.destinations-page .destinations-list{background:white}.site .dedicated-heading{text-align:left}.site .dedicated-heading p{margin-left:0}.site .dedicated-content .package-card{border:0;border-bottom:1px solid #dcded6}.site .dedicated-content .package-body{padding:16px 0 24px}.site .itinerary-days{display:grid;grid-template-columns:1fr;gap:0}.site .itinerary-days>div{border:0;border-bottom:1px solid #dcded6;background:transparent;padding:18px 0;display:grid;grid-template-columns:90px 1fr;align-items:center;gap:12px}.site .itinerary-days h3{margin:0;font-size:20px}.shimla-page .shimla-sightseeing,.shimla-page .shimla-info{background:#eeede7}.shimla-page .shimla-place-card{border:0;border-bottom:1px solid #dcded6;background:transparent}.shimla-page .shimla-place-content{padding:16px 0}.shimla-page .shimla-place-card:hover{transform:none;box-shadow:none}
-@media(max-width:760px){.ed-hero{grid-template-columns:1fr;min-height:0}.ed-hero-copy{padding:36px 7%}.ed-hero h1{font-size:clamp(40px,11vw,64px)}.ed-film{min-height:0;aspect-ratio:16/10}.ed-heading{align-items:start;flex-direction:column;gap:8px}.ed-story,.ed-value-grid{grid-template-columns:1fr}.ed-story .about-image{min-height:220px}.ed-value-grid{gap:12px}.ed-band{padding:36px 7%}.ed-actions{gap:12px}.ed-hero .ed-actions{align-items:start}.ed-contact .ed-actions{flex-direction:column}.site .itinerary-days>div{grid-template-columns:64px 1fr}}
+.editorial-home{background:#fff}.ed-hero{display:grid;grid-template-columns:1fr 1.12fr;background:#f7f5ef;min-height:540px}.ed-hero-copy{padding:clamp(32px,6vw,90px) 10%;align-self:center}.ed-hero h1{font-family:"Playfair Display",serif;font-weight:500;font-size:clamp(44px,5.6vw,86px);line-height:1.04;letter-spacing:-.045em;margin:22px 0;color:#17231d}.ed-hero h1 em{font-weight:500;color:#55725f}.ed-hero p,.ed-band p{color:#536158;line-height:1.7;font-size:16px}.ed-film{position:relative;min-height:440px;overflow:hidden;background:#e3c3a2 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20600%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23e3c3a2%22%2F%3E%3Cstop%20offset%3D%22.47%22%20stop-color%3D%22%23ffe4bb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b3bfb1%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23sky)%22%20d%3D%22M0%200h800v600H0z%22%2F%3E%3Ccircle%20cx%3D%22510%22%20cy%3D%22184%22%20r%3D%2239%22%20fill%3D%22%23fff4cf%22%2F%3E%3Cpath%20fill%3D%22%23b6aaa0%22%20d%3D%22M0%20232l108-53%2078%2030%2083-42%2046%2025%2015-2%20128%2082%2078-27%20101-61%2038%2012%20125-51v455H0Z%22%2F%3E%3Cpath%20fill%3D%22%2382908a%22%20d%3D%22M0%20195l107%2038%2025-2%20113%2046%2028-3%2099%2048%20151-30%20144-62%2042%202%2091-26v394H0Z%22%2F%3E%3Cpath%20fill%3D%22%23506e68%22%20d%3D%22M0%20376l128-54%2047%206%2098-18%20169%2051%20155-39%2063-37%2047%205%2093-38v348H0Z%22%2F%3E%3Cpath%20fill%3D%22%23274b43%22%20d%3D%22M0%20297l96%2030%2050%2028%2064%208%2078%2035%20141%2032%20130%2051%20241%2020v99H0Z%22%2F%3E%3Cpath%20fill%3D%22%23173832%22%20d%3D%22M800%20343l-81%2021-76%2040-54%206-130%2057-128%2021-175%20112h644Z%22%2F%3E%3C%2Fsvg%3E") center/cover no-repeat}.ed-film>span{position:absolute;bottom:20px;left:22px;color:white;background:#17231d99;padding:8px 12px;font-size:10px;letter-spacing:2px}.ed-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:26px}.ed-actions>a:not(.primary-button),.ed-heading>a{font-weight:600;font-size:14px;color:#1d4937;border-bottom:1px solid #9eaea1;padding-bottom:4px}.ed-band{padding:clamp(36px,6vw,84px) 7%;background:white}.ed-values{background:#eeede7}.ed-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}.ed-band h2{font-family:"Playfair Display",serif;font-size:clamp(32px,4vw,54px);font-weight:500;line-height:1.15;margin:12px 0;letter-spacing:-.025em}.ed-value-grid h3{font-family:"Playfair Display",serif;font-size:25px;font-weight:500;margin:0 0 5px}.ed-story{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,6vw,80px)}.ed-story .about-image{min-height:320px}.ed-value-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}.ed-value-grid>div{border-top:1px solid #bfc8bf;padding-top:16px}.ed-value-grid small{color:#55725f}.ed-value-grid h3{margin-top:12px}.ed-contact{text-align:center}.ed-contact .ed-actions{justify-content:center}.destinations-page .destination-large-card{border:0;border-bottom:1px solid #dcded6;background:transparent}.destinations-page .destination-large-card:hover{transform:none;box-shadow:none}.destinations-page .destination-large-image:after,.destinations-page .destination-number{display:none}.destinations-page .destination-large-content{padding:16px 0 22px}.destinations-page .destinations-list{background:white}.site .dedicated-heading{text-align:left}.site .dedicated-heading p{margin-left:0}.site .dedicated-content .package-card{border:0;border-bottom:1px solid #dcded6}.site .dedicated-content .package-body{padding:16px 0 24px}.site .itinerary-days{display:grid;grid-template-columns:1fr;gap:0}.site .itinerary-days>div{border:0;border-bottom:1px solid #dcded6;background:transparent;padding:18px 0;display:grid;grid-template-columns:90px 1fr;align-items:center;gap:12px}.site .itinerary-days h3{margin:0;font-size:20px}.shimla-page .shimla-sightseeing,.shimla-page .shimla-info{background:#eeede7}.shimla-page .shimla-place-card{border:0;border-bottom:1px solid #dcded6;background:transparent}.shimla-page .shimla-place-content{padding:16px 0}.shimla-page .shimla-place-card:hover{transform:none;box-shadow:none}
+@media(max-width:760px){.ed-hero{grid-template-columns:1fr;min-height:0}.ed-hero-copy{padding:26px 7%}.ed-hero h1{font-size:clamp(32px,9.4vw,48px);margin:14px 0}.ed-film{min-height:0;aspect-ratio:16/10}.ed-heading{align-items:start;flex-direction:column;gap:4px;margin-bottom:16px}.ed-story,.ed-value-grid{grid-template-columns:1fr}.ed-story .about-image{min-height:220px}.ed-value-grid{gap:12px}.ed-band{padding:26px 7%}
+  .ed-band h2{font-size:clamp(25px,7vw,32px);margin:8px 0}
+  .ed-hero p,.ed-band p{font-size:14px;line-height:1.55}
+  .ed-actions{gap:12px;margin-top:16px}.ed-hero .ed-actions{align-items:start}.ed-contact .ed-actions{flex-direction:column}.site .itinerary-days>div{grid-template-columns:64px 1fr}}
 
 /* Warm ivory public header */
 .site .navbar {

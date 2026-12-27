@@ -19,6 +19,7 @@ const DestinationGuide = lazy(() => import("./pages/DestinationGuide"));
 const Manali = lazy(() => import("./pages/Manali"));
 const Shimla = lazy(() => import("./pages/Shimla"));
 import "./App.css";
+import PageHero from "./components/PageHero";
 import { DestinationCard, TourCard } from "./components/TravelCards";
 import { Navbar, Footer } from "./components/SiteChrome";
 import HeroVideo from "./components/HeroVideo";
@@ -104,7 +105,7 @@ function WhatsAppEnquiry() {
       .editorial-home .wa-enquiry{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:20;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#116745;color:#fff;border:1px solid #ffffff80;border-radius:40px;box-shadow:0 5px 18px #102f2233;font:600 15px/1 "DM Sans",sans-serif;text-decoration:none;padding:12px 19px 12px 14px}
       .editorial-home .wa-enquiry:hover{background:#08482f}
       .wa-enquiry:focus-visible{outline:3px solid #db9c41;outline-offset:3px}
-      @media(max-width:1050px){.editorial-home .wa-enquiry{right:14px;bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px;padding:0}.wa-enquiry span{display:none}}
+      @media(max-width:1050px){.editorial-home .wa-enquiry{right:14px;bottom:calc(16px + env(safe-area-inset-bottom));width:clamp(44px,11.8vw,52px);height:auto;aspect-ratio:1;padding:0}.wa-enquiry svg{width:52%;height:auto}.wa-enquiry span{display:none}}
     `}</style>
     <a ref={link} className="wa-enquiry" aria-label="Chat with Himalayan Trail Co on WhatsApp" target="_blank" rel="noopener noreferrer"
        href={"https://wa.me/918091138255?text="+encodeURIComponent("Hi Himalayan Trail Co! I'd like help planning a trip to Himachal Pradesh.")}>
@@ -149,7 +150,7 @@ function WhyChooseUs() {
       .trail-benefits h3{font:500 clamp(21px,1.65vw,28px)/1.25 "Playfair Display",serif;color:#183729;margin:22px 0 10px;text-wrap:balance}
       .trail-benefits article p{font-size:15px;line-height:1.6;margin:0}
       @media(min-width:1151px) and (max-width:1440px){.trail-benefits h3{min-height:2.5em}} @media(max-width:1150px){.trail-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}}
-      @media(max-width:620px){.trail-benefits{grid-template-columns:1fr;gap:12px}.trail-benefits article{display:grid;grid-template-columns:42px 1fr;gap:7px 12px;padding:18px 15px}.trail-benefits svg{grid-row:1/3;width:42px;height:42px;padding:7px}.trail-benefits h3{margin:0}.trail-benefits article p{grid-column:2;font-size:14px}}
+      @media(max-width:620px){.trail-benefits{grid-template-columns:1fr;gap:12px}.trail-benefits article{display:grid;grid-template-columns:36px 1fr;gap:4px 10px;padding:14px}.trail-benefits svg{grid-row:1/3;width:36px;height:36px;padding:6px}.trail-benefits h3{font-size:clamp(18px,5.2vw,21px);margin:0}.trail-benefits article p{grid-column:2;font-size:13px;line-height:1.45}}
       @media(prefers-reduced-motion:no-preference){.trail-benefits .arrived{animation:trailRise .45s ease-out backwards;animation-delay:var(--delay)}}
       @keyframes trailRise{from{opacity:.45;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
     `}</style>
@@ -224,7 +225,14 @@ const Contact = lazy(() => import("./pages/TravelPages").then(m => ({default:m.C
 const PlanTrip = lazy(() => import("./pages/TravelPages").then(m => ({default:m.PlanTrip})));
 function DedicatedPage({Page}) { return <div className="site"><Navbar/><Page/><Footer/></div>; }
 
-function NotFound(){return <div className="site"><Navbar/><main className="dedicated-heading"><span className="section-label">PAGE NOT FOUND</span><h1>Off the beaten path.</h1><p>We couldn’t find this page.</p><Link className="primary-button" to="/">Return home →</Link></main><Footer/></div>}
+function NotFound() {
+  return <div className="site"><Navbar/><main>
+    <PageHero photo="not-found" label="PAGE NOT FOUND" title="Off the beaten path."
+      action={<Link className="primary-button" to="/">Return home →</Link>}>
+      We couldn’t find this page.
+    </PageHero>
+  </main><Footer/></div>;
+}
 function PublicLoading(){const {pathname}=useLocation();return pathname.startsWith("/admin")?null:<div className="public-loading" role="status">Loading your journey…</div>}
 function AppRouter() {
   return (
