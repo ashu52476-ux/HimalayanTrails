@@ -1376,6 +1376,16 @@ body {
 }
 .ed-film .hero-video {
   object-position: center;
+  /* Ease the golden cast without replacing or re-encoding the video. */
+  filter: saturate(.88) hue-rotate(4deg);
+}
+.ed-film::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(72, 122, 164, .09);
+  pointer-events: none;
 }
 .ed-film::after {
   content: "";
