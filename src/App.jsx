@@ -164,7 +164,15 @@ function WhyChooseUs() {
   </section>;
 }
 function App(){return <div className="site editorial-home"><Navbar/><main>
-<section className="ed-hero" id="home"><div className="ed-hero-copy"><span className="section-label">HIMALAYAN TRAIL CO. / INDIA</span><h1>Go where<br/>the mountains<br/><em>take you.</em></h1><p>Thoughtfully planned journeys through Himachal Pradesh and beyond. Travel at your own pace, with people who care.</p><div className="ed-actions"><Link className="primary-button" to="/packages">Explore tour packages →</Link><a href="#destinations">Discover destinations ↓</a></div></div><div className="ed-film"><HeroVideo className="hero-video" src="/videos/hero.mp4"/><span>THE HIMALAYAS · INDIA</span></div></section>
+<section className="ed-hero" id="home" aria-labelledby="home-title">
+  <div className="ed-film"><HeroVideo className="hero-video" src="/videos/hero.mp4" showControls/></div>
+  <div className="ed-hero-copy">
+    <span className="section-label">THE HIMALAYAS · INDIA</span>
+    <h1 id="home-title">Go where the mountains <em>take you.</em></h1>
+    <p>Thoughtfully planned journeys through Himachal Pradesh and beyond. Travel at your own pace.</p>
+    <div className="ed-actions"><Link className="primary-button" to="/packages">Explore tour packages <span aria-hidden="true">→</span></Link><a href="#destinations">Discover destinations <span aria-hidden="true">↓</span></a></div>
+  </div>
+</section>
 <section className="ed-band travel-surface" id="packages"><div className="ed-heading"><div><span className="section-label">01 / JOURNEYS</span><h2>Popular tour packages.</h2></div><Link to="/packages">All packages →</Link></div><PackageCarousel/></section>
 <section className="ed-band travel-surface" id="destinations"><div className="ed-heading"><div><span className="section-label">02 / EXPLORE</span><h2>Places to fall in love with.</h2></div><Link to="/destinations">All destinations →</Link></div><div className="travel-grid">
   {featured.map(([slug, name, subtitle]) =>

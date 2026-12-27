@@ -9,26 +9,27 @@ export function Navbar() {
  useEffect(()=>{if(!open)return;const close=e=>{if(e.key==="Escape")setOpen(false);};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close);},[open]);
  return <header className="navbar trail-nav">
  <style>{`
-   header.navbar.trail-nav{background:#f8f6f0;color:#173b32;height:74px;min-height:74px;padding:0 4%;border-bottom:1px solid #b69a6355;box-shadow:none}
-   .trail-nav .logo{color:inherit;gap:12px;text-decoration:none}
-   .trail-nav .logo .navbar-logo{width:62px;height:52px;object-fit:contain;padding:3px;background:transparent;border-radius:8px}
-   .trail-nav .logo>div{display:flex;align-items:baseline;gap:.23em;font:600 clamp(19px,1.7vw,25px)/1.15 "DM Sans",sans-serif;white-space:nowrap}
+   header.navbar.trail-nav{background:#f8f6f0;color:#173b32;height:68px;min-height:68px;padding:0 4%;border-bottom:1px solid #b69a6355;box-shadow:none}
+   .trail-nav .logo{color:inherit;gap:9px;text-decoration:none}
+   .trail-nav .logo .navbar-logo{width:54px;height:46px;object-fit:contain;padding:3px;background:transparent;border-radius:8px}
+   .trail-nav .logo>div{display:flex;align-items:baseline;gap:.23em;font:600 clamp(19px,1.65vw,23px)/1.15 "DM Sans",sans-serif;white-space:nowrap}
    .trail-nav .logo .logo-name,.trail-nav .logo .logo-sub{font:inherit;letter-spacing:-.035em;color:inherit;margin:0}
    .trail-nav .logo .logo-sub{color:#173b32;text-transform:capitalize}
+   .trail-nav nav{gap:clamp(13px,1.5vw,24px)}
    .trail-nav nav a{color:#173b32;font-size:14px;padding:12px 0}
    .trail-nav nav a:hover,.trail-nav nav a[aria-current="page"]{color:#173b32;box-shadow:inset 0 -2px #b69a63;font-weight:500}
    .trail-nav .nav-button,.trail-nav nav .mobile-plan-link{background:#173b32;color:#f8f6f0;border-radius:8px}
-   .trail-nav .nav-button{padding:13px 19px}
+   .trail-nav .nav-button{padding:11px 17px}
    .trail-nav .nav-button:hover,.trail-nav nav .mobile-plan-link:hover,.trail-nav nav .mobile-plan-link[aria-current="page"]{background:#173b32;color:#f8f6f0}
    .trail-nav :focus-visible,.trail-nav .site-menu-toggle:focus-visible{outline:2px solid #946f36;outline-offset:3px}
-   @media(max-width:960px){
+   @media(max-width:1100px){
      header.navbar.trail-nav{
-       --bar-height:clamp(50px,14.55vw,64px);
+       --bar-height:clamp(54px,14vw,62px);
        height:var(--bar-height);min-height:var(--bar-height)
      }
      .trail-nav .logo{gap:clamp(7px,2vw,9px)}
      .trail-nav .logo .navbar-logo{width:clamp(39px,11.4vw,50px);height:clamp(34px,9.8vw,43px)}
-     .trail-nav .logo>div{font-size:clamp(16px,4.8vw,20px)}
+     .trail-nav .logo>div{font-size:clamp(16px,4.5vw,20px)}
      .trail-nav .site-menu-toggle{
        position:relative;color:#173b32;border:0;
        --menu-icon-box:clamp(34px,10vw,44px);
@@ -36,7 +37,7 @@ export function Navbar() {
      }
      .trail-nav .site-menu-toggle::before{
        content:"";position:absolute;inset:calc((44px - var(--menu-icon-box)) / 2);
-       border:1px solid #946f3655;border-radius:9px;pointer-events:none
+       border:1px solid #946f3633;border-radius:9px;pointer-events:none
      }
      .trail-nav .site-menu-toggle svg{width:clamp(18px,5vw,22px);height:auto}
      .trail-nav nav{background:#f8f6f0;border-top:1px solid #b69a6355;max-height:calc(100dvh - var(--bar-height));padding:10px 4% 18px}
