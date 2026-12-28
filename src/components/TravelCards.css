@@ -119,15 +119,15 @@
   gap: 5px;
   min-height: 44px;
   min-width: 44px;
-  border-radius: 30px;
+  border-radius: 999px;
   color: #173b32;
-  font: 600 14px/1.25 "DM Sans", sans-serif;
+  font: 600 13.5px/1.25 "DM Sans", sans-serif;
   text-decoration: none;
   padding: 0 12px;
   transition: background-color 180ms ease, box-shadow 180ms ease, transform 150ms ease;
 }
 .travel-actions a:first-child { margin-left: -10px; }
-.travel-actions .travel-primary { color: #fff; background: var(--forest); padding: 0 18px; }
+.travel-actions .travel-primary { color: #fff; background: var(--forest); padding: 0 15px; }
 .travel-place:focus-visible, .travel-actions a:focus-visible, .carousel-controls button:focus-visible {
   outline: 3px solid #28624f;
   outline-offset: 3px;
@@ -197,7 +197,7 @@
   .travel-chip { font-size: 12px; padding: 6px 10px; top: 12px; left: 12px; }
   .travel-chip svg { width: 15px; height: 15px; }
 }
-@media (max-width: 390px) {
+@media (max-width: 760px) {
   .travel-actions a { font-size: 13px; }
   .travel-actions .travel-primary { padding: 0 12px; }
 }

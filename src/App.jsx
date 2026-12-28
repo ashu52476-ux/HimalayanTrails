@@ -165,7 +165,7 @@ function WhyChooseUs() {
 }
 function App(){return <div className="site editorial-home"><Navbar/><main>
 <section className="ed-hero" id="home" aria-labelledby="home-title">
-  <div className="ed-film"><HeroVideo className="hero-video" src="/videos/hero.mp4" respectReducedMotion/></div>
+  <div className="ed-film"><HeroVideo className="hero-video" src="/videos/shimla-hero.mp4"/></div>
   <div className="ed-hero-copy">
     <span className="section-label">THE HIMALAYAS · INDIA</span>
     <h1 id="home-title">Go where the mountains <em>take you.</em></h1>

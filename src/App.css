@@ -1376,16 +1376,6 @@ body {
 }
 .ed-film .hero-video {
   object-position: center;
-  /* Ease the golden cast without replacing or re-encoding the video. */
-  filter: saturate(.88) hue-rotate(4deg);
-}
-.ed-film::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: rgba(72, 122, 164, .09);
-  pointer-events: none;
 }
 .ed-film::after {
   content: "";
@@ -1472,3 +1462,66 @@ body {
   .editorial-home section[id] { scroll-margin-top: 64px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Shared public-site button sizing. Keep mobile tap targets at least 44px. */
+:is(.site, .destinations-page, .shimla-page) :is(.primary-button, .secondary-button, .nav-button,
+  .destination-cta > a, .shimla-cta > a, .shimla-cta p > a, .contact-buttons > a, .quote-secondary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 10px 18px;
+  font: 600 14px/1.4 "DM Sans", sans-serif;
+  text-align: center;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.editorial-home .ed-hero .ed-actions .primary-button {
+  padding: 10px 18px;
+  border-radius: 999px;
+}
+:is(.site, .destinations-page, .shimla-page) .trail-nav .nav-button {
+  padding: 10px 16px;
+  border-radius: 999px;
+}
+:is(.site, .destinations-page, .shimla-page) .trail-footer .tf-plan {
+  border-radius: 999px;
+  min-height: 44px;
+  gap: 12px;
+  padding: 10px 17px;
+  font-size: 14px;
+}
+:is(.site, .destinations-page, .shimla-page) .trail-nav .site-menu-toggle::before {
+  border-radius: 14px;
+}
+:is(.site, .destinations-page, .shimla-page) .trail-nav nav .mobile-plan-link {
+  border-radius: 999px;
+  min-height: 44px;
+}
+:is(.site, .destinations-page, .shimla-page) .shimla-cta p > a {
+  color: #fff;
+  border: 1px solid #ffffffa0;
+  background: transparent;
+}
+:is(.site, .destinations-page, .shimla-page) .quote-secondary {
+  border: 1px solid #b8cbbf;
+  color: #173b32;
+  background: transparent;
+}
+@media (max-width: 1100px) {
+  :is(.site, .destinations-page, .shimla-page) .trail-nav .nav-button { display: none; }
+}
+@media (max-width: 760px) {
+  :is(.site, .destinations-page, .shimla-page) :is(.primary-button, .secondary-button, .nav-button,
+    .destination-cta > a, .shimla-cta > a, .shimla-cta p > a, .contact-buttons > a, .quote-secondary) {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+  .editorial-home .ed-hero .ed-actions .primary-button { padding: 10px 15px; }
+  :is(.site, .destinations-page, .shimla-page) .trail-footer .tf-plan {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+}
