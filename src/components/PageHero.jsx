@@ -25,9 +25,9 @@ function HeroPhoto({ image }) {
 export default function PageHero({ photo, label, title, children, action }) {
   const media = pagePhotos[photo] ?? pangi;
   return (
-    <section className="page-hero">
+    <section className="page-hero" data-photo={photo}>
       <HeroPhoto key={photo} image={media}/>
-      {media.video && <HeroVideo key={media.video} className="page-hero-video" src={media.video}/>}
+      {media.video && <HeroVideo key={media.video} className="page-hero-video" src={media.video} respectReducedMotion={media.respectReducedMotion}/>}
       <div className="page-hero-copy">
         <span>{label}</span>
         <h1>{title}</h1>

@@ -53,9 +53,11 @@ export const pagePhotos = {
     horizon: 51,
   },
   "manali": {
-    desktop: "https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=1500&h=834&fit=crop&fm=webp&q=64",
-    mobile: "https://images.unsplash.com/photo-1605649487212-47bdab064df7?rect=1728,0,3341,3840&w=760&fm=webp&q=68",
-    horizon: 39,
+    video: "/videos/manali-hero.mp4",
+    desktop: "/heroes/manali-video-poster.webp",
+    mobile: "/heroes/manali-video-poster.webp",
+    horizon: 50,
+    respectReducedMotion: true,
   },
   "tour-shimla": {
     desktop: "https://images.unsplash.com/photo-1641735735000-c9719ac2740b?w=1800&h=1000&fit=crop&fm=webp&q=77",

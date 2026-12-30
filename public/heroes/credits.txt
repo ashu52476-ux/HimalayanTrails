@@ -29,3 +29,5 @@ plan-your-trip — https://unsplash.com/photos/a-view-of-a-road-in-the-mountains
 contact — https://unsplash.com/photos/a-view-of-a-mountain-range-at-sunset-8T9fM4vxdYs
 about — https://unsplash.com/photos/a-man-standing-on-top-of-a-mountain-at-sunset-CS_3Y6rnr_g
 not-found — https://unsplash.com/photos/a-group-of-people-walking-through-a-forest-68fgPaI9dRA
+
+manali-hero.mp4 and manali-video-poster.webp — Vikash Singh, Solang Valley footage, https://www.pexels.com/video/mountain-covered-with-snow-of-solang-valley-in-manali-26319337/ (Pexels License: https://www.pexels.com/license/; cropped/transcoded video and still).
