@@ -19,6 +19,7 @@ const DestinationGuide = lazy(() => import("./pages/DestinationGuide"));
 const Manali = lazy(() => import("./pages/Manali"));
 const Shimla = lazy(() => import("./pages/Shimla"));
 import "./App.css";
+import "./components/PublicButtons.css";
 import PageHero from "./components/PageHero";
 import { DestinationCard, TourCard } from "./components/TravelCards";
 import { Navbar, Footer } from "./components/SiteChrome";

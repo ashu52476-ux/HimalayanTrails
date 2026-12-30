@@ -1,0 +1,145 @@
+/* Material-inspired actions for public travel pages, using existing brand colors.
+   The CRM lives outside these wrappers and is intentionally unaffected. */
+:is(.site, .shimla-page, .destinations-page) {
+  --ht-action-forest: #173b32;
+  --ht-action-ivory: #f8f6f0;
+  --ht-action-tonal: #e1eee5;
+  --ht-action-shadow: 0 1px 2px #102f2326, 0 2px 5px #102f2314;
+  --ht-action-easing: 180ms cubic-bezier(.2, 0, 0, 1);
+}
+
+:is(.site, .shimla-page, .destinations-page) :is(.primary-button, .secondary-button, .shimla-cta a, .destination-cta a, .tf-plan),
+.site .ed-hero .ed-actions > a,
+.site .ed-contact .ed-actions > a,
+.site :is(.enquiry-layout, .ht-about-list) a[href^="https://wa.me/"],
+.site .travel-actions a,
+.site .carousel-controls button,
+:is(.site, .shimla-page, .destinations-page) .trail-footer .tf-bottom button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  box-sizing: border-box;
+  font: 600 14px/1.3 "DM Sans", sans-serif;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color var(--ht-action-easing), color var(--ht-action-easing), box-shadow var(--ht-action-easing), transform 120ms ease;
+}
+
+/* Primary action: filled, with subtle elevation. */
+:is(.site, .shimla-page, .destinations-page) .primary-button,
+.site .travel-actions .travel-primary,
+.site .ed-contact .ed-actions > .primary-button {
+  background: var(--ht-action-forest);
+  color: #fff;
+  box-shadow: var(--ht-action-shadow);
+}
+:is(.site, .shimla-page, .destinations-page) :is(.shimla-cta > a, .destination-cta > a, .trail-footer .tf-plan),
+.site .ed-hero .ed-actions > .primary-button {
+  background: var(--ht-action-ivory);
+  color: var(--ht-action-forest);
+  box-shadow: var(--ht-action-shadow);
+}
+
+/* Secondary action: outlined on light or dark surfaces, not another competing fill. */
+:is(.site, .shimla-page, .destinations-page) .shimla-cta p > a,
+.site .ed-hero .ed-actions > a:not(.primary-button),
+:is(.site, .shimla-page, .destinations-page) .secondary-button {
+  background: transparent;
+  color: var(--ht-action-ivory);
+  border-color: #f8f6f0b8;
+  box-shadow: none;
+}
+.site .ed-contact .ed-actions > a:not(.primary-button),
+.site :is(.enquiry-layout, .ht-about-list) a[href^="https://wa.me/"] {
+  color: var(--ht-action-forest);
+  background: transparent;
+  border-color: #81998a;
+  box-shadow: none;
+}
+.site .enquiry-layout a[href^="https://wa.me/"] { margin-top: 8px; }
+.site .travel-actions a:not(.travel-primary) {
+  background: var(--ht-action-tonal);
+  color: var(--ht-action-forest);
+  margin-left: 0;
+}
+.site .travel-actions a { padding-inline: clamp(11px, 2.1vw, 17px); }
+.site .carousel-controls button { padding-inline: 14px; border-color: #b2c3b8; background: #fffdf8; color: var(--ht-action-forest); }
+
+/* Keep the navigation's existing desktop/mobile visibility rules. */
+:is(.site, .shimla-page, .destinations-page) .navbar.trail-nav :is(.nav-button, nav .mobile-plan-link) {
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 11px 18px;
+  font: 600 14px/1.3 "DM Sans", sans-serif;
+  background: var(--ht-action-forest);
+  color: var(--ht-action-ivory);
+  box-shadow: var(--ht-action-shadow);
+  text-decoration: none;
+  transition: background-color var(--ht-action-easing), box-shadow var(--ht-action-easing);
+}
+@media (min-width: 1101px) {
+  :is(.site, .shimla-page, .destinations-page) .navbar.trail-nav .nav-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+}
+@media (max-width: 1100px) {
+  :is(.site, .shimla-page, .destinations-page) .navbar.trail-nav nav .mobile-plan-link { display: flex; align-items: center; justify-content: center; }
+}
+:is(.site, .shimla-page, .destinations-page) .navbar.trail-nav .site-menu-toggle { border-radius: 50%; }
+:is(.site, .shimla-page, .destinations-page) .navbar.trail-nav .site-menu-toggle::before { border-radius: 50%; }
+
+/* Two destination CTAs sit beside each other on desktop and wrap on phones. */
+.shimla-page .shimla-cta .destination-actions, .destinations-page .destination-cta .destination-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.shimla-page .shimla-cta .destination-actions > a:first-child {
+  background: var(--ht-action-ivory); color: var(--ht-action-forest); box-shadow: var(--ht-action-shadow);
+}
+.shimla-page .shimla-cta .destination-actions > a:last-child:not(:first-child) {
+  border-color: #f8f6f0b8; color: var(--ht-action-ivory); background: transparent; box-shadow: none;
+}
+:is(.site, .shimla-page, .destinations-page) .trail-footer .tf-bottom button { color: #f8f6f0; border-color: #f8f6f04d; background: transparent; padding-inline: 14px; }
+
+/* Material state-layer feedback; keyboard focus remains conspicuous. */
+@media (hover: hover) and (pointer: fine) {
+  :is(.site, .shimla-page, .destinations-page) :is(.primary-button, .navbar.trail-nav .nav-button):hover,
+  .site .travel-actions .travel-primary:hover,
+  .site .ed-contact .ed-actions > .primary-button:hover { background: #285443; color: #fff; box-shadow: 0 2px 6px #102f2333; }
+  :is(.site, .shimla-page, .destinations-page) :is(.shimla-cta > a, .destination-cta > a, .trail-footer .tf-plan):hover,
+  .shimla-page .shimla-cta .destination-actions > a:first-child:hover,
+  .site .ed-hero .ed-actions > .primary-button:hover { background: #e9dfc9; color: var(--ht-action-forest); transform: none; }
+  .shimla-page .shimla-cta .destination-actions > a:last-child:not(:first-child):hover,
+  .shimla-page .shimla-cta p > a:hover,
+  .site .ed-hero .ed-actions > a:not(.primary-button):hover,
+  :is(.site, .shimla-page, .destinations-page) .trail-footer .tf-bottom button:hover { background: #f8f6f020; color: var(--ht-action-ivory); text-decoration: none; }
+  .site .ed-contact .ed-actions > a:not(.primary-button):hover,
+  .site :is(.enquiry-layout, .ht-about-list) a[href^="https://wa.me/"]:hover,
+  .site .travel-actions a:not(.travel-primary):hover,
+  .site .carousel-controls button:hover { background: var(--ht-action-tonal); }
+}
+:is(.site, .shimla-page, .destinations-page) :is(.primary-button, .secondary-button, .nav-button, .mobile-plan-link, .tf-plan, .shimla-cta a, .destination-cta a):focus-visible,
+.site :is(.ed-actions a, .travel-actions a, .carousel-controls button, .enquiry-layout a[href^="https://wa.me/"], .ht-about-list a[href^="https://wa.me/"]):focus-visible { outline: 3px solid #aa8243; outline-offset: 3px; }
+:is(.site, .shimla-page, .destinations-page) :is(.primary-button, .nav-button, .shimla-cta a, .destination-cta a):active,
+.site :is(.ed-actions a, .travel-actions a, .carousel-controls button):active { transform: scale(.98); }
+.site .enquiry-form button:disabled { opacity: .56; cursor: wait; box-shadow: none; transform: none; }
+@media (max-width: 480px) {
+  .shimla-page .shimla-cta .destination-actions { flex-direction: column; }
+  .shimla-page .shimla-cta .destination-actions > a { min-width: min(100%, 215px); }
+  .site .ed-hero .ed-actions > a { padding-inline: 15px; font-size: 13px; }
+  .site .travel-actions a { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.site, .shimla-page, .destinations-page) :is(.primary-button, .secondary-button, .nav-button, .mobile-plan-link, .tf-plan, .shimla-cta a, .destination-cta a),
+  .site :is(.ed-actions a, .travel-actions a, .carousel-controls button) { transition: none; transform: none; }
+}
