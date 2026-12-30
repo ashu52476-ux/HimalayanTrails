@@ -20,6 +20,7 @@ const Manali = lazy(() => import("./pages/Manali"));
 const Shimla = lazy(() => import("./pages/Shimla"));
 import "./App.css";
 import "./components/PublicButtons.css";
+import { inDestinationOrder } from "./components/destinationOrder";
 import PageHero from "./components/PageHero";
 import { DestinationCard, TourCard } from "./components/TravelCards";
 import { Navbar, Footer } from "./components/SiteChrome";
@@ -176,7 +177,7 @@ function App(){return <div className="site editorial-home"><Navbar/><main>
 </section>
 <section className="ed-band travel-surface" id="packages"><div className="ed-heading"><div><span className="section-label">01 / JOURNEYS</span><h2>Popular tour packages.</h2></div><Link to="/packages">All packages →</Link></div><PackageCarousel/></section>
 <section className="ed-band travel-surface" id="destinations"><div className="ed-heading"><div><span className="section-label">02 / EXPLORE</span><h2>Places to fall in love with.</h2></div><Link to="/destinations">All destinations →</Link></div><div className="travel-grid">
-  {featured.map(([slug, name, subtitle]) =>
+  {inDestinationOrder(featured, ([slug]) => slug).map(([slug, name, subtitle]) =>
     <DestinationCard key={slug} slug={slug} name={name} subtitle={subtitle}/>
   )}
 </div></section>

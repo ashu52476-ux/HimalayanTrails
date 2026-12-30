@@ -1,5 +1,6 @@
 import PageHero from "../components/PageHero";
 import { DestinationCard } from "../components/TravelCards";
+import { inDestinationOrder } from "../components/destinationOrder";
 import { Link } from "react-router-dom";
 import { Navbar, Footer } from "../components/SiteChrome";
 function Destinations() {
@@ -80,7 +81,7 @@ function Destinations() {
         </div>
 
         <div className="travel-grid">
-          {destinations.map(destination => {
+          {inDestinationOrder(destinations, destination => destination.slug || destination.name.toLowerCase()).map(destination => {
             const slug = destination.slug || destination.name.toLowerCase();
             return <DestinationCard key={slug} {...destination} slug={slug}/>;
           })}

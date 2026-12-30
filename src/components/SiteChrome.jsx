@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { inDestinationOrder } from "./destinationOrder";
 
 const links = [["/","Home"],["/destinations","Destinations"],["/packages","Packages"],["/about","About Us"],["/contact","Contact"],["/plan-your-trip","Plan Your Trip"]];
 export function Navbar() {
@@ -89,7 +90,7 @@ export function Footer() {
           <Link to="/plan-your-trip" className="tf-plan">Plan your trip <span aria-hidden="true">→</span></Link>
         </div>
         <div><h3>Explore</h3>{links.slice(0,-1).map(([to,label])=><Link key={to} to={to}>{label}</Link>)}</div>
-        <div><h3>Destinations</h3>{footerPlaces.map(([slug,name])=><Link key={slug} to={"/destinations/"+slug}>{name}</Link>)}</div>
+        <div><h3>Destinations</h3>{inDestinationOrder(footerPlaces, ([slug]) => slug).map(([slug,name])=><Link key={slug} to={"/destinations/"+slug}>{name}</Link>)}</div>
         <div className="tf-contact"><h3>Get in touch</h3>
           {[
             ["tel:+918091138255","+91 80911 38255","M5 3h4l2 5-3 2a17 17 0 0 0 6 6l2-3 5 2v4q0 2-2 2C10 20 4 14 3 5q0-2 2-2Z"],
