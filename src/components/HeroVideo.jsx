@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-export default function HeroVideo({ className, src, respectReducedMotion = false }) {
+export default function HeroVideo({ className, src, respectReducedMotion = false, onUnavailable }) {
   const ref = useRef(null);
   const [started, setStarted] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(() =>
@@ -27,11 +27,16 @@ export default function HeroVideo({ className, src, respectReducedMotion = false
     const sync = () => {
       if (!active) return;
       if (visible && !document.hidden && !reduceMotion) {
-        if (video.paused) video.play().catch(() => {
-          // A browser or device power policy may refuse autoplay.
+        if (video.paused) video.play().catch(error => {
+          // A denied or unsupported playback is different from slow loading.
+          if (active && (error.name === "NotAllowedError" || error.name === "NotSupportedError")) {
+            setStarted(false);
+            onUnavailable?.(true);
+          }
         });
       } else {
         video.pause();
+        if (reduceMotion) onUnavailable?.(true);
       }
     };
     const observer = typeof IntersectionObserver === "function"
@@ -51,14 +56,16 @@ export default function HeroVideo({ className, src, respectReducedMotion = false
       document.removeEventListener("visibilitychange", sync);
       video.pause();
     };
-  }, [src, reduceMotion]);
+  }, [src, reduceMotion, onUnavailable]);
+
+  const mediaError = () => { setStarted(false); onUnavailable?.(true); };
 
   return (
     <video preload="auto" ref={ref} className={className} autoPlay={!reduceMotion} muted loop playsInline
-      aria-hidden="true" data-started={started}
-      onPlaying={() => setStarted(true)} onError={() => setStarted(false)}
+      aria-hidden="true" data-started={started && !reduceMotion}
+      onPlaying={() => { setStarted(true); onUnavailable?.(false); }} onError={mediaError}
       onEmptied={() => setStarted(false)}>
-      <source src={src} type="video/mp4" />
+      <source src={src} type="video/mp4" onError={mediaError} />
     </video>
   );
 }

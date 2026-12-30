@@ -23,7 +23,7 @@
   object-position: center var(--horizon);
 }
 
-/* The responsive photo stays visible until playback actually starts. */
+/* The solid hero background remains visible during loading. A still is mounted only if playback is unavailable. */
 .page-hero-video {
   width: 100%;
   height: 100%;
@@ -96,4 +96,4 @@
 }
 
 /* Align the still with the first frame at every viewport. */
-.page-hero[data-photo="manali"] picture img { object-position: center; }
+.page-hero:is([data-photo="shimla"], [data-photo="manali"]) picture img { object-position: center; }

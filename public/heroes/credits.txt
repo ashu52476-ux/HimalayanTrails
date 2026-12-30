@@ -31,3 +31,5 @@ about — https://unsplash.com/photos/a-man-standing-on-top-of-a-mountain-at-sun
 not-found — https://unsplash.com/photos/a-group-of-people-walking-through-a-forest-68fgPaI9dRA
 
 manali-hero.mp4 and manali-video-poster.webp — Vikash Singh, Solang Valley footage, https://www.pexels.com/video/mountain-covered-with-snow-of-solang-valley-in-manali-26319337/ (Pexels License: https://www.pexels.com/license/; cropped/transcoded video and still).
+
+shimla-video-poster.webp — frame extracted from the existing public/videos/shimla-hero.mp4.
