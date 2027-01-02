@@ -79,9 +79,16 @@ export function SocialLinks() {
 }
 
 export function Footer() {
-  return <footer className="trail-footer">
+  return <footer id="footer" className="trail-footer">
     <style>{`
-      footer.trail-footer.trail-footer{background:#102e26;color:#f7f4e9;text-align:left;padding:clamp(40px,5vw,76px) 7% 0;font:400 15px/1.5 "DM Sans",sans-serif}
+      footer.trail-footer.trail-footer{
+        --tf-slate:#192636;
+        --tf-gold:#e8cc99;
+        --ht-action-forest:var(--tf-slate);
+        background:linear-gradient(180deg,#243448,var(--tf-slate) 68%) var(--tf-slate);
+        color:#f6f5f1;text-align:left;padding:clamp(40px,5vw,76px) 7% 0;
+        font:400 15px/1.5 "DM Sans",sans-serif
+      }
       .trail-footer .tf-wrap{max-width:1440px;margin:auto}
       .trail-footer .tf-grid{display:grid;grid-template-columns:1.65fr 1fr 1fr 1.45fr;gap:clamp(20px,3vw,56px)}
       .trail-footer a,.trail-footer button{color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px;width:fit-content;min-height:35px}
@@ -90,14 +97,14 @@ export function Footer() {
       .trail-footer .tf-brand{font:500 clamp(24px,2vw,32px)/1.2 "Playfair Display",serif;letter-spacing:-.5px}
       .tf-brand img{width:60px;height:54px;object-fit:contain;border-radius:8px;background:#faf8f2;padding:3px}
       .tf-brand span{max-width:175px;text-wrap:balance}
-      .trail-footer .tf-motto{font:italic 19px/1.5 "Playfair Display",serif;color:#e4d2ad;margin:17px 0 24px}
-      .trail-footer .tf-plan{background:#f6f2e7;color:#14372b;font-weight:600;min-height:46px;padding:0 19px;border-radius:8px;gap:22px}
-      .trail-footer .tf-plan:hover{background:#ead6ad;color:#102e26;text-decoration:none}
-      .trail-footer h3{font:600 12px/1.4 "DM Sans",sans-serif;text-transform:uppercase;letter-spacing:2px;color:#e2c99a;margin:5px 0 16px}
+      .trail-footer .tf-motto{font:italic 19px/1.5 "Playfair Display",serif;color:#e8d7b9;margin:17px 0 24px}
+      .trail-footer .tf-plan{background:#f6f2e7;color:var(--tf-slate);font-weight:600;min-height:46px;padding:0 19px;border-radius:8px;gap:22px}
+      .trail-footer .tf-plan:hover{background:#ead6ad;color:var(--tf-slate);text-decoration:none}
+      .trail-footer h3{font:600 12px/1.4 "DM Sans",sans-serif;text-transform:uppercase;letter-spacing:2px;color:var(--tf-gold);margin:5px 0 16px}
       .trail-footer .tf-contact a{min-height:43px;max-width:100%;overflow-wrap:anywhere}
-      .tf-contact svg{color:#e2c99a;flex:none}
+      .tf-contact svg{color:var(--tf-gold);flex:none}
       .trail-footer .tf-ridge{display:block;width:100%;height:auto;aspect-ratio:1200/110;margin:12px 0 0}
-      .trail-footer .tf-bottom{border-top:1px solid #ffffff38;display:flex;align-items:center;gap:24px;padding:16px 0;color:#c6d5cd;font-size:13px}
+      .trail-footer .tf-bottom{border-top:1px solid #c4cfdd40;display:flex;align-items:center;gap:24px;padding:16px 0;color:#c4cfdd;font-size:13px}
       .tf-bottom small{font-size:inherit;margin-right:auto}
       .trail-footer button{background:none;border:none;font:inherit;cursor:pointer;padding:0}
       @media(max-width:1080px){.trail-footer .tf-grid{grid-template-columns:1.35fr 1fr 1fr}.tf-contact{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}.trail-footer .tf-contact h3{margin:0}}
@@ -122,11 +129,11 @@ export function Footer() {
         </div>
       </div>
       <svg className="tf-ridge" viewBox="0 0 1200 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <circle cx="799" cy="54" r="25" fill="#daba80"/>
-        <path fill="#23483c" d="M0 100 110 75 158 58 185 68 263 43 313 65 359 49 400 59 472 24 495 36 517 29 581 69 655 44 684 51 720 43 780 71 860 47 906 59 995 29 1100 78 1200 91V110H0Z"/>
-        <path fill="#193c32" stroke="#829985" strokeWidth="1.2" d="M0 84 65 75 100 81 181 63 258 78 324 53 352 61 420 36 451 45 500 33 522 38 570 8 600 32 620 29 666 59 685 52 740 78 820 81 900 56 931 61 985 45 1016 55 1046 49 1124 81 1200 73V112H0Z"/>
-        <path fill="#91a797" d="m522 38 48-30 30 24-28-13-1 9-8-5-21 14 10-12ZM380 51l40-15 31 9-28-3-13 7 4-7Z"/>
-        <path fill="#102e26" d="M0 90 150 80 277 99 407 73 491 92 562 62 725 98 847 82 905 88 1050 68 1200 99V110H0Z"/>
+        <circle cx="799" cy="54" r="25" fill="#e7c184"/>
+        <path fill="#405571" d="M0 100 110 75 158 58 185 68 263 43 313 65 359 49 400 59 472 24 495 36 517 29 581 69 655 44 684 51 720 43 780 71 860 47 906 59 995 29 1100 78 1200 91V110H0Z"/>
+        <path fill="#2b3e55" stroke="#8fa4bd" strokeWidth="1.2" d="M0 84 65 75 100 81 181 63 258 78 324 53 352 61 420 36 451 45 500 33 522 38 570 8 600 32 620 29 666 59 685 52 740 78 820 81 900 56 931 61 985 45 1016 55 1046 49 1124 81 1200 73V112H0Z"/>
+        <path fill="#c2d1df" d="m522 38 48-30 30 24-28-13-1 9-8-5-21 14 10-12ZM380 51l40-15 31 9-28-3-13 7 4-7Z"/>
+        <path fill="var(--tf-slate)" d="M0 90 150 80 277 99 407 73 491 92 562 62 725 98 847 82 905 88 1050 68 1200 99V110H0Z"/>
       </svg>
       <div className="tf-bottom"><small>© {new Date().getFullYear()} Himalayan Trail Co. All rights reserved.</small>
         <Link to="/admin/login">Admin login</Link>
