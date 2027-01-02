@@ -182,11 +182,12 @@ function App(){return <div className="site editorial-home"><Navbar/><main>
   )}
 </div></section>
 <section className="ed-band ed-story" id="about"><div className="about-image" style={{position:"relative",overflow:"hidden",background:"#e8ebe6"}}>
-  <img loading="lazy" decoding="async" alt="Hillside buildings overlooking the Spiti Valley beneath snow-covered peaks"
-    src="https://images.unsplash.com/photo-1746093846930-ab89242b9fb9?auto=format&fit=crop&w=1200&q=82"
-    srcSet="https://images.unsplash.com/photo-1746093846930-ab89242b9fb9?auto=format&fit=crop&w=800&q=82 800w, https://images.unsplash.com/photo-1746093846930-ab89242b9fb9?auto=format&fit=crop&w=1200&q=82 1200w"
+  {/* Manali, photographed by Avnish Rathore – https://unsplash.com/photos/a-forest-with-snow-covered-mountains-DcUs7cdWTUo */}
+  <img loading="lazy" decoding="async" alt="Pine forests beneath snow-capped peaks in Manali, Himachal Pradesh"
+    src="https://images.unsplash.com/photo-1651172394958-46df4d4155fa?auto=format&fit=crop&w=1200&h=720&q=82"
+    srcSet="https://images.unsplash.com/photo-1651172394958-46df4d4155fa?auto=format&fit=crop&w=800&h=480&q=82 800w, https://images.unsplash.com/photo-1651172394958-46df4d4155fa?auto=format&fit=crop&w=1200&h=720&q=82 1200w"
     sizes="(max-width: 760px) 86vw, 40vw"
-    style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover",objectPosition:"50% 53%"}}
+    style={{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"cover",objectPosition:"50% 34%"}}
     onError={event=>{event.currentTarget.hidden=true;event.currentTarget.parentElement.style.removeProperty("background")}}/>
 </div><div><span className="section-label">03 / OUR STORY</span><h2>Born in the Himalayas.</h2><p>We believe travel is more than visiting places. It's about meaningful memories, local experiences and journeys that stay with you.</p><Link className="primary-button" to="/about">Get to know us →</Link></div></section>
 <WhyChooseUs/>
