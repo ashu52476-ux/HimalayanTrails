@@ -3,7 +3,6 @@ Photos from Unsplash (https://unsplash.com/license).
 Each filename has a desktop and a -mobile WebP crop.
 
 pangi-sunset — Anurag Bhgsain, https://unsplash.com/photos/eJdiDYIzq9M
-chandigarh — https://unsplash.com/photos/person-riding-on-boat-on-sea-during-daytime-wxkBG_3VE68
 dharamshala — https://unsplash.com/photos/snow-capped-mountains-under-a-bright-blue-sky-j_oCZiWvAOY
 dalhousie — https://unsplash.com/photos/green-grassy-field-with-scattered-buildings-and-pine-forest-K1MAnRwQrVg
 spiti — https://images.unsplash.com/photo-1653844573020-71f77a0ccb8c

@@ -32,14 +32,13 @@ function Pin() {
 }
 
 function CardPhoto({ photo, children }) {
-  const openHand = photo === "chandigarh";
   const id = photos[photo];
   const url = "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&q=80&w=";
   return (
     <div className="travel-media">
-      <img alt={openHand ? "Open Hand Monument against a blue sky" : ""} loading="lazy" decoding="async"
-        style={openHand ? { objectPosition: "50% 12%" } : photo === "bir-billing" ? { objectPosition: "50% 95%" } : undefined}
-        src={openHand ? "/chandigarh-open-hand.jpg" : id ? url + "900&h=600" : photo}
+      <img alt="" loading="lazy" decoding="async"
+        style={photo === "bir-billing" ? { objectPosition: "50% 95%" } : undefined}
+        src={id ? url + "900&h=600" : photo}
         srcSet={id ? url + "600&h=400 600w, " + url + "900&h=600 900w" : undefined}
         sizes={id ? "(max-width: 760px) 86vw, (max-width: 1050px) 43vw, 29vw" : undefined}
         onError={({ currentTarget }) => {
@@ -82,7 +81,7 @@ export function TourCard({ slug, name, duration, route, showPrice = false }) {
 
 export function DestinationCard({ slug, name, subtitle, description }) {
   const photo = photos["place-" + slug] ? "place-" + slug : slug;
-  const card = (
+  return (
     <Link className="travel-card travel-place" to={"/destinations/" + slug}>
       <CardPhoto photo={photo}/>
       <div className="travel-body">
@@ -98,22 +97,6 @@ export function DestinationCard({ slug, name, subtitle, description }) {
         {description && <p className="travel-description">{description}</p>}
       </div>
     </Link>
-  );
-
-  if (slug !== "chandigarh") return card;
-  return (
-    <figure id="chandigarh" className="travel-credited">
-      {card}
-      <figcaption>
-        <span>
-          <a href="https://commons.wikimedia.org/wiki/File:Open_Hand_Monument,_Chandigarh.jpeg"
-            target="_blank" rel="noopener noreferrer" title="Open Hand Monument, Chandigarh · Photo cropped to fit the card">© Anamdas</a>
-          {" · "}
-          <a href="https://creativecommons.org/licenses/by-sa/3.0/"
-            target="_blank" rel="noopener noreferrer" aria-label="Photo licence CC BY-SA 3.0">CC BY-SA 3.0</a>
-        </span>
-      </figcaption>
-    </figure>
   );
 }
 

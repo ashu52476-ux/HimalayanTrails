@@ -1,11 +1,6 @@
 // Curated crops. See public/heroes/credits.txt for the original photos.
 // Horizon is the vertical object position used for wide screens.
 export const pagePhotos = {
-  "chandigarh": {
-    desktop: "https://images.unsplash.com/photo-1614687345141-7c9e45e3b223?w=1800&h=1000&fit=crop&fm=webp&q=77",
-    mobile: "https://images.unsplash.com/photo-1614687345141-7c9e45e3b223?rect=0,1520,3898,4480&w=760&fm=webp&q=68",
-    horizon: 60,
-  },
   "dharamshala": {
     desktop: "https://images.unsplash.com/photo-1772799706058-5b9607571b6e?w=1500&h=834&fit=crop&fm=webp&q=64",
     mobile: "https://images.unsplash.com/photo-1772799706058-5b9607571b6e?rect=2242,0,4493,5164&w=760&fm=webp&q=68",

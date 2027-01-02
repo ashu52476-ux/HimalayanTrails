@@ -5,7 +5,6 @@ import { Link } from "react-router-dom";
 import { Navbar, Footer } from "../components/SiteChrome";
 function Destinations() {
   const destinations = [
-{ name:"Chandigarh", subtitle:"The City Beautiful", description:"Discover gardens, lakeside walks, modern architecture and the gateway to Himachal Pradesh.", slug:"chandigarh" },
 { name:"Jibhi & Tirthan Valley", subtitle:"Forest retreats", description:"Discover peaceful villages and nature trails.", slug:"jibhi-tirthan" },
 { name:"Bir Billing", subtitle:"Adventure & culture", description:"Explore mountain villages and seasonal paragliding.", slug:"bir-billing" },
     {
@@ -62,17 +61,17 @@ function Destinations() {
   return (
     <div className="destinations-page">
   <Navbar />
-      <PageHero photo="destinations" label="EXPLORE HIMACHAL & CHANDIGARH"
+      <PageHero photo="destinations" label="EXPLORE HIMACHAL PRADESH"
         title={<>Places Worth<br/>Remembering.</>}>
         From peaceful hill stations to remote Himalayan valleys,
-        discover unforgettable places across Himachal Pradesh and Chandigarh.
+        discover unforgettable places across Himachal Pradesh.
       </PageHero>
 
       <section className="destinations-list travel-surface">
         <div className="section-heading">
           <div>
             <span className="section-label">OUR DESTINATIONS</span>
-            <h2>Discover Himachal & Chandigarh</h2>
+            <h2>Discover Himachal Pradesh</h2>
           </div>
 
           <p>

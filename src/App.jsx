@@ -26,7 +26,7 @@ import { DestinationCard, TourCard } from "./components/TravelCards";
 import { Navbar, Footer } from "./components/SiteChrome";
 import HeroVideo from "./components/HeroVideo";
 
-const featured=[["shimla","Shimla","The Queen of Hills"],["manali","Manali","Mountains & adventure"],["spiti","Spiti Valley","The Middle Land"],["dharamshala","Dharamshala","Culture & mountain calm"],["dalhousie","Dalhousie","Forest retreats"],["chandigarh","Chandigarh","The City Beautiful"]];
+const featured=[["shimla","Shimla","The Queen of Hills"],["manali","Manali","Mountains & adventure"],["spiti","Spiti Valley","The Middle Land"],["dharamshala","Dharamshala","Culture & mountain calm"],["dalhousie","Dalhousie","Forest retreats"],["kinnaur","Kinnaur","Land of Apples & Mountains"]];
 const homeTours=[
   ["shimla-manali","Shimla & Manali","5 nights / 6 days","Kufri and Solang Valley"],
   ["spiti","Spiti Valley Adventure","8 nights / 9 days","Kinnaur and Tabo, with Kaza if acclimatised"],

@@ -54,7 +54,7 @@ export function Navbar() {
 }
 const footerPlaces = [
   ["shimla","Shimla"], ["manali","Manali"], ["spiti","Spiti Valley"],
-  ["dharamshala","Dharamshala"], ["dalhousie","Dalhousie"], ["chandigarh","Chandigarh"]
+  ["dharamshala","Dharamshala"], ["dalhousie","Dalhousie"], ["kinnaur","Kinnaur"]
 ];
 
 export function SocialLinks() {
