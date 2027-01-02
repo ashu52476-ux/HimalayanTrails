@@ -27,10 +27,39 @@
   text-decoration: none;
   transition: box-shadow 200ms ease, background-color 160ms ease;
 }
+.travel-credited {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  scroll-margin-top: clamp(80px, 20vh, 180px);
+}
+/* Photo credits sit outside the clickable destination link. */
+.travel-credited figcaption {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  pointer-events: none;
+  background: linear-gradient(0deg, #10271f99, transparent 21%);
+  font: 500 11px/1.4 "DM Sans", sans-serif;
+  color: white;
+  padding-inline: 10px;
+}
+.travel-credited figcaption a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  pointer-events: auto;
+  color: inherit;
+}
+.travel-credited figcaption a:hover,
+.travel-credited figcaption a:focus-visible { text-decoration: underline; }
+.travel-media, .travel-credited figcaption { aspect-ratio: 16 / 10; }
 .travel-media {
   position: relative;
   flex: none;
-  aspect-ratio: 16 / 10;
   overflow: hidden;
   background: #e1e8df;
 }
