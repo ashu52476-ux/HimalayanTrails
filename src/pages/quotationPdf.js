@@ -1,4 +1,5 @@
 // Customer-only A4 PDF. No external services or internal costing data.
+import {normalizeDay,dayDescription} from './quotationDays.js';
 const W = 794, H = 1123, M = 56, SCALE = 2;
 const GREEN = '#203b31', GOLD = '#b89b65';
 const encoder = new TextEncoder();
@@ -47,15 +48,15 @@ export function wrapLines(ctx, value, width) {
   return lines;
 }
 
-async function loadLogo(){
+async function loadImage(src){
   const image=new Image();
-  image.src='/himalayan-trails-logo.png.png';
+  image.src=src;
   await image.decode();
   return image;
 }
 
 export async function buildQuotationPdf({name,customer,date,adults,children,days,subtotal,taxAmount,total,note,money}){
-  const logo=await loadLogo(), images=[];
+  const logo=await loadImage('/himalayan-trails-logo.png.png'), images=[];
   let canvas, ctx, y, page=0;
   const font=(size,bold=false)=>{ctx.font=(bold?'bold ':'')+size+'px Arial, sans-serif';};
   const text=(value,x,baseline,size=16,bold=false,color=GREEN)=>{font(size,bold);ctx.fillStyle=color;ctx.fillText(String(value),x,baseline);};
@@ -63,10 +64,12 @@ export async function buildQuotationPdf({name,customer,date,adults,children,days
   function begin(){
     canvas=document.createElement('canvas');canvas.width=W*SCALE;canvas.height=H*SCALE;
     ctx=canvas.getContext('2d');ctx.scale(SCALE,SCALE);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
-    const ratio=Math.min(60/logo.width,60/logo.height);
-    ctx.drawImage(logo,M,43,logo.width*ratio,logo.height*ratio);
-    text('Himalayan Trail Co.',M+76,65,27,true);text('Your journey, our passion',M+76,89,15);
-    rule(115);y=143;page++;
+    ctx.fillStyle=GREEN;ctx.fillRect(M,34,W-2*M,90);
+    ctx.fillStyle='#fff';ctx.fillRect(M+12,45,68,68);
+    const ratio=Math.min(62/logo.width,62/logo.height);
+    ctx.drawImage(logo,M+46-logo.width*ratio/2,79-logo.height*ratio/2,logo.width*ratio,logo.height*ratio);
+    text('Himalayan Trail Co.',M+98,72,27,true,'#fff');text('Your Journey, Our Passion',M+98,96,15,false,'#e9f1eb');
+    rule(124);y=145;page++;
   }
   async function finish(){
     rule(H-70);text('Himalayan Trail Co. · +91 80911 38255 · +91 82191 42502',M,H-47,12);
@@ -77,9 +80,10 @@ export async function buildQuotationPdf({name,customer,date,adults,children,days
     canvas.width=0;canvas.height=0;
   }
   async function space(height){if(y+height>H-90){await finish();begin();}}
-  async function block(value,{size=17,bold=false,color=GREEN,gap=12}={}){
-    font(size,bold);const lines=wrapLines(ctx,value,W-2*M), step=Math.ceil(size*1.38);
-    for(const line of lines){await space(step);text(line,M,y+size,size,bold,color);y+=step;}
+  async function block(value,{size=17,bold=false,color=GREEN,gap=12,x=M,width=W-2*M}={}){
+    font(size,bold);const lines=wrapLines(ctx,value,width), step=Math.ceil(size*1.38);
+    const startPage=page;
+    for(const line of lines){await space(step);text(line,page===startPage?x:M,y+size,size,bold,color);y+=step;}
     y+=gap;
   }
   async function heading(label){await space(65);await block(label,{size:22,bold:true,gap:8});}
@@ -90,14 +94,28 @@ export async function buildQuotationPdf({name,customer,date,adults,children,days
   await block((days.length-1)+' nights / '+days.length+' days · '+adults+' adults · '+children+' children',{bold:true,gap:5});
   await block('Travel date: '+(date||'To be confirmed'),{gap:20});
   await heading('Day-wise itinerary');
-  for(const [i,day] of days.entries()){
-    await space(60);await block('DAY '+String(i+1).padStart(2,'0'),{size:14,bold:true,color:'#76613d',gap:3});
-    await block(day||'To be confirmed',{gap:12});
+  for(const [i,raw] of days.entries()){
+    const day=normalizeDay(raw);
+    const photo=day.photo?await loadImage(day.photo):null;
+    const photoW=186,photoH=139,offset=photo?photoW+18:0;
+    await space(photo?photoH+38:85);
+    const firstPage=page,top=y;
+    if(photo){
+      const ratio=Math.max(photoW/photo.width,photoH/photo.height);
+      const sw=photoW/ratio,sh=photoH/ratio;
+      ctx.drawImage(photo,(photo.width-sw)/2,(photo.height-sh)/2,sw,sh,M,top,photoW,photoH);
+    }
+    const layout={x:M+offset,width:W-2*M-offset};
+    await block('DAY '+String(i+1).padStart(2,'0'),{...layout,size:14,bold:true,color:'#76613d',gap:3});
+    if(day.title)await block(day.title,{...layout,size:21,bold:true,gap:4});
+    await block(dayDescription(day),{...(page===firstPage?layout:{}),gap:8});
+    if(photo&&page===firstPage)y=Math.max(y,top+photoH+8);
+    if(y+10<=H-90){rule(y,'#dce4df');y+=16;}
   }
   await space(190);await heading('Package quotation');
   await block('Package price before taxes: '+money(subtotal),{gap:6});
   await block('Estimated applicable taxes: '+money(taxAmount),{gap:8});
-  await block('Total package price: '+money(total),{size:23,bold:true,gap:22});
+  await space(48);ctx.fillStyle=GREEN;ctx.fillRect(M,y,W-2*M,45);text('Total package price: '+money(total),M+12,y+30,23,true,'#fff');y+=60;
   await heading('Inclusions, exclusions & terms');
   await block(note||'Inclusions and exclusions to be confirmed in writing before booking.');
   await block('Subject to availability and final confirmation. This quotation is not a booking confirmation.',{size:14});

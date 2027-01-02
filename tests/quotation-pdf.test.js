@@ -24,17 +24,37 @@ test('customer-only renderer includes branding and totals and paginates long iti
  let oldImage=globalThis.Image,oldDocument=globalThis.document;
  globalThis.Image=class{width=200;height=100;async decode(){}};
  globalThis.document={createElement:()=>({
-  getContext:()=>({scale(){},fillRect(){},drawImage(){drawn.push('LOGO');},fillText(value){drawn.push(value);},measureText(value){return {width:value.length*9};}}),
+  getContext:()=>({scale(){},fillRect(){},drawImage(img){drawn.push(img.src);},fillText(value){drawn.push(value);},measureText(value){return {width:value.length*9};}}),
   toBlob(callback){callback(new Blob([new Uint8Array([255,216,255,217])]));},
  })};
  try{
-  const result=await buildQuotationPdf({name:'Shimla Manali',customer:'Test Guest',date:'2027-02-03',adults:2,children:0,days:['Arrival', 'Long itinerary '.repeat(500), 'Departure'],subtotal:29900,taxAmount:1495,total:31395,note:'Breakfast included',money:n=>'₹'+n,items:[{description:'SECRET INTERNAL COST',rate:26000}],profit:3900,markup:15});
+  const result=await buildQuotationPdf({name:'Shimla Manali',customer:'Test Guest',date:'2027-02-03',adults:2,children:0,days:[{title:'Arrival in Shimla',description:'Sightseeing and transfers',hotel:'Hotel in Shimla',meals:'Breakfast',photo:'/images/shimla/mall-road-png.webp'}, 'Long itinerary '.repeat(500), 'Departure'],subtotal:29900,taxAmount:1495,total:31395,note:'Breakfast included',money:n=>'₹'+n,items:[{description:'SECRET INTERNAL COST',rate:26000}],profit:3900,markup:15});
   const contents=Buffer.from(await result.arrayBuffer()).toString('latin1');
   assert.ok(Number(contents.match(/\/Count (\d+)/)[1])>1);
-  assert.ok(drawn.includes('LOGO'));
+  assert.ok(drawn.includes('/himalayan-trails-logo.png.png'));
+  assert.ok(drawn.includes('/images/shimla/mall-road-png.webp'));
+  assert.ok(drawn.includes('Arrival in Shimla'));
+  assert.ok(drawn.includes('Hotel / overnight: Hotel in Shimla'));
+  assert.ok(drawn.includes('Meals: Breakfast'));
   assert.ok(drawn.includes('Total package price: ₹31395'));
   assert.ok(drawn.includes('Breakfast included'));
   assert.ok(!drawn.join(' ').includes('SECRET INTERNAL COST'));
   assert.ok(!drawn.join(' ').includes('26000'));
  }finally{globalThis.Image=oldImage;globalThis.document=oldDocument;}
+});
+
+test('old and new itinerary data round trips without changing legacy descriptions',async()=>{
+ const {restoreDays,saveDays,normalizeDay,dayDescription,validDayPhoto,customPhotoSize}=await import('../src/pages/quotationDays.js');
+ const old=restoreDays(['Arrival','Departure']);
+ assert.equal(old[0].description,'Arrival');
+ assert.equal(old[0].photo,'');
+ const updated={...old[0],title:'Explore Shimla',hotel:'Hotel',meals:'Breakfast',photo:'/images/shimla/kufri-png.webp'};
+ const saved=saveDays([updated,old[1]]);
+ assert.deepEqual(saved.days,['Arrival','Departure']);
+ assert.deepEqual(restoreDays(saved.days,saved.dayDetails)[0],updated);
+ assert.ok(dayDescription(updated).includes('Hotel / overnight: Hotel'));
+ assert.equal(validDayPhoto('https://example.com/image.jpg'),'');
+ assert.equal(validDayPhoto('data:image/svg+xml;base64,ABCD'),'');
+ assert.equal(normalizeDay({photo:'invalid'}).photo,'');
+ assert.equal(customPhotoSize([{photo:'data:image/jpeg;base64,AAAA'}]),27);
 });

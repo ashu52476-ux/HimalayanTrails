@@ -11,3 +11,14 @@
 .ht-builder .ht-quote-status{margin:0;font-size:14px;line-height:1.5;color:#52606d;overflow-wrap:anywhere}
 .ht-builder .ht-quote-status--error{color:#b3261e;font-weight:600}
 .ht-builder .ht-quote-status--success{color:#246b41;font-weight:600}
+
+.ht-builder .ht-itinerary-editor{display:grid;gap:12px;padding:16px;border:1px solid #dce3e8;border-radius:12px;background:#fbfcfd;min-width:0}
+.ht-itinerary-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ht-itinerary-heading strong{font-size:16px;color:#344d60}
+.ht-builder .ht-itinerary-heading button,.ht-builder .ht-itinerary-thumbnail button{color:#344d60;background:#fff;border:1px solid #aebbc5;font-size:12px}
+.ht-builder select{width:100%;min-width:0;padding:10px;border:1px solid #cbd5e1;background:#fff;color:#252d35;border-radius:8px;font:inherit}
+.ht-itinerary-photo{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;align-items:start}
+.ht-itinerary-photo>div:first-child{display:grid;gap:12px;min-width:0}
+.ht-itinerary-thumbnail{display:grid;gap:6px}
+.ht-itinerary-thumbnail img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+@media(max-width:550px){.ht-builder .ht-itinerary-editor{padding:12px}.ht-itinerary-photo{grid-template-columns:1fr}.ht-itinerary-thumbnail{max-width:180px}.ht-itinerary-editor .ht-builder-grid{grid-template-columns:1fr}}
