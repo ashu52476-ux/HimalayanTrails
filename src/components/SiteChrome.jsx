@@ -57,6 +57,27 @@ const footerPlaces = [
   ["dharamshala","Dharamshala"], ["dalhousie","Dalhousie"], ["chandigarh","Chandigarh"]
 ];
 
+export function SocialLinks() {
+  return (
+    <div className="ht-social-links" role="group" aria-label="Himalayan Trail Co on social media">
+      <a href="https://www.instagram.com/himalayan_trail_co/" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <rect x="3" y="3" width="18" height="18" rx="5"/>
+          <circle cx="12" cy="12" r="4.25"/>
+          <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+        Instagram
+      </a>
+      <a href="https://www.facebook.com/profile.php?id=61589753972980" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M22 12a10 10 0 1 0-11.56 9.88v-7H7.9V12h2.54V9.8c0-2.51 1.49-3.9 3.78-3.9 1.1 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.64.77-1.64 1.56V12h2.78l-.45 2.88h-2.33v7A10 10 0 0 0 22 12Z"/>
+        </svg>
+        Facebook
+      </a>
+    </div>
+  );
+}
+
 export function Footer() {
   return <footer className="trail-footer">
     <style>{`
@@ -97,6 +118,7 @@ export function Footer() {
             ["https://wa.me/918091138255","Chat on WhatsApp","M4 17a9 9 0 1 1 4 3l-6 2 2-5ZM8 10h8m-8 4h5"],
             ["mailto:himalayantrailco@gmail.com","himalayantrailco@gmail.com","M2 5h20v14H2ZM2 6l10 8L22 6"]
           ].map(([href,label,d])=><a key={href} href={href}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d={d}/></svg><span>{label}</span></a>)}
+          <SocialLinks />
         </div>
       </div>
       <svg className="tf-ridge" viewBox="0 0 1200 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">

@@ -143,3 +143,30 @@
   :is(.site, .shimla-page, .destinations-page) :is(.primary-button, .secondary-button, .nav-button, .mobile-plan-link, .tf-plan, .shimla-cta a, .destination-cta a),
   .site :is(.ed-actions a, .travel-actions a, .carousel-controls button) { transition: none; transform: none; }
 }
+
+/* Social links share the footer and Contact page colour schemes. */
+.ht-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.ht-social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.enquiry-layout .ht-social-links {
+  color: var(--ht-action-forest);
+  margin-bottom: 16px;
+}
+.enquiry-layout .ht-social-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.enquiry-layout .ht-social-links a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

@@ -1,6 +1,7 @@
 import PageHero from "../components/PageHero";
 import { useState, useRef, useEffect } from "react";
 import { Link, useSearchParams, useParams, Navigate } from "react-router-dom";
+import { SocialLinks } from "../components/SiteChrome";
 import { TourCard } from "../components/TravelCards";
 import { inDestinationOrder } from "../components/destinationOrder";
 const email = "himalayantrailco@gmail.com";
@@ -67,5 +68,5 @@ function EnquiryForm({trip=false,packageName=""}){
  <div className="enquiry-wide" role="status" aria-live="polite" style={{color:status.type==="error"?"#a12626":"#1d4937"}}>{status.message}</div>
  </form>;
 }
-export function Contact(){return <main><PageHero photo="contact" label="GET IN TOUCH" title="The mountains are calling.">Have a question about your Himachal journey? Tell us how we can help.</PageHero><section className="dedicated-content enquiry-layout"><div><h2>Contact Himalayan Trail Co.</h2><p>For trip enquiries, itineraries and travel planning, email us at:</p><p><a href={"mailto:"+email}>{email}</a></p><p><a href="tel:+918091138255">+91 80911 38255</a><br/><a href="tel:+918219142502">+91 82191 42502</a></p><p><a href="https://wa.me/918091138255">WhatsApp: 80911 38255 →</a><br/><a href="https://wa.me/918219142502">WhatsApp: 82191 42502 →</a></p><Link className="primary-button" to="/plan-your-trip">Plan Your Trip →</Link></div><EnquiryForm/></section></main>;}
+export function Contact(){return <main><PageHero photo="contact" label="GET IN TOUCH" title="The mountains are calling.">Have a question about your Himachal journey? Tell us how we can help.</PageHero><section className="dedicated-content enquiry-layout"><div><h2>Contact Himalayan Trail Co.</h2><p>For trip enquiries, itineraries and travel planning, email us at:</p><p><a href={"mailto:"+email}>{email}</a></p><p><a href="tel:+918091138255">+91 80911 38255</a><br/><a href="tel:+918219142502">+91 82191 42502</a></p><p><a href="https://wa.me/918091138255">WhatsApp: 80911 38255 →</a><br/><a href="https://wa.me/918219142502">WhatsApp: 82191 42502 →</a></p><SocialLinks /><Link className="primary-button" to="/plan-your-trip">Plan Your Trip →</Link></div><EnquiryForm/></section></main>;}
 export function PlanTrip(){return <main><PageHero photo="plan-your-trip" label="YOUR JOURNEY, YOUR WAY" title="Let's plan your trip.">Share your preferences and we'll help shape a journey around you.</PageHero><section className="dedicated-content enquiry-layout"><div><h2>Make it your own.</h2><p>Choose your destination, travel dates, group size and budget. We can discuss suitable routes, stays and experiences before confirming your itinerary.</p><Link to="/packages">Explore our packages →</Link></div><EnquiryForm trip/></section></main>;}
