@@ -1,5 +1,6 @@
 // Customer-only A4 PDF. No external services or internal costing data.
 import {normalizeDay,dayDescription} from './quotationDays.js';
+import {hotelSummary,quoteSignoff} from './quotationHotels.js';
 const W = 794, H = 1123, M = 56, SCALE = 2;
 const GREEN = '#203b31', GOLD = '#b89b65';
 const encoder = new TextEncoder();
@@ -55,7 +56,7 @@ async function loadImage(src){
   return image;
 }
 
-export async function buildQuotationPdf({name,customer,date,adults,children,days,subtotal,taxAmount,total,note,money}){
+export async function buildQuotationPdf({name,customer,date,adults,children,days,accommodations=[],subtotal,taxAmount,total,note,money}){
   const logo=await loadImage('/himalayan-trails-logo.png.png'), images=[];
   let canvas, ctx, y, page=0;
   const font=(size,bold=false)=>{ctx.font=(bold?'bold ':'')+size+'px Arial, sans-serif';};
@@ -112,6 +113,7 @@ export async function buildQuotationPdf({name,customer,date,adults,children,days
     if(photo&&page===firstPage)y=Math.max(y,top+photoH+8);
     if(y+10<=H-90){rule(y,'#dce4df');y+=16;}
   }
+  if(accommodations.length){await heading('Accommodation');for(const hotel of accommodations)await block(hotelSummary(hotel),{gap:10});}
   await space(190);await heading('Package quotation');
   await block('Package price before taxes: '+money(subtotal),{gap:6});
   await block('Estimated applicable taxes: '+money(taxAmount),{gap:8});
@@ -119,6 +121,7 @@ export async function buildQuotationPdf({name,customer,date,adults,children,days
   await heading('Inclusions, exclusions & terms');
   await block(note||'Inclusions and exclusions to be confirmed in writing before booking.');
   await block('Subject to availability and final confirmation. This quotation is not a booking confirmation.',{size:14});
+  await space(95);await block('Regards,',{size:16,gap:2});await block(quoteSignoff.name,{size:20,bold:true,gap:1});await block(quoteSignoff.company,{size:15,gap:8});
   await finish();
   return makePdf(images);
 }

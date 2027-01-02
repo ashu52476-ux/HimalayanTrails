@@ -10,3 +10,5 @@
 .ht-print-day p{orphans:3;widows:3}
 .ht-print-price .ht-print-total{background:#203b31!important;color:white!important;border:none;padding:10px;font-weight:bold}
 }
+
+@media print{.ht-print-signoff{break-inside:avoid;margin-top:18px}.ht-print-signoff strong{font-size:13pt}.ht-print-signoff p{margin-bottom:3px!important}.ht-print-accommodation p{break-inside:avoid;overflow-wrap:anywhere}}

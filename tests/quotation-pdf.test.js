@@ -28,7 +28,7 @@ test('customer-only renderer includes branding and totals and paginates long iti
   toBlob(callback){callback(new Blob([new Uint8Array([255,216,255,217])]));},
  })};
  try{
-  const result=await buildQuotationPdf({name:'Shimla Manali',customer:'Test Guest',date:'2027-02-03',adults:2,children:0,days:[{title:'Arrival in Shimla',description:'Sightseeing and transfers',hotel:'Hotel in Shimla',meals:'Breakfast',photo:'/images/shimla/mall-road-png.webp'}, 'Long itinerary '.repeat(500), 'Departure'],subtotal:29900,taxAmount:1495,total:31395,note:'Breakfast included',money:n=>'₹'+n,items:[{description:'SECRET INTERNAL COST',rate:26000}],profit:3900,markup:15});
+  const result=await buildQuotationPdf({name:'Shimla Manali',customer:'Test Guest',date:'2027-02-03',adults:2,children:0,days:[{title:'Arrival in Shimla',description:'Sightseeing and transfers',hotel:'Hotel in Shimla',meals:'Breakfast',photo:'/images/shimla/mall-road-png.webp'}, 'Long itinerary '.repeat(500), 'Departure'],accommodations:[{name:'Example Hotel',destination:'Shimla',room:'Deluxe',plan:'MAP',rooms:1,nights:2,checkIn:'2027-02-03'}],subtotal:29900,taxAmount:1495,total:31395,note:'Breakfast included',money:n=>'₹'+n,items:[{description:'SECRET INTERNAL COST',rate:26000}],profit:3900,markup:15});
   const contents=Buffer.from(await result.arrayBuffer()).toString('latin1');
   assert.ok(Number(contents.match(/\/Count (\d+)/)[1])>1);
   assert.ok(drawn.includes('/himalayan-trails-logo.png.png'));
@@ -38,6 +38,9 @@ test('customer-only renderer includes branding and totals and paginates long iti
   assert.ok(drawn.includes('Meals: Breakfast'));
   assert.ok(drawn.includes('Total package price: ₹31395'));
   assert.ok(drawn.includes('Breakfast included'));
+  assert.ok(drawn.includes('Regards,'));assert.ok(drawn.includes('Purvi Kashyap'));
+  assert.ok(drawn.join(' ').includes('Example Hotel'));
+  assert.ok(drawn.join(' ').includes('Breakfast and dinner'));
   assert.ok(!drawn.join(' ').includes('SECRET INTERNAL COST'));
   assert.ok(!drawn.join(' ').includes('26000'));
  }finally{globalThis.Image=oldImage;globalThis.document=oldDocument;}
