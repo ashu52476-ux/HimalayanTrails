@@ -78,59 +78,190 @@ export function SocialLinks() {
   );
 }
 
+function FooterMenu({ id, title, items }) {
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <div className="tf-menu">
+      <h3>
+        <span>{title}</span>
+        <button type="button" aria-expanded={expanded} aria-controls={id} onClick={() => setExpanded(!expanded)}>
+          {title}
+          <svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+            <path d="M2 9h14" />
+            {!expanded && <path d="M9 2v14" />}
+          </svg>
+        </button>
+      </h3>
+      <div id={id} className="tf-items" data-open={expanded}>
+        {items.map(([to, name]) => <Link key={to} to={to}>{name}</Link>)}
+      </div>
+    </div>
+  );
+}
+
+const footerContacts = [
+  ["tel:+918091138255", "+91 80911 38255", "M5 3h4l2 5-3 2a17 17 0 0 0 6 6l2-3 5 2v4q0 2-2 2C10 20 4 14 3 5q0-2 2-2Z"],
+  ["https://wa.me/918091138255", "WhatsApp", "M3.7 17.2a10 10 0 1 1 3.7 3.5L2 22l1.7-4.8ZM8 7h1.5L11 10l-1.2 1.3a9.8 9.8 0 0 0 3.1 3l1.3-1.3 3 1.5V16c0 1.1-1.5 1.7-2.6 1.4-3.6-.9-7-4.4-7.8-7.8C6.5 8.5 7 7 8 7Z"],
+  ["mailto:himalayantrailco@gmail.com", "himalayantrailco@gmail.com", "M2 5h20v14H2ZM2 6l10 8L22 6"]
+];
+
 export function Footer() {
-  return <footer className="trail-footer">
+  const destinations = inDestinationOrder(footerPlaces, ([slug]) => slug)
+    .map(([slug, name]) => ["/destinations/" + slug, name]);
+
+  return <footer id="footer" className="trail-footer">
     <style>{`
-      footer.trail-footer.trail-footer{background:#102e26;color:#f7f4e9;text-align:left;padding:clamp(40px,5vw,76px) 7% 0;font:400 15px/1.5 "DM Sans",sans-serif}
-      .trail-footer .tf-wrap{max-width:1440px;margin:auto}
-      .trail-footer .tf-grid{display:grid;grid-template-columns:1.65fr 1fr 1fr 1.45fr;gap:clamp(20px,3vw,56px)}
-      .trail-footer a,.trail-footer button{color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px;width:fit-content;min-height:35px}
-      .trail-footer a:hover,.trail-footer button:hover{color:#f1d39e;text-decoration:underline;text-underline-offset:5px}
-      .trail-footer :focus-visible{outline:2px solid #f1d39e;outline-offset:3px}
-      .trail-footer .tf-brand{font:500 clamp(24px,2vw,32px)/1.2 "Playfair Display",serif;letter-spacing:-.5px}
-      .tf-brand img{width:60px;height:54px;object-fit:contain;border-radius:8px;background:#faf8f2;padding:3px}
-      .tf-brand span{max-width:175px;text-wrap:balance}
-      .trail-footer .tf-motto{font:italic 19px/1.5 "Playfair Display",serif;color:#e4d2ad;margin:17px 0 24px}
-      .trail-footer .tf-plan{background:#f6f2e7;color:#14372b;font-weight:600;min-height:46px;padding:0 19px;border-radius:8px;gap:22px}
-      .trail-footer .tf-plan:hover{background:#ead6ad;color:#102e26;text-decoration:none}
-      .trail-footer h3{font:600 12px/1.4 "DM Sans",sans-serif;text-transform:uppercase;letter-spacing:2px;color:#e2c99a;margin:5px 0 16px}
-      .trail-footer .tf-contact a{min-height:43px;max-width:100%;overflow-wrap:anywhere}
-      .tf-contact svg{color:#e2c99a;flex:none}
-      .trail-footer .tf-ridge{display:block;width:100%;height:auto;aspect-ratio:1200/110;margin:12px 0 0}
-      .trail-footer .tf-bottom{border-top:1px solid #ffffff38;display:flex;align-items:center;gap:24px;padding:16px 0;color:#c6d5cd;font-size:13px}
-      .tf-bottom small{font-size:inherit;margin-right:auto}
-      .trail-footer button{background:none;border:none;font:inherit;cursor:pointer;padding:0}
-      @media(max-width:1080px){.trail-footer .tf-grid{grid-template-columns:1.35fr 1fr 1fr}.tf-contact{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}.trail-footer .tf-contact h3{margin:0}}
-      @media(max-width:760px){.trail-footer .tf-grid{grid-template-columns:1fr 1fr;gap:28px 16px}.tf-intro,.tf-contact{grid-column:1/-1}.tf-contact{display:block}.trail-footer .tf-grid h3{margin:0 0 9px;font-size:11px}.trail-footer .tf-brand{font-size:23px}.tf-brand span{max-width:none}.trail-footer .tf-motto{margin:12px 0 18px;font-size:17px}.trail-footer .tf-grid a:not(.tf-plan):not(.tf-brand){font-size:14px;min-height:42px}.trail-footer .tf-bottom{flex-wrap:wrap;justify-content:space-between;gap:6px 14px}.tf-bottom small{width:100%;font-size:12px}.trail-footer .tf-ridge{margin-top:8px;aspect-ratio:1200/180}}
+      footer#footer.trail-footer {
+        color:#173b32;background:#f7f5ed;padding:0;text-align:left;border-top:1px solid #173b321a;
+        font:400 14px/1.5 "DM Sans",sans-serif;scroll-margin-top:68px;
+      }
+      .trail-footer .tf-wrap {width:86%;max-width:1440px;margin-inline:auto}
+      .trail-footer :is(a,button) {
+        display:inline-flex;align-items:center;justify-content:flex-start;gap:9px;
+        font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:none;cursor:pointer;
+      }
+      .trail-footer :is(a,button):focus-visible {outline:2px solid currentColor;outline-offset:4px}
+      .trail-footer a:hover {text-decoration:underline;text-underline-offset:4px}
+      .trail-footer .tf-directory {position:relative;isolation:isolate;overflow:hidden}
+      .trail-footer .tf-contours {
+        position:absolute;z-index:-1;top:0;left:0;height:100%;width:min(38%,600px);
+        color:#50765f;opacity:.16;pointer-events:none;
+        mask-image:linear-gradient(to right,#000,transparent 96%);
+      }
+      .trail-footer .tf-grid {
+        display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(32px,5vw,90px);
+        align-items:center;padding-block:clamp(34px,3.2vw,56px);
+      }
+      .trail-footer .tf-brand {gap:14px;max-width:100%}
+      .trail-footer .tf-brand:hover {text-decoration:none}
+      .trail-footer .tf-brand img {width:clamp(58px,5.5vw,84px);height:58px;object-fit:contain;mix-blend-mode:multiply}
+      .trail-footer .tf-brand strong {
+        display:block;letter-spacing:-.035em;
+        font:600 clamp(21px,1.85vw,29px)/1.2 "Playfair Display",serif;
+      }
+      .trail-footer .tf-brand em {
+        display:block;color:#526a5e;margin-top:5px;
+        font:400 14px/1.4 "DM Sans",sans-serif;
+      }
+      .trail-footer .ht-social-links {gap:10px;margin-top:20px}
+      .trail-footer .ht-social-links a {
+        color:#173b32;border-radius:24px;border:1px solid #173b3233;
+        padding:0 15px;gap:8px;background:#fffdf8b8;font-size:13px;font-weight:600;
+      }
+      .trail-footer .ht-social-links a:hover {background:#173b32;color:#fffdf8;text-decoration:none}
+      .trail-footer .tf-menu h3,.trail-footer .tf-contact h3 {
+        margin:0;letter-spacing:-.02em;font:600 20px/1.3 "Playfair Display",serif;color:inherit;
+      }
+      .trail-footer .tf-menu h3 button {display:none}
+      .trail-footer .tf-items {
+        display:grid;grid-template-columns:repeat(2,1fr);gap:0 20px;
+        margin-top:12px;color:#395348;
+      }
+      .trail-footer .tf-items a {min-height:36px;width:fit-content}
+      .trail-footer .tf-items a:hover {color:#102e26}
+      .trail-footer .tf-base {background:#12382e;color:#faf8f1}
+      .trail-footer .tf-contact {
+        display:flex;align-items:center;justify-content:space-between;
+        gap:12px 24px;padding-block:18px;
+      }
+      .trail-footer .tf-contact h3 {color:#efe2be;font-size:19px}
+      .trail-footer .tf-contact a {min-height:44px;font-size:15px;font-weight:500;gap:11px}
+      .trail-footer .tf-contact svg {flex:none;color:#e6cd97}
+      .trail-footer .tf-legal {display:flex;align-items:center;gap:26px;border-top:1px solid #ffffff29;
+        color:#cbdbd3;padding-block:10px;font-size:13px}
+      .trail-footer .tf-legal small {margin-right:auto;font-size:inherit}
+      .trail-footer .tf-legal a {min-height:44px}
+      .trail-footer .tf-legal button {min-width:44px;height:44px;justify-content:center;color:#faf8f1}
+      .trail-footer .tf-legal button svg {border:1px solid #ffffff52;border-radius:50%;padding:8px;box-sizing:content-box}
+      .trail-footer .tf-legal button:hover svg {background:#ffffff1f}
+      @media(max-width:1050px) {
+        .trail-footer .tf-wrap {width:90%}
+        .trail-footer .tf-grid {gap:28px;grid-template-columns:1.2fr 1fr 1fr}
+        .trail-footer .tf-items {column-gap:10px}
+        .trail-footer .tf-contact a {font-size:14px;gap:8px}
+        .trail-footer .tf-brand {gap:10px}
+        .trail-footer .ht-social-links a {padding:0 12px}
+      }
+      @media(max-width:860px) {
+        .trail-footer .tf-grid {grid-template-columns:1fr 1fr;gap:24px 8%;padding-block:28px}
+        .trail-footer .tf-intro {grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+        .trail-footer .ht-social-links {margin:0}
+        .trail-footer .tf-contours {height:160px;width:55%;mask-image:radial-gradient(ellipse at left top,#000,transparent 75%)}
+        .trail-footer .tf-contact h3 {display:none}
+        .trail-footer .tf-contact {gap:6px 14px;padding-block:12px}
+        .trail-footer .tf-items a {min-height:42px}
+      }
+      @media(max-width:650px) {
+        .trail-footer .tf-grid {display:block;padding:25px 0 8px}
+        .trail-footer .tf-intro {flex-direction:column;gap:17px;padding-bottom:22px}
+        .trail-footer .ht-social-links {justify-content:center;gap:12px}
+        .trail-footer .ht-social-links a {padding:0 16px}
+        .trail-footer .tf-brand strong {font-size:22px}
+        .trail-footer .tf-brand em {font-size:13px;margin-top:3px}
+        .trail-footer .tf-menu {border-top:1px solid #173b3229}
+        .trail-footer .tf-menu h3>span {display:none}
+        .trail-footer .tf-menu h3 button {
+          display:flex;width:100%;min-height:54px;justify-content:space-between;
+          font:600 16px/1.4 "DM Sans",sans-serif;
+        }
+        .trail-footer .tf-items {margin:0;padding-bottom:12px}
+        .trail-footer .tf-items[data-open="false"] {display:none}
+        .trail-footer .tf-items a {min-height:44px}
+        .trail-footer .tf-contact {flex-wrap:wrap;justify-content:center;gap:0 clamp(14px,6vw,35px);padding-block:12px}
+        .trail-footer .tf-contact a:last-child {width:100%;justify-content:center}
+        .trail-footer .tf-legal {gap:14px;font-size:12px}
+        .trail-footer .tf-legal button span,.trail-footer .tf-legal small span {display:none}
+      }
+      @media(max-width:365px) {
+        .trail-footer .tf-legal {gap:7px;font-size:11px}
+        .trail-footer .tf-brand strong {font-size:20px}
+        .trail-footer .ht-social-links a {padding-inline:11px}
+        .trail-footer .tf-contact a {gap:6px;font-size:13px}
+      }
     `}</style>
-    <div className="tf-wrap">
-      <div className="tf-grid">
+    <div className="tf-directory">
+      <svg className="tf-contours" viewBox="0 0 480 250" preserveAspectRatio="xMinYMid slice" fill="none" stroke="currentColor" aria-hidden="true">
+        {Array.from({ length: 26 }, (_, i) =>
+          <path key={i} transform={`translate(${i * 12 - 76} ${i * 5 - 64})`}
+            d="M240 -155C88 -56 244 45 135 78S72 181 7 197S-80 280 -31 375" />
+        )}
+      </svg>
+      <div className="tf-wrap tf-grid">
         <div className="tf-intro">
-          <Link to="/" className="tf-brand"><img src="/himalayan-trails-logo.png.png" loading="lazy" alt=""/><span>Himalayan Trail Co</span></Link>
-          <p className="tf-motto">Your Journey, Our Passion.</p>
-          <Link to="/plan-your-trip" className="tf-plan">Plan your trip <span aria-hidden="true">→</span></Link>
-        </div>
-        <div><h3>Explore</h3>{links.slice(0,-1).map(([to,label])=><Link key={to} to={to}>{label}</Link>)}</div>
-        <div><h3>Destinations</h3>{inDestinationOrder(footerPlaces, ([slug]) => slug).map(([slug,name])=><Link key={slug} to={"/destinations/"+slug}>{name}</Link>)}</div>
-        <div className="tf-contact"><h3>Get in touch</h3>
-          {[
-            ["tel:+918091138255","+91 80911 38255","M5 3h4l2 5-3 2a17 17 0 0 0 6 6l2-3 5 2v4q0 2-2 2C10 20 4 14 3 5q0-2 2-2Z"],
-            ["https://wa.me/918091138255","Chat on WhatsApp","M4 17a9 9 0 1 1 4 3l-6 2 2-5ZM8 10h8m-8 4h5"],
-            ["mailto:himalayantrailco@gmail.com","himalayantrailco@gmail.com","M2 5h20v14H2ZM2 6l10 8L22 6"]
-          ].map(([href,label,d])=><a key={href} href={href}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d={d}/></svg><span>{label}</span></a>)}
+          <Link to="/" className="tf-brand" aria-label="Himalayan Trail Co home">
+            <img src="/himalayan-trails-logo.png.png" loading="lazy" alt="" />
+            <span><strong>Himalayan Trail Co</strong><em>Your Journey, Our Passion.</em></span>
+          </Link>
           <SocialLinks />
         </div>
+        <FooterMenu id="footer-explore" title="Explore" items={links} />
+        <FooterMenu id="footer-destinations" title="Destinations" items={destinations} />
       </div>
-      <svg className="tf-ridge" viewBox="0 0 1200 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <circle cx="799" cy="54" r="25" fill="#daba80"/>
-        <path fill="#23483c" d="M0 100 110 75 158 58 185 68 263 43 313 65 359 49 400 59 472 24 495 36 517 29 581 69 655 44 684 51 720 43 780 71 860 47 906 59 995 29 1100 78 1200 91V110H0Z"/>
-        <path fill="#193c32" stroke="#829985" strokeWidth="1.2" d="M0 84 65 75 100 81 181 63 258 78 324 53 352 61 420 36 451 45 500 33 522 38 570 8 600 32 620 29 666 59 685 52 740 78 820 81 900 56 931 61 985 45 1016 55 1046 49 1124 81 1200 73V112H0Z"/>
-        <path fill="#91a797" d="m522 38 48-30 30 24-28-13-1 9-8-5-21 14 10-12ZM380 51l40-15 31 9-28-3-13 7 4-7Z"/>
-        <path fill="#102e26" d="M0 90 150 80 277 99 407 73 491 92 562 62 725 98 847 82 905 88 1050 68 1200 99V110H0Z"/>
-      </svg>
-      <div className="tf-bottom"><small>© {new Date().getFullYear()} Himalayan Trail Co. All rights reserved.</small>
-        <Link to="/admin/login">Admin login</Link>
-        <button type="button" onClick={()=>window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})}>Back to top ↑</button>
+    </div>
+    <div className="tf-base">
+      <div className="tf-wrap">
+        <div className="tf-contact">
+          <h3>Get in touch</h3>
+          {footerContacts.map(([href, label, d]) =>
+            <a key={href} href={href}>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"
+                strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d={d}/></svg>
+              {label}
+            </a>
+          )}
+        </div>
+        <div className="tf-legal">
+          <small>© {new Date().getFullYear()} Himalayan Trail Co<span>. All rights reserved.</span></small>
+          <Link to="/admin/login">Admin login</Link>
+          <button type="button" aria-label="Back to top" onClick={() => window.scrollTo({
+            top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
+          })}>
+            <span>Back to top</span>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12l7-7 7 7M12 5v15"/>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   </footer>;
