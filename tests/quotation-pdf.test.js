@@ -34,13 +34,13 @@ test('customer-only renderer includes branding and totals and paginates long iti
   assert.ok(drawn.includes('/himalayan-trails-logo.png.png'));
   assert.ok(drawn.includes('/images/shimla/mall-road-png.webp'));
   assert.ok(drawn.includes('Arrival in Shimla'));
-  assert.ok(drawn.includes('Hotel / overnight: Hotel in Shimla'));
+  assert.ok(drawn.join(' ').includes('Hotel / overnight: Hotel in Shimla'));
   assert.ok(drawn.includes('Meals: Breakfast'));
-  assert.ok(drawn.includes('Total package price: ₹31395'));
+  assert.ok(drawn.includes('Total package price'));assert.ok(drawn.includes('₹31395'));
   assert.ok(drawn.includes('Breakfast included'));
   assert.ok(drawn.includes('Regards,'));assert.ok(drawn.includes('Purvi Kashyap'));
   assert.ok(drawn.join(' ').includes('Example Hotel'));
-  assert.ok(drawn.join(' ').includes('Breakfast and dinner'));
+  assert.ok(drawn.join(' ').includes('Breakfast and dinner'));assert.ok(drawn.includes('HOTEL / PLACE'));assert.ok(drawn.join(' ').includes('03 Feb 2027'));
   assert.ok(!drawn.join(' ').includes('SECRET INTERNAL COST'));
   assert.ok(!drawn.join(' ').includes('26000'));
  }finally{globalThis.Image=oldImage;globalThis.document=oldDocument;}

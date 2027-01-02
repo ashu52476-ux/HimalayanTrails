@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {emptyHotel,chooseHotel,chooseHotelRate,updateHotelStay,hotelCost,hotelIssue,customerHotels,hotelSummary,normalizeHotelItem,quoteSignoff} from '../src/pages/quotationHotels.js';
+import {emptyHotel,chooseHotel,chooseHotelRate,updateHotelStay,hotelCost,hotelIssue,customerHotels,hotelSummary,normalizeHotelItem,quoteSignoff,hotelPlace} from '../src/pages/quotationHotels.js';
 const hotel={id:'sample',name:'Example Hotel',destination:'Shimla',rates:[{room:'Deluxe',plan:'MAP',amount:'2400',from:'2027-01-01',to:'2027-01-31',tax:'Included'},{room:'Deluxe',plan:'MAP',amount:'3200',from:'2027-02-01',to:'2027-02-28',tax:'Extra'}]};
 test('date-appropriate room rate auto fills and override preserves master rate',()=>{
  const stay=chooseHotel({...emptyHotel(),rooms:2,nights:3},hotel,'2027-01-10');
@@ -24,4 +24,16 @@ test('customer accommodation never exposes supplier price or internal tax',()=>{
  assert.deepEqual(Object.keys(publicHotels[0]).sort(),['checkIn','destination','name','nights','plan','room','rooms']);
  const summary=hotelSummary(publicHotels[0]);assert.ok(summary.includes('Example Hotel'));assert.ok(summary.includes('Breakfast and dinner'));
  assert.ok(!summary.includes('1800'));assert.ok(!summary.includes('2400'));assert.equal(quoteSignoff.name,'Purvi Kashyap');
+});
+
+test('hotel location derives from master address or destination and can be edited',()=>{
+ assert.equal(hotelPlace({address:'Near Kufri, Shimla, HP',destination:'Shimla'}),'Kufri');
+ assert.equal(hotelPlace({address:'Mall Road, Manali, Himachal Pradesh',destination:'Other'}),'Manali');
+ assert.equal(hotelPlace({address:'Unknown village lane',destination:'Other'}),'');
+ assert.equal(hotelPlace({address:'Unrecognised street',destination:'Dharamshala'}),'Dharamshala');
+ const stay=chooseHotel(emptyHotel(),{...hotel,address:'Kufri, Shimla'},'2027-01-10');
+ assert.equal(stay.destination,'Kufri');
+ const edited=normalizeHotelItem({...stay,destination:'Fagu'});
+ assert.equal(customerHotels([edited])[0].destination,'Fagu');
+ assert.equal(hotelCost(edited),2400);
 });
